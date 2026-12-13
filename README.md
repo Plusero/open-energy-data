@@ -3,7 +3,7 @@
 
 **[Explore the interactive catalog](https://plusero.github.io/open-energy-data/)** · [Find load disaggregation data](https://plusero.github.io/open-energy-data/?study=load-disaggregation) · [Contribute a dataset](#contributing)
 
-In the explorer, use **Requirements** to choose essential and preferred fields. Matching datasets meet every required criterion and earn one point for each documented preference. **Compare** puts two to four entries side by side and exports the visible rows as CSV, Markdown or LaTeX.
+Search recognizes common research terms such as NILM, smart meter, PV and OPF, and suggests corrections for misspelt words. The address keeps your search and filters, so you can bookmark or share any view. Use **Requirements** to choose essential and preferred fields. Matching datasets meet every required criterion and earn one point for each documented preference. **Compare** puts two to four entries side by side and exports the visible rows as CSV, Markdown or LaTeX.
 
 Resources are grouped by their main content and listed once. Access requirements are shown per entry; some sources require registration or a subscription.
 

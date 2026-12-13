@@ -184,9 +184,10 @@ function App() {
       <h1>About Open Energy Data</h1>
       <p>Open Energy Data is a community catalog of {data.length} energy datasets, network models, and data portals. It links to the original providers, who host the data and set the terms of use.</p>
       <h2>Finding a dataset</h2>
-      <p>Search by name, provider, or topic. Must include and Household metadata require every checked item. Other filters match any option within a group. Different filters work together.</p>
+      <p>Search by name, provider, variable or topic. Search also recognizes common research terms and abbreviations, such as NILM, smart meter, PV, EV and OPF, and suggests corrections for misspelt words. Results that mention your words in the title or summary come first. Must include and Household metadata require every checked item. Other filters match any option within a group. Different filters work together.</p>
       <p>Load disaggregation requires household loads, grid topology and household metadata. It prefers measured data, PV capacity, EV presence and resident counts. Edit Requirements to change these priorities. Each documented preference is worth one point. Alternatives fall short on one required item. Metadata may describe simulated households or cover only a subset of homes.</p>
       <p>Coverage shows calendar years represented in the data. Sampling intervals describe the observations, independently of how often the provider publishes updates. If a value is undocumented, that entry won’t appear when you filter on it.</p>
+      <p>The address bar keeps your search, filters, requirements and sort order. Bookmark it or send it to a colleague to share the same view.</p>
       <p>Use Compare to select up to four datasets. The table highlights differences and exports the visible rows. Unknown indicates insufficient evidence. Unavailable indicates a documented exclusion. Metadata check dates refer to the most recent check of source documentation.</p>
       <h2>Contribute</h2>
       <p>Found a missing resource or an outdated entry? <a href={github + '/issues/new'}>Suggest a change on GitHub</a> or <a href={github + '#contributing'}>edit the catalog</a>.</p>
