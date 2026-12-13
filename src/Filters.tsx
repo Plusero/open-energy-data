@@ -43,19 +43,25 @@ export function FilterPanel({ data, searched, selection, change, close, rules, a
     const isRule = requireAll(key)
     const active = isRule ? required.filter(r => r.facet === key).map(r => r.label) : filters[key] ?? []
     const showFields = key === 'householdMetadata' && required.some(r => r.label === 'Household metadata')
+    const counts = labels.map(label => {
+      const criterion = { facet: key, label }
+      const candidate = isRule ? filters : { ...filters, [key]: [label] }
+      const limits = { filters: candidate, year, minBuses }
+      return searched.filter(d => matches(d, candidate, year, minBuses) &&
+        (!isRule || status(d, criterion, limits) === 'Available') &&
+        required.every(r => status(d, r, limits) === 'Available')).length
+    })
+    // A group with no matching option cannot narrow the results.
+    if (!active.length && counts.every(n => !n)) return null
     return <details key={key} open={showFields || ['category', 'access', 'origins'].includes(key) || active.length > 0}>
       <summary>{facets[key]}{active.length > 0 && <span className="badge">{active.length}</span>}<ChevronDown /></summary>
       {key === 'householdMetadata' && <p className="match-note">Require every selected field.</p>}
       <div className="choices">
-        {labels.map(label => {
+        {labels.map((label, i) => {
           const checked = active.includes(label)
           const criterion = { facet: key, label }
           const preferred = isRule && rules.some(r => same(r, criterion) && r.priority === 'Preferred')
-          const candidate = isRule ? filters : { ...filters, [key]: [label] }
-          const limits = { filters: candidate, year, minBuses }
-          const count = searched.filter(d => matches(d, candidate, year, minBuses) &&
-            (!isRule || status(d, criterion, limits) === 'Available') &&
-            required.every(r => status(d, r, limits) === 'Available')).length
+          const count = counts[i]
           function select() {
             if (!isRule) return change(toggle(selection, key, label))
             const rest = rules.filter(r => !same(r, criterion))
@@ -88,13 +94,13 @@ export function FilterPanel({ data, searched, selection, change, close, rules, a
       </select>
     </details>
     {facetKeys.slice(facetKeys.indexOf('variables')).map(group)}
-    <details open={!!minBuses}>
+    {(minBuses || searched.some(d => d.buses && matches(d, filters, year, ''))) && <details open={!!minBuses}>
       <summary>Network size<ChevronDown /></summary>
       <label className="number">Minimum buses
         <input type="number" min="1" value={minBuses} placeholder="Any"
           onChange={e => change({ ...selection, minBuses: e.target.value })} />
       </label>
-    </details>
-    <p className="hint">Filters use documented values only. Counts show matches with your other filters applied.</p>
+    </details>}
+    <p className="hint">Filters use documented values only. Counts show matches with your other filters applied. Groups without a matching option are hidden.</p>
   </>
 }
