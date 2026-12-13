@@ -1,0 +1,21 @@
+name: 'GLASS Dataset: Generative-AI Large-customer Smart-meter Samples'
+access: direct
+region: NL
+locationNote: (synthetic)
+description: synthetic daily large-customer load and generation profiles (kW) at 15-minute resolution, generated
+  by a model trained on Liander smart-meter data. Parquet rows include customer category, generation type,
+  and scenario metadata, with calendar dates spanning 2022–2024
+links:
+  - label: Dataset
+    url: https://huggingface.co/datasets/OpenSynth/tud-glass
+  - label: DOI
+    url: https://doi.org/10.4121/b18de4df-0f67-4a6f-aa84-6634cdd63991
+title: GLASS Smart-Meter Samples
+summary: Synthetic 15-minute large-customer electricity load and generation profiles for 2022–2024.
+origins: [Synthetic, Derived]
+formats: [Parquet]
+granularity: [Customer]
+components:
+  - variables: [Electricity demand, Generation]
+    seconds: [900]
+    coverage: [2022, 2024]

@@ -1,0 +1,19 @@
+name: Liander STORM onderstation (STORM Substation Data)
+access: direct
+region: NL
+description: labelled 15-minute time series for 180 substations/switching stations, each covering one year
+  in 2020 or 2021. CSV files contain measured apparent load (MVA), estimated active load (MW), and labels for
+  switching effects, outliers, and normal periods, with training, validation, and test splits
+links:
+  - url: https://www.liander.nl/over-ons/open-data#storm-onderstation
+  - label: data description
+    url: https://www.liander.nl/-/media/files/open-data/storm-onderstation/databeschrijving-storm-onderstation-data.pdf?d=20241030T100913Z&v=1
+title: Liander STORM Substation Data
+summary: Labelled 15-minute load time series for 180 substations in 2020 or 2021.
+origins: [Measured, Derived]
+formats: [CSV]
+granularity: [Substation, Station]
+components:
+  - variables: [Active power, Apparent power, Grid loading, Outlier labels]
+    seconds: [900]
+    coverage: [2020, 2021]

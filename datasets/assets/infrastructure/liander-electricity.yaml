@@ -1,0 +1,14 @@
+name: Liander Open Data Elektra (Electricity Network)
+access: direct
+region: NL
+description: GIS layers describing the locations and geometry of Liander's Dutch electricity distribution assets.
+  Supports mapping and spatial analysis of network infrastructure through ArcGIS services
+links:
+  - url: https://www.arcgis.com/home/item.html?id=11b7bcf1b78b4462b91db0dff234cf78
+title: Liander Electricity Network Assets
+summary: ArcGIS layers of Liander electricity distribution asset locations and geometry.
+origins: [Real network]
+formats: [ArcGIS]
+granularity: [Network, Asset]
+components:
+  - variables: [Asset locations]

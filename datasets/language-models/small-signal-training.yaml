@@ -1,0 +1,18 @@
+name: Training Dataset for Small-Signal Modelling of Power Systems
+access: subscription
+region: unknown
+description: synthetic instruction and response examples in Alpaca-style JSONL for training tool-augmented
+  language models. Tasks cover control blocks, generators, inverters, and AC–DC networks for small-signal modelling
+  and simulation
+links:
+  - label: Dataset
+    url: https://ieee-dataport.org/documents/training-dataset-small-signal-modelling-power-systems-0
+  - label: DOI
+    url: https://doi.org/10.21227/g4bg-3y74
+title: Small-Signal Power System Training
+summary: Synthetic JSONL instruction examples for small-signal modelling of power-system components.
+origins: [Synthetic]
+formats: [JSONL]
+granularity: [System, Asset]
+components:
+  - variables: [Instructions, Responses]

@@ -1,0 +1,16 @@
+name: Enexis Opwekdata kleinverbruikaansluitingen (Generation Data – Small Consumer Connections)
+access: registration
+region: NL
+description: asset inventory of connections with generation installations and their registered installed capacity
+  (kWp), aggregated per CBS neighbourhood. Describes installed generation capacity at the publication date
+links:
+  - label: Dataset
+    url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: data dictionary
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/handleiding-decentrale-opwek-gegevens-versie-10def.pdf
+title: Enexis Small-Connection Generation
+summary: Registered generation installations and capacity at small connections by CBS neighbourhood.
+origins: [Derived]
+granularity: [Neighbourhood]
+components:
+  - variables: [Capacity]

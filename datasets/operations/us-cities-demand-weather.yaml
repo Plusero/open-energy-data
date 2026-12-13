@@ -1,0 +1,18 @@
+name: Hourly Electricity Demand and Weather Data for Major U.S. Cities (2019–2023)
+access: subscription
+region: US
+description: synchronized hourly electricity demand, weather, and solar irradiance time series for 141 US metropolitan
+  areas during 2019–2023, with engineered calendar and meteorological features for forecasting
+links:
+  - label: Dataset
+    url: https://ieee-dataport.org/documents/hourly-electricity-demand-and-weather-data-major-us-cities-2019-2023
+  - label: DOI
+    url: https://doi.org/10.21227/fpqq-nr70
+title: US Cities Demand and Weather
+summary: Hourly electricity demand, weather, and solar irradiance time series for 141 US metropolitan areas.
+origins: [Measured]
+granularity: [City]
+components:
+  - variables: [Electricity demand, Weather, Solar irradiance]
+    seconds: [3600]
+    coverage: [2019, 2023]

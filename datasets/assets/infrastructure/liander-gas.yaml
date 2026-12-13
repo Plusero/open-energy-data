@@ -1,0 +1,15 @@
+name: Liander Open Data Gas Leidingen (Gas Pipelines)
+access: direct
+region: NL
+description: GIS line features for Liander's operational main gas pipelines, including their routes and asset
+  attributes. Published through ArcGIS and refreshed monthly under CC BY 4.0
+links:
+  - url: https://www.arcgis.com/home/item.html?id=e1615c81f617408a881013a2bcfe51e0
+title: Liander Gas Pipelines
+summary: ArcGIS line features and attributes for Liander operational main gas pipelines.
+origins: [Real network]
+formats: [ArcGIS]
+granularity: [Network, Asset]
+components:
+  - variables: [Asset locations]
+license: CC BY 4.0

@@ -1,0 +1,13 @@
+name: National Grid ESO Data Portal
+access: direct
+region: UK
+description: Great Britain electricity-system data portal, including demand and generation time series, forecasts,
+  and carbon-intensity data. Resolution, historical coverage, and file formats vary by product
+links:
+  - url: https://www.neso.energy/data-portal/
+title: NESO Electricity System Data
+summary: Great Britain electricity demand, generation, forecasts, and carbon-intensity time series from NESO.
+origins: [Measured, Forecast]
+granularity: [Country, Region]
+components:
+  - variables: [Electricity demand, Generation, Carbon intensity]

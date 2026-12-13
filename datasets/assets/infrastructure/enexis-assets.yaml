@@ -1,0 +1,13 @@
+name: Enexis Assetdata (Asset Data)
+access: registration
+region: NL
+description: GIS asset records for electricity and gas infrastructure, including cable and pipeline routes
+  and station locations. Supports mapping and spatial infrastructure analysis
+links:
+  - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+title: Enexis Infrastructure Assets
+summary: GIS records of Enexis electricity and gas cables, pipelines, and station locations.
+origins: [Real network]
+granularity: [Asset, Station, Network]
+components:
+  - variables: [Asset locations]

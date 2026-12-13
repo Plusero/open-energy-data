@@ -1,0 +1,19 @@
+name: CIGRE LV grid
+access: direct
+region: unknown
+description: low-voltage benchmark network model supplied as a pandapower object, with 44 buses, 37 lines,
+  three transformers, and 15 loads. Contains topology and equipment/load parameters for steady-state power-flow
+  studies
+links:
+  - label: Via PandaPower
+    url: https://pandapower.readthedocs.io/en/v2.1.0/networks/cigre.html#low-voltage-distribution-network
+title: CIGRE LV Grid
+summary: Low-voltage pandapower benchmark with 44 buses, equipment parameters, topology, and loads.
+origins: [Benchmark]
+formats: [pandapower]
+granularity: [Network]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+buses: [44]
+voltage: [LV]
+network: Distribution

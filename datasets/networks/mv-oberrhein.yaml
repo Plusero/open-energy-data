@@ -1,0 +1,17 @@
+name: MV Oberrhein
+access: direct
+region: DE
+description: generic 20 kV network model with four feeders supplied by two HV/MV substations. Contains topology,
+  equipment parameters, loads, and generation, with high-load and high-feed-in operating snapshots for power-flow
+  studies
+links:
+  - label: Via pandapower
+    url: https://github.com/e2nIEE/pandapower/blob/7b972fcf6e99e9a8871dee4a0dade57362d5ab21/pandapower/networks/mv_oberrhein.py#L19
+title: MV Oberrhein
+summary: Generic 20 kV distribution network with four feeders, two substations, loads, and generation snapshots.
+formats: [pandapower]
+granularity: [Network, Feeder, Substation]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]
+voltage: [MV]
+network: Distribution

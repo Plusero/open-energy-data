@@ -1,0 +1,16 @@
+name: MATPOWER Case Files
+access: direct
+region: unknown
+description: steady-state network cases, including standard IEEE 14-, 30-, 57-, 118-, and 300-bus systems.
+  MATLAB/Octave case files contain bus, generator, and branch tables, with cost data where provided, for power
+  flow and optimal power flow
+links:
+  - url: https://matpower.org/
+title: MATPOWER Case Files
+summary: MATLAB and Octave network cases with bus, generator, branch, and power-flow or OPF cost data.
+origins: [Benchmark]
+formats: [MATPOWER]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]
+buses: [14, 30, 57, 118, 300]

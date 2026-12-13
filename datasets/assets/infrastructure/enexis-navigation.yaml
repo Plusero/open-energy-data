@@ -1,0 +1,13 @@
+name: Enexis Navigatiedata POI (Navigation Data / Points of Interest)
+access: registration
+region: NL
+description: geographic point records for medium-voltage stations, low-voltage distribution boxes, gas stations,
+  and gas shutoff valves. Intended for navigation and locating network assets
+links:
+  - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+title: Enexis Network Navigation Points
+summary: Geographic points for Enexis stations, distribution boxes, and gas shutoff valves.
+origins: [Real network]
+granularity: [Asset, Station]
+components:
+  - variables: [Asset locations]

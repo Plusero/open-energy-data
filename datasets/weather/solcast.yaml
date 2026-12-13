@@ -1,0 +1,17 @@
+name: solcast
+access: registration
+region: Global
+description: satellite-derived solar irradiance and modelled weather time series, including GHI, DNI, DHI,
+  temperature, and wind. Historical products extend back to 2007 at selectable 5-, 10-, 15-, 30-, or 60-minute
+  resolution, delivered as CSV or through an API
+links:
+  - label: https://solcast.com/
+    url: https://solcast.com/time-series
+title: Solcast Solar and Weather
+summary: Satellite-derived solar irradiance and modelled weather time series at selectable resolutions.
+origins: [Derived, Simulated]
+formats: [CSV, API]
+granularity: [Region]
+components:
+  - variables: [Weather, Temperature, Wind speed, Solar irradiance]
+    seconds: [300, 600, 900, 1800, 3600]

@@ -1,0 +1,22 @@
+name: LianderPower
+access: direct
+region: NL
+description: aggregated and anonymized 5-minute distribution-network power time series for 2013–2024, with
+  hourly weather data. Supplied as Parquet files with Croissant metadata; published locations are spatially
+  perturbed. An experimental community helper supports data processing
+links:
+  - url: https://www.liander.nl/over-ons/open-data#lianderpower
+  - label: community helper
+    url: https://github.com/EES-TUe/liander-energy-data
+title: LianderPower
+summary: Aggregated 5-minute distribution-network power time series and hourly weather data from 2013–2024.
+origins: [Measured]
+formats: [Parquet]
+granularity: [Network]
+components:
+  - variables: [Grid loading]
+    seconds: [300]
+    coverage: [2013, 2024]
+  - variables: [Weather]
+    seconds: [3600]
+    coverage: [2013, 2024]

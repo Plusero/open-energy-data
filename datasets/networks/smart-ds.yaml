@@ -1,0 +1,20 @@
+name: SMART-DS
+access: direct
+region: US
+description: synthetic distribution-network models bundled with customer load and weather time series, distributed-energy-resource
+  scenarios, and outage scenarios. OpenDSS networks and associated profiles support time-series power-flow
+  and resilience studies; geographic and temporal coverage depend on the release
+links:
+  - label: Dataset
+    url: https://data.openei.org/submissions/2981
+  - label: project overview
+    url: https://www.nrel.gov/grid/smart-ds
+title: SMART-DS
+summary: Synthetic distribution networks with customer loads, weather, and outage scenarios.
+origins: [Synthetic]
+formats: [OpenDSS]
+granularity: [Network, Feeder]
+components:
+  - variables: [Topology, Network parameters, Load profiles, Weather, Generation, Outages]
+network: Distribution
+profiles: true

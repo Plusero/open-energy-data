@@ -1,0 +1,15 @@
+name: KNMI
+access: direct
+region: NL
+description: measured hourly weather-station time series for the Netherlands, including temperature, wind,
+  precipitation, and solar radiation. Station identifiers accompany the observations; available periods and
+  variables depend on the station
+links:
+  - url: https://www.daggegevens.knmi.nl/klimatologie/uurgegevens
+title: KNMI Hourly Weather
+summary: Measured hourly weather-station observations for the Netherlands, including temperature, wind, and radiation.
+origins: [Measured]
+granularity: [Station]
+components:
+  - variables: [Temperature, Wind speed, Weather, Precipitation, Solar irradiance]
+    seconds: [3600]

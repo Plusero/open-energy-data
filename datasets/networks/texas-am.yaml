@@ -1,0 +1,15 @@
+name: Texas A&M Electric Grid Test Cases
+access: direct
+region: US
+description: collection of synthetic grid models, including large US systems. Cases provide power-flow topology
+  and equipment parameters in several simulator formats; selected packages also include dynamic models, operating
+  scenarios, or time series
+links:
+  - url: https://electricgrids.engr.tamu.edu/electric-grid-test-cases/
+title: Texas A&M Grid Test Cases
+summary: Synthetic grid models with power-flow topology, equipment parameters, scenarios, and selected time series.
+origins: [Synthetic]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation, Load profiles]
+profiles: true

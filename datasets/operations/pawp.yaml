@@ -1,0 +1,25 @@
+name: Princess Amalia Offshore Wind Farm (PAWP) SCADA
+access: registration
+region: NL
+description: measured 10-minute SCADA time series for 60 Vestas V80-2.0 MW offshore turbines, 6 January 2008–31
+  December 2017, including active power, wind speed/direction, blade pitch, rotor/generator speed, temperatures,
+  alarms, and operating states. Includes 1-minute significant and maximum wave heights from September 2011
+  onwards. Eneco data hosted by TNO under CC BY 4.0; 29 CSV files (about 3.8 GB) with UTC timestamps
+links:
+  - label: Dataset and documentation
+    url: https://offshorewind-measurements.tno.nl/en/measurement-locations/princess-amalia-offshore-wind-farm/
+  - label: DOI
+    url: https://doi.org/10.82135/tno-1036183
+title: Princess Amalia Wind Farm SCADA
+summary: Ten-minute SCADA records from 60 offshore wind turbines, with wave heights from 2011.
+origins: [Measured]
+formats: [CSV]
+granularity: [Turbine, Station]
+license: CC BY 4.0
+components:
+  - variables: [Active power, Wind speed, Wind direction, Temperature, Blade pitch, Rotor speed, Alarms]
+    seconds: [600]
+    coverage: [2008, 2017]
+  - variables: [Wave height]
+    seconds: [60]
+    coverage: [2011, 2017]

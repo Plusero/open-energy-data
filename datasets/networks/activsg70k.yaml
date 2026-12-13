@@ -1,0 +1,17 @@
+name: ACTIVSg70k
+access: direct
+region: US
+description: 70,000-bus synthetic transmission-network model representing the Eastern US. Includes bus, branch,
+  generation, and load parameters for large-scale power-flow studies; geography and electrical characteristics
+  are statistically constructed
+links:
+  - label: GitHub
+    url: https://github.com/caseformat/ACTIVSg70k
+title: ACTIVSg70k
+summary: Synthetic 70,000-bus Eastern US transmission model with generation, loads, and branch parameters.
+origins: [Synthetic]
+granularity: [Network]
+components:
+  - variables: [Topology, Network parameters, Generation, Electricity demand]
+buses: [70000]
+network: Transmission

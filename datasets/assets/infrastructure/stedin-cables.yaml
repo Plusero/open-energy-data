@@ -1,0 +1,14 @@
+name: Stedin Liggingsdata kabels en leidingen (Cable and Pipeline Location Data)
+access: direct
+region: NL
+description: GIS snapshots of low-, medium-, and high-voltage electricity networks and gas pipelines, including
+  substations and distribution boxes. Provided as SHP files and refreshed annually
+links:
+  - url: https://www.stedin.net/zakelijk/open-data/liggingsdata-kabels-en-leidingen
+title: Stedin Cable and Pipeline Locations
+summary: Annual SHP snapshots of Stedin electricity networks, gas pipelines, and network assets.
+origins: [Real network]
+formats: [SHP]
+granularity: [Network, Asset, Station]
+components:
+  - variables: [Asset locations]

@@ -1,0 +1,16 @@
+name: Individual Household Electric Power Consumption
+access: direct
+region: FR
+description: 'one-minute measurements from a single household in Sceaux, December 2006–November 2010: active
+  and reactive power, voltage, current, and energy from three submeters. The time series includes missing observations'
+links:
+  - url: https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+title: Individual Household Power
+summary: One-minute active and reactive power, voltage, current, and energy from one French household.
+origins: [Measured]
+granularity: [Household]
+components:
+  - variables: [Active power, Reactive power, Voltage, Current, Electricity demand]
+    seconds: [60]
+    coverage: [2006, 2010]
+households: 1

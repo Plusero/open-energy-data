@@ -1,0 +1,18 @@
+name: PGLib case4020_goc
+access: direct
+region: unknown
+description: 4,020-bus synthetic meshed transmission-network snapshot in MATPOWER format, with bus loads, branch
+  parameters, generator limits, and costs for AC optimal-power-flow benchmarking
+links:
+  - label: PGLib case4020_goc
+    url: https://github.com/power-grid-lib/pglib-opf/blob/master/pglib_opf_case4020_goc.m
+title: PGLib Case 4020
+summary: Synthetic 4,020-bus meshed transmission snapshot for MATPOWER AC optimal-power-flow benchmarking.
+origins: [Synthetic, Benchmark]
+formats: [MATPOWER]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]
+buses: [4020]
+network: Transmission
+topology: Meshed

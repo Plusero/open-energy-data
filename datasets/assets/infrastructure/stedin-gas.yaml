@@ -1,0 +1,14 @@
+name: Stedin Gasvervangingsdata (Gas Replacement Data)
+access: direct
+region: NL
+description: geospatial records of planned gas-pipeline replacements within Stedin's service area. Available
+  as an online map and SHP files, with quarterly publication updates
+links:
+  - url: https://www.stedin.net/zakelijk/open-data/gasvervangingsdata
+title: Stedin Gas Replacement Data
+summary: Planned gas-pipeline replacement records in the Stedin service area.
+origins: [Real network]
+formats: [SHP]
+granularity: [Network, Asset]
+components:
+  - variables: [Asset locations]

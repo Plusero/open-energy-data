@@ -1,0 +1,13 @@
+name: Stedin Verbruiksgegevens kleinverbruikaansluitingen (Consumption Data – Small Consumer Connections)
+access: direct
+region: NL
+description: annual electricity and gas consumption statistics for small connections, available as CSV releases
+  from 2009 onwards. Records aggregate at least 10 connections; postal codes may be merged for anonymity
+links:
+  - url: https://www.stedin.net/zakelijk/open-data/verbruiksgegevens
+title: Stedin Small-Consumer Consumption
+summary: Annual electricity and gas consumption statistics for anonymized small connections by postal code.
+formats: [CSV]
+granularity: [Postal code]
+components:
+  - variables: [Electricity demand, Gas demand]

@@ -1,0 +1,17 @@
+name: Enexis Profiel station congestiemanagement (Station Profile Congestion Management)
+access: registration
+region: NL
+description: illustrative hourly station-loading profiles for congestion studies, with demand, generation,
+  and net power in MW. The scenario starts from real substation data and adds renewable generation to demonstrate
+  congestion and curtailment requirements
+links:
+  - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: data description
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/toelichting-belastingdata-hsms-niveau.pdf
+title: Enexis Congestion Profiles
+summary: Illustrative hourly station-loading profiles combining demand and renewable generation for congestion studies.
+origins: [Synthetic]
+granularity: [Station]
+components:
+  - variables: [Grid loading, Electricity demand, Generation]
+    seconds: [3600]

@@ -1,0 +1,20 @@
+name: 'Stealthy False Data Injection Attacks (FDIA) on IEEE 30-Bus System: A Multi-Scenario Dataset for Deep
+  Learning'
+access: subscription
+region: unknown
+description: simulated IEEE 30-bus DC power-flow measurements driven by NYISO load profiles, with five false-data-injection
+  scenarios. Branch active-power data and attack/location labels are supplied as tabular CSV files and NumPy
+  sequences of 16 time steps for detection and localization
+links:
+  - label: Dataset
+    url: https://ieee-dataport.org/documents/stealthy-false-data-injection-attacks-fdia-ieee-30-bus-system-multi-scenario-dataset-deep
+  - label: DOI
+    url: https://doi.org/10.21227/hpgk-gs53
+title: IEEE 30-Bus False Data Injection Attacks
+summary: Simulated IEEE 30-bus measurements and labels for five false-data-injection scenarios.
+origins: [Simulated]
+formats: [CSV, NumPy]
+granularity: [Network, System]
+buses: [30]
+components:
+  - variables: [Active power, Load profiles, Attack labels]

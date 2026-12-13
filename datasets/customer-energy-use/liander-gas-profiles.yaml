@@ -1,0 +1,16 @@
+name: Liander Verbruiksprofielen grootverbruikaansluitingen gas (Consumption Profiles – Large Consumer Gas
+  Connections)
+access: direct
+region: NL
+description: gas demand profiles by business sector (SBI code), derived from hourly measurements of large customers
+  in 2023, with a standard profile and a sector-to-profile lookup
+links:
+  - url: https://www.liander.nl/over-ons/open-data#verbruiksprofielen-grootverbruikaansluitingen-gas
+title: Liander Large-Consumer Gas
+summary: Derived hourly gas demand profiles for large customers by business sector in 2023.
+origins: [Derived]
+granularity: [Business sector]
+components:
+  - variables: [Gas demand, Load profiles]
+    seconds: [3600]
+    coverage: [2023, 2023]

@@ -1,0 +1,18 @@
+name: EV Load Profiles Sweden
+access: direct
+region: SE
+description: synthetic hourly EV charging demand (kW) for Swedish demographic statistical areas (DeSO), generated
+  by Monte Carlo simulation. Releases include one-year CSV profiles per run, aggregate statistics, typical
+  daily curves, and geographic boundaries for spatial analysis
+links:
+  - url: https://github.com/alicecallanan/ev-load-profiles-sweden?tab=readme-ov-file
+  - label: archived release
+    url: https://zenodo.org/records/18670475
+title: Swedish EV Load Profiles
+summary: Synthetic hourly electric-vehicle charging demand profiles for Swedish demographic areas.
+origins: [Synthetic, Simulated]
+formats: [CSV]
+granularity: [Region]
+components:
+  - variables: [EV charging]
+    seconds: [3600]

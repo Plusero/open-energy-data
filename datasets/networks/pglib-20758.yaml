@@ -1,0 +1,17 @@
+name: PGLib case20758_epigrids
+access: direct
+region: unknown
+description: 20,758-bus synthetic Western-US transmission-network snapshot in MATPOWER format, with bus loads,
+  branch parameters, generator limits, and costs for AC optimal-power-flow benchmarking
+links:
+  - label: PGLib case20758_epigrids
+    url: https://github.com/power-grid-lib/pglib-opf/blob/master/pglib_opf_case20758_epigrids.m
+title: PGLib Case 20758
+summary: Synthetic 20,758-bus Western US transmission snapshot for MATPOWER AC optimal-power-flow benchmarking.
+origins: [Synthetic, Benchmark]
+formats: [MATPOWER]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]
+buses: [20758]
+network: Transmission

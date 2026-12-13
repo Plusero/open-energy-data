@@ -1,0 +1,14 @@
+name: Liander Storingsdata (Grid Outage Data)
+access: direct
+region: NL
+description: event records of current and historical grid outages, accessible through an API for interruption
+  analysis. Records follow outage events rather than a fixed sampling interval
+links:
+  - url: https://www.liander.nl/over-ons/open-data#storingsdata
+title: Liander Grid Outages
+summary: Current and historical Liander grid-outage event records available through an interruption-analysis API.
+origins: [Measured]
+formats: [API]
+granularity: [Network, Asset]
+components:
+  - variables: [Outages]

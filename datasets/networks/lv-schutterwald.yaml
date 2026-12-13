@@ -1,0 +1,16 @@
+name: LV Schutterwald
+access: direct
+region: DE
+description: generic 0.4 kV network model supplying 1,506 customers from 14 MV/LV substations. Contains topology,
+  equipment parameters, and customer loads, with optional heat-pump loads for steady-state distribution studies
+links:
+  - label: Via pandapower
+    url: https://github.com/e2nIEE/pandapower/blob/7b972fcf6e99e9a8871dee4a0dade57362d5ab21/pandapower/networks/lv_schutterwald.json
+title: LV Schutterwald
+summary: Generic low-voltage network with customer loads, topology, equipment parameters, and 14 MV/LV substations.
+formats: [pandapower]
+granularity: [Network, Customer, Substation]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+voltage: [LV]
+network: Distribution

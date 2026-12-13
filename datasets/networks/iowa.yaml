@@ -1,0 +1,22 @@
+name: Iowa Distribution Test Systems
+access: direct
+region: US
+description: real 240-bus and 296-bus distribution-network models in OpenDSS, each paired with one year of
+  smart-meter data and quasi-static time-series analysis examples. The 240-bus dataset includes hourly customer
+  energy readings (kWh)
+links:
+  - url: https://wzy.ece.iastate.edu/Testsystem.html
+  - label: 240-bus data description
+    url: https://wzy.ece.iastate.edu/publication/DistributiontestsystemFinal_new.pdf
+title: Iowa Distribution Test Systems
+summary: Real 240- and 296-bus OpenDSS models paired with one year of smart-meter data and time-series examples.
+origins: [Real network, Measured, Benchmark]
+formats: [OpenDSS]
+granularity: [Network, Customer]
+components:
+  - variables: [Topology, Network parameters]
+  - variables: [Electricity demand, Load profiles]
+    seconds: [3600]
+buses: [240, 296]
+network: Distribution
+profiles: true

@@ -1,0 +1,29 @@
+{
+  "name": "open-energy-data",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "catalog": "node scripts/catalog.ts",
+    "dev": "npm run catalog && vite",
+    "build": "npm run catalog && tsc --noEmit && vite build --base=./",
+    "preview": "vite preview",
+    "test": "npm run catalog && node --test --test-isolation=none src/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/newsreader": "^5.2.0",
+    "lucide-react": "^0.523.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "yaml": "^2.8.3",
+    "zod": "^4.4.3"
+  }
+}

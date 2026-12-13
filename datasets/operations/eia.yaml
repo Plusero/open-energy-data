@@ -1,0 +1,17 @@
+name: EIA Open Data
+access: downloads
+region: US
+description: US energy time-series portal and API. Electricity products include hourly balancing-area demand,
+  forecasts, generation, and interchange, monthly generation and retail-price statistics, and annual state
+  data; coverage depends on the series
+links:
+  - url: https://www.eia.gov/opendata/
+title: EIA Electricity Data
+summary: US electricity demand, forecasts, generation, interchange, and price statistics from the EIA portal.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Region, Country]
+components:
+  - variables: [Electricity demand, Generation, Interchange]
+    seconds: [3600]
+  - variables: [Prices]

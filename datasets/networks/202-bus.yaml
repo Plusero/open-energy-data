@@ -1,0 +1,20 @@
+name: 202-bus distribution system
+access: direct
+region: unknown
+description: static 13.8 kV radial, balanced distribution-network case with 202 buses. The text file contains
+  bus load and branch parameters for feeder reconfiguration and power-flow studies
+links:
+  - label: GitHub
+    url: https://github.com/LuisGallego2019/ElectricalSystemsDataForReconfiguration
+title: 202-Bus Distribution System
+summary: Static 13.8 kV radial benchmark with 202 buses, loads, and branch parameters for feeder reconfiguration.
+origins: [Benchmark]
+formats: [TXT]
+granularity: [Network, Feeder]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+buses: [202]
+voltage: [MV]
+network: Distribution
+topology: Radial
+phases: Balanced

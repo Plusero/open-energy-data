@@ -1,0 +1,15 @@
+name: ENTSO-E Transparency Platform
+access: registration
+region: EU
+description: portal for reported and forecast European electricity demand, generation, cross-border flows,
+  balancing, and market prices. Time-series resolution, history, and geographic aggregation vary by country
+  and data product; an API supports automated access
+links:
+  - url: https://transparency.entsoe.eu/
+title: ENTSO-E Transparency
+summary: European demand, generation, cross-border flows, balancing, and market prices.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Country, Region]
+components:
+  - variables: [Electricity demand, Generation, Prices, Interchange, Balancing]

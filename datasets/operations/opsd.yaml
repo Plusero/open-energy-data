@@ -1,0 +1,21 @@
+name: Open Power System Data (OPSD)
+access: direct
+region: EU
+description: harmonized European time series for electricity demand, wind and solar generation, capacity, and
+  prices. The 2020-10-06 package mainly covers 2015–mid-2020, with hourly data and separate 15-/30-minute series
+  where available; supplied as CSV, XLSX, and SQLite
+links:
+  - url: https://open-power-system-data.org/
+  - label: time-series package
+    url: https://data.open-power-system-data.org/time_series/
+title: Open Power System Data
+summary: Harmonized European time series for electricity demand, renewable generation, capacity, and prices.
+origins: [Measured]
+formats: [CSV, XLSX, SQLite]
+granularity: [Country, Region]
+components:
+  - variables: [Electricity demand, Wind generation, Solar generation, Prices]
+    seconds: [3600, 900, 1800]
+    coverage: [2015, 2020]
+  - variables: [Capacity]
+    coverage: [2015, 2020]

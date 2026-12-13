@@ -1,0 +1,15 @@
+name: Liander Transportprognoses (Transport Forecasts)
+access: direct
+region: NL
+description: 15-minute consumption and feed-in forecasts (MW) per subnetwork, refreshed nightly, with actual
+  flows for the previous seven days; downloadable as CSV
+links:
+  - url: https://www.liander.nl/over-ons/open-data#transportprognoses
+title: Liander Transport Forecasts
+summary: 15-minute subnetwork consumption and feed-in forecasts with actual flows from the previous seven days.
+origins: [Forecast, Measured]
+formats: [CSV]
+granularity: [Network]
+components:
+  - variables: [Electricity demand, Generation]
+    seconds: [900]

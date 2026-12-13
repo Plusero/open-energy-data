@@ -1,0 +1,17 @@
+name: Enexis Opwekdata grootverbruikaansluitingen (Generation Data – Large Consumer Connections)
+access: registration
+region: NL
+description: asset inventory of registered wind and solar capacity (MW) at large connections, aggregated per
+  CBS neighbourhood. Separates installations under construction from those in operation at the publication
+  date
+links:
+  - label: Dataset
+    url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: data dictionary
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/toelichting-grootverbruikaansluitingen-opwekdata-open-dataset.pdf
+title: Enexis Large-Connection Generation
+summary: Registered wind and solar capacity at large connections by CBS neighbourhood.
+origins: [Derived]
+granularity: [Neighbourhood]
+components:
+  - variables: [Capacity]

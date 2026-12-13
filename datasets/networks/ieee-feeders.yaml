@@ -1,0 +1,16 @@
+name: IEEE Test Feeders
+access: direct
+region: unknown
+description: benchmark distribution-network models for unbalanced power-flow studies, with feeder topology,
+  line and transformer parameters, loads, and voltage-control equipment. Contents and model formats depend
+  on the selected feeder
+links:
+  - url: https://cmte.ieee.org/pes-testfeeders/
+title: IEEE Test Feeders
+summary: Benchmark distribution feeders with topology, equipment parameters, loads, and voltage-control equipment.
+origins: [Benchmark]
+granularity: [Network, Feeder]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+network: Distribution
+phases: Unbalanced

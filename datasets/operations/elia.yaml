@@ -1,0 +1,17 @@
+name: Elia Open Data
+access: direct
+region: BE
+description: Belgian electricity-system time series, including measured and forecast demand, generation, wind,
+  and solar output. The portal provides current and historical records with downloadable data and APIs; resolution
+  and coverage vary by product
+links:
+  - url: https://www.elia.be/en/grid-data/open-data
+  - label: data portal
+    url: https://opendata.elia.be/pages/home/
+title: Elia Electricity System Data
+summary: Belgian electricity demand, generation, wind, and solar time series with measured and forecast records.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Country, Region]
+components:
+  - variables: [Electricity demand, Generation, Wind generation, Solar generation]

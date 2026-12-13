@@ -1,0 +1,12 @@
+name: Liander Terugleverdata kleinverbruikaansluitingen (Feed-in Data – Small Consumer Connections)
+access: direct
+region: NL
+description: annual snapshots of aggregated small-customer electricity feed-in statistics, grouped by postal
+  code. Each record combines at least 10 connections; postal codes may be merged for anonymity
+links:
+  - url: https://www.liander.nl/over-ons/open-data#terugleverdata-kleinverbruikaansluitingen
+title: Liander Small-Consumer Feed-in
+summary: Aggregated annual electricity feed-in statistics for anonymized small customers by postal code.
+granularity: [Postal code]
+components:
+  - variables: [Generation]

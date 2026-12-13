@@ -1,0 +1,22 @@
+name: GO-e Dataset netrekenen (Distribution Network Flexibility)
+access: direct
+region: NL
+description: 48 Dutch low-voltage study networks in GNF format, including topology, connections, and neighbourhood
+  IDs, selected to represent neighbourhood archetypes. Bundled PV and private EV charging profiles support
+  congestion and flexibility studies for 2030 scenarios; public EV charging profiles are available separately
+  through the ElaadNL charging-profile generator. The landing page does not specify profile sampling intervals
+  or time coverage
+links:
+  - label: Project and documentation
+    url: https://www.projectgo-e.nl/rekenen-aan-flexibiliteit-in-distributienetten/
+  - label: dataset (3.0 GB ZIP)
+    url: https://www.projectgo-e.nl/wp-content/uploads/2024/09/D4-4-GO-e-Datasets.zip
+title: GO-e Distribution Networks
+summary: 48 Dutch low-voltage study networks with topology, neighbourhoods, PV, and EV charging profiles.
+formats: [GNF]
+granularity: [Network, Neighbourhood]
+components:
+  - variables: [Topology, Load profiles, Solar generation, EV charging]
+voltage: [LV]
+network: Distribution
+profiles: true

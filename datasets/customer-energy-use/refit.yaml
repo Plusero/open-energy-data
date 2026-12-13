@@ -1,0 +1,17 @@
+name: REFIT
+access: direct
+region: UK
+description: measured whole-house and appliance-level electrical power (W) from 20 UK homes, sampled every
+  8 seconds from October 2013 to June 2015. Cleaned CSV files support load analysis and energy disaggregation
+links:
+  - url: https://pureportal.strath.ac.uk/en/datasets/refit-electrical-load-measurements-cleaned/
+title: REFIT
+summary: Eight-second whole-house and appliance electricity measurements from 20 UK homes.
+origins: [Measured]
+formats: [CSV]
+granularity: [Household, Appliance]
+components:
+  - variables: [Electricity demand, Appliance demand]
+    seconds: [8]
+    coverage: [2013, 2015]
+households: 20

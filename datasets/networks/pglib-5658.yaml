@@ -1,0 +1,17 @@
+name: PGLib case5658_epigrids
+access: direct
+region: unknown
+description: 5,658-bus synthetic Florida transmission-network snapshot in MATPOWER format, with bus loads,
+  branch parameters, generator limits, and costs for AC optimal-power-flow benchmarking
+links:
+  - label: PGLib case5658_epigrids
+    url: https://github.com/power-grid-lib/pglib-opf/blob/master/pglib_opf_case5658_epigrids.m
+title: PGLib Case 5658
+summary: Synthetic 5,658-bus Florida transmission snapshot for MATPOWER AC optimal-power-flow benchmarking.
+origins: [Synthetic, Benchmark]
+formats: [MATPOWER]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]
+buses: [5658]
+network: Transmission

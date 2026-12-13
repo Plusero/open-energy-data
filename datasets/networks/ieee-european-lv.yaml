@@ -1,0 +1,25 @@
+name: IEEE PES European Low Voltage Test Feeder
+access: direct
+region: EU
+description: 0.416 kV radial network model with 906 LV buses and 55 single-phase loads. It combines real topology
+  with synthetic loads; the pandapower version provides three operating snapshots for unbalanced power-flow
+  studies
+links:
+  - label: Via PandaPower
+    url: https://pandapower.readthedocs.io/en/latest/networks/3phase_grids.html
+  - label: Via IEEE
+    url: https://cmte.ieee.org/pes-testfeeders/resources/
+  - label: load-profile provenance
+    url: https://sourceforge.net/p/electricdss/discussion/861977/thread/43642791/
+title: IEEE European LV Test Feeder
+summary: 0.416 kV radial feeder with 906 buses, synthetic loads, and three unbalanced operating snapshots.
+origins: [Real network, Synthetic, Benchmark]
+formats: [pandapower]
+granularity: [Network, Feeder]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+buses: [906]
+voltage: [LV]
+network: Distribution
+topology: Radial
+phases: Unbalanced

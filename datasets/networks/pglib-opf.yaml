@@ -1,0 +1,15 @@
+name: pglib-opf
+access: direct
+region: unknown
+description: IEEE PES benchmark library of steady-state AC optimal-power-flow cases in MATPOWER format. Cases
+  specify bus demand, network parameters, generator capabilities, operating limits, and costs for reproducible
+  optimization comparisons
+links:
+  - url: https://github.com/power-grid-lib/pglib-opf
+title: PGLib OPF
+summary: IEEE PES MATPOWER benchmark cases with demand, network parameters, generators, limits, and costs.
+origins: [Benchmark]
+formats: [MATPOWER]
+granularity: [Network, System]
+components:
+  - variables: [Topology, Network parameters, Electricity demand, Generation]

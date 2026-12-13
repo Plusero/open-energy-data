@@ -1,0 +1,16 @@
+name: Global Day Ahead Electricity Price Dataset
+access: archive
+region: Global
+description: compiled day-ahead electricity-price time series for 40 countries. CSV files are organized by
+  country and year, with timestamps, market or bidding-zone prices, and currency/unit metadata; sampling intervals
+  and historical coverage should be checked in the selected files
+links:
+  - url: https://ieee-dataport.org/documents/global-day-ahead-electricity-price-dataset
+  - label: open archive
+    url: https://data.mendeley.com/datasets/s54n4tyyz4/1
+title: Day-Ahead Electricity Prices
+summary: Compiled day-ahead electricity-price time series for 40 countries with market and bidding-zone prices.
+formats: [CSV]
+granularity: [Country, Region]
+components:
+  - variables: [Prices]

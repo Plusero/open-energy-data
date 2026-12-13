@@ -1,0 +1,17 @@
+name: PecanStreet
+access: package
+region: US
+description: measured household and circuit-level electricity time series, including appliance demand, solar
+  generation, and EV charging. Products include 1-second, 1-minute, and 15-minute data; household coverage
+  and history depend on the access package
+links:
+  - url: https://dataport.pecanstreet.org/
+  - label: data overview
+    url: https://www.pecanstreet.org/wp-content/uploads/2026/04/Pecan-Street-Data-Sheet-April-2026.pdf
+title: Pecan Street Energy Data
+summary: Household and circuit electricity time series with appliance, solar, and electric-vehicle data.
+origins: [Measured]
+granularity: [Household, Circuit, Appliance]
+components:
+  - variables: [Electricity demand, Appliance demand, Solar generation, EV charging]
+    seconds: [1, 60, 900]

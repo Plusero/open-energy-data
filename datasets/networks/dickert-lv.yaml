@@ -1,0 +1,18 @@
+name: Dickert LV Networks
+access: direct
+region: unknown
+description: synthetic low-voltage benchmark network models derived from a cluster analysis of German LV grid
+  properties. Variants differ in feeder length, line type, and customer grouping; the pandapower implementation
+  supplies assumed load and transformer parameters for power-flow studies
+links:
+  - label: Via PandaPower
+    url: https://pandapower.readthedocs.io/en/latest/networks/dickert_lv_networks.html
+title: Dickert LV Networks
+summary: Synthetic low-voltage pandapower benchmark networks with varied feeders, lines, customers, and loads.
+origins: [Synthetic, Benchmark]
+formats: [pandapower]
+granularity: [Network, Feeder]
+components:
+  - variables: [Topology, Network parameters, Electricity demand]
+voltage: [LV]
+network: Distribution
