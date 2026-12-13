@@ -29,6 +29,7 @@ const data = (catalog as Dataset[]).sort((a, b) => featuredRank(a) - featuredRan
 const index = new Map(data.map(d => [d.id, searchIndex(d)]))
 const indexes = [...index.values()]
 const initial = fromSearch(location.search, data)
+const examples = ['smart meter', 'NILM', 'power flow', 'EV charging', 'weather', 'outages']
 const pageSize = 12
 const groups = ruleGroups(data)
 function compared(hash: string) {
@@ -197,10 +198,13 @@ function App() {
           <p>Find datasets, network models, and data portals for energy research.</p>
           <div className="search">
             <Search size={22} />
-            <input ref={search} value={query} aria-label="Search datasets"
-              placeholder="Search datasets, variables, providers…"
-              onChange={e => searchFor(e.target.value)} />
+            <input ref={search} type="search" value={query} aria-label="Search datasets"
+              placeholder="Search topics, variables, places…"
+              onChange={e => searchFor(e.target.value)} onKeyDown={e => e.key === 'Escape' && searchFor('')} />
             {query ? <button aria-label="Clear search" onClick={() => { searchFor(''); search.current?.focus() }}><X size={20} /></button> : <kbd>/</kbd>}
+          </div>
+          <div className="examples"><span>Try</span>{examples.map(text =>
+            <button key={text} aria-pressed={query === text} onClick={() => searchFor(query === text ? '' : text)}>{text}</button>)}
           </div>
         </div>
       </section>

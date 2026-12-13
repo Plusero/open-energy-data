@@ -59,7 +59,7 @@ nav .current::after { content: ''; position: absolute; inset: auto 0 -1px; borde
   background: var(--scene) no-repeat right bottom / auto 100%, var(--hero);
   border-bottom: 1px solid var(--line);
 }
-.hero .wrap { padding-block: 51px 50px }
+.hero .wrap { padding-block: 46px 42px }
 .hero p { font-size: 17px; color: light-dark(#445f55, #c1d6d1); margin: 6px 0 25px; letter-spacing: -.015em }
 .search {
   background: var(--surface); border-radius: 12px; height: 58px; width: min(565px, 48%); padding-inline: 18px 16px;
@@ -68,6 +68,7 @@ nav .current::after { content: ''; position: absolute; inset: auto 0 -1px; borde
 .search:focus-within { outline: 2px solid light-dark(#498879, #80dec0); outline-offset: 1px }
 .search input { font-size: 16px; outline: 0; border: 0; flex: 1; min-width: 0; background: none; color: light-dark(#142e27, #f1f8f6); padding: 0 }
 .search input::placeholder { color: light-dark(#72817b, #9db3b0); opacity: 1 }
+.search input, .search input::-webkit-search-cancel-button { appearance: none }
 kbd { font: 14px monospace; color: light-dark(#66776f, #b7cdc7); border: 1px solid light-dark(#dfe4dd, #405757); border-radius: 5px; background: light-dark(#fafbf8, #203335); padding: 3px 8px }
 .explorer { display: grid; grid-template-columns: 252px 1fr; gap: clamp(32px, 3.2vw, 50px); padding: 33px 0 70px }
 .filter-title, .toolbar { height: 40px }
@@ -411,7 +412,22 @@ dd { white-space: pre-line; min-width: 0; overflow-wrap: anywhere }
 }
 
 /* Finding datasets */
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 15px; width: min(600px, 50%); font-size: 13.5px }
+.examples span { color: light-dark(#4d655c, #b3c9c3); font-weight: 550; margin-right: 2px }
+.examples button {
+  padding: 5px 11px; border-radius: 99px; font-weight: 580; color: var(--green);
+  background: light-dark(#ffffffc4, #0d1718b8); border: 1px solid light-dark(#cfdcd2, #3d5756);
+}
+.examples button:hover { background: var(--hover) }
+.examples button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: var(--on-green) }
 .no-results { max-width: 520px; margin-inline: auto }
 .no-results h3 { overflow-wrap: anywhere }
 .suggestion, .contribute a { display: inline; color: var(--green); font-weight: 650; text-decoration: underline; text-underline-offset: 3px }
 .no-results .contribute { font-size: 14px; margin-top: 8px }
+@media (max-width: 940px) {
+  .examples { width: 53% }
+}
+@media (max-width: 740px) {
+  .examples { width: 100%; margin-top: 12px; gap: 6px; font-size: 13px }
+  .examples button { padding: 4px 9px }
+}
