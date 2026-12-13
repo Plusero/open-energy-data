@@ -12,7 +12,8 @@ import { matches, parse, relevance, searchIndex, suggest } from './search.ts'
 import { Compare, Tray } from './Compare.tsx'
 import { maxCompare } from './comparison.ts'
 import { Requirements } from './Requirements.tsx'
-import { loadStudy, rank, ruleGroups, same, type Constraints, type Rule } from './requirements.ts'
+import { loadStudy, rank, ruleGroups, type Constraints, type Rule } from './requirements.ts'
+import { fromSearch, isStudy, toSearch } from './url.ts'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/newsreader'
 import './style.css'
@@ -27,6 +28,7 @@ const alphabetical = (a: Dataset, b: Dataset) => a.title.localeCompare(b.title, 
 const data = (catalog as Dataset[]).sort((a, b) => featuredRank(a) - featuredRank(b) || alphabetical(a, b))
 const index = new Map(data.map(d => [d.id, searchIndex(d)]))
 const indexes = [...index.values()]
+const initial = fromSearch(location.search, data)
 const pageSize = 12
 const groups = ruleGroups(data)
 function compared(hash: string) {
@@ -34,7 +36,6 @@ function compared(hash: string) {
   const ids = [...new Set(hash.slice(9).split(','))]
   return ids.flatMap(id => data.filter(d => d.id === id)).slice(0, maxCompare)
 }
-const studyUrl = '?study=load-disaggregation'
 
 function ThemePicker() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? '')
@@ -63,13 +64,13 @@ function ThemePicker() {
 
 function App() {
   const [route, setRoute] = useState(location.hash)
-  const [query, setQuery] = useState('')
-  const [selection, setSelection] = useState<Constraints>(empty)
-  const [rules, setRules] = useState<Rule[]>(location.search === studyUrl ? loadStudy : [])
+  const [query, setQuery] = useState(initial.query)
+  const [selection, setSelection] = useState<Constraints>(initial.selection)
+  const [rules, setRules] = useState<Rule[]>(initial.rules)
   const [selectedData, setSelectedData] = useState(() => compared(location.hash))
   const [showAllAlternatives, setShowAllAlternatives] = useState(false)
-  const [sort, setSort] = useState('Featured')
-  const [list, setList] = useState(false)
+  const [sort, setSort] = useState(initial.sort)
+  const [list, setList] = useState(initial.list)
   const [limit, setLimit] = useState(pageSize)
   const search = useRef<HTMLInputElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -107,6 +108,11 @@ function App() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [route])
 
+  useEffect(() => {
+    const search = toSearch({ query, selection, rules, sort, list })
+    if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash)
+  }, [query, selection, rules, sort, list])
+
   function searchFor(text: string) {
     setQuery(text)
     setLimit(pageSize)
@@ -117,12 +123,7 @@ function App() {
     setShowAllAlternatives(false)
   }
   function applyRules(next: Rule[]) {
-    const isStudy = next.length === loadStudy.length && loadStudy.every(r =>
-      next.some(n => same(n, r) && n.priority === r.priority))
-    if (isStudy !== (location.search === studyUrl)) {
-      history.replaceState(null, '', location.pathname + (isStudy ? studyUrl : '') + location.hash)
-    }
-    setRules(isStudy ? loadStudy : next)
+    setRules(isStudy(next) ? loadStudy : next)
     setSort('Featured')
     setLimit(pageSize)
     setShowAllAlternatives(false)
