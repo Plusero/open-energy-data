@@ -2,6 +2,8 @@ import type { Dataset } from '../scripts/catalog.ts'
 import { access, categories, regions } from './metadata.ts'
 
 export const facets = {
+  requirements: 'Must include',
+  householdMetadata: 'Household metadata',
   category: 'Category',
   access: 'Access',
   origins: 'Data origin',
@@ -19,6 +21,11 @@ export const facets = {
 export type Facet = keyof typeof facets
 export type Filters = Partial<Record<Facet, string[]>>
 export const facetKeys = Object.keys(facets) as Facet[]
+export const disaggregation = ['Household load time series', 'Grid topology', 'Household metadata']
+
+export function requireAll(key: Facet) {
+  return key === 'requirements' || key === 'householdMetadata'
+}
 
 export function interval(seconds: number) {
   if (seconds < 1) return `${Math.round(1 / seconds)} Hz`
@@ -30,6 +37,11 @@ export function interval(seconds: number) {
 
 export function values(d: Dataset, key: Facet): string[] {
   switch (key) {
+    case 'requirements': return [
+      ...(d.components.some(c => c.householdLoad) ? ['Household load time series'] : []),
+      ...(d.components.some(c => c.variables.includes('Topology')) ? ['Grid topology'] : []),
+      ...(d.householdMetadata ? ['Household metadata'] : []),
+    ]
     case 'category': return [categories[d.category]]
     case 'region': return [regions[d.region]]
     case 'access': return [access[d.access][0]]
@@ -44,6 +56,7 @@ export function values(d: Dataset, key: Facet): string[] {
 }
 
 export function options(data: Dataset[], key: Facet) {
+  if (key === 'requirements') return disaggregation
   if (key === 'category') return Object.values(categories)
   if (key === 'resolution') {
     const seconds = data.flatMap(d => d.components.flatMap(c => c.seconds ?? []))
@@ -72,10 +85,14 @@ export function matches(d: Dataset, filters: Filters, year: string, minBuses: st
   for (const key of Object.keys(filters) as Facet[]) {
     if (key === 'variables' || key === 'resolution') continue
     const selected = filters[key]!
-    if (selected.length && !values(d, key).some(value => selected.includes(value))) return false
+    if (!selected.length) continue
+    const available = values(d, key)
+    if (requireAll(key) ? !selected.every(v => available.includes(v)) : !selected.some(v => available.includes(v))) return false
   }
-  // An interval or time range only applies to the variables in that component.
+  // Keep interval and year constraints on the requested load series.
+  const needLoad = filters.requirements?.includes('Household load time series') && (year || filters.resolution?.length)
   return d.components.some(c =>
+    (!needLoad || c.householdLoad) &&
     (!filters.variables?.length || c.variables.some(name => filters.variables!.includes(name))) &&
     (!filters.resolution?.length || c.seconds?.some(s => filters.resolution!.includes(interval(s)))) &&
     (!year || (c.coverage && c.coverage[0] <= Number(year) && c.coverage[1] >= Number(year)))

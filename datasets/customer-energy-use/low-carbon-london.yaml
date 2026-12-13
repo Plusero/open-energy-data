@@ -11,8 +11,10 @@ summary: Half-hourly measured electricity consumption from 5,567 London househol
 origins: [Measured]
 formats: [CSV]
 granularity: [Household]
+householdMetadata: [Tariff group]
 components:
   - variables: [Electricity demand]
+    householdLoad: true
     seconds: [1800]
     coverage: [2011, 2014]
   - variables: [Prices]

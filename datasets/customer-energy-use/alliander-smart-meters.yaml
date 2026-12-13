@@ -3,7 +3,7 @@ access: direct
 region: NL
 description: 'cleaned smart-meter time series from about 80 households: electricity at 15-minute intervals
   (May 2012–March 2014) and gas at hourly intervals (May 2012–January 2014), with anonymized household and
-  dwelling metadata'
+  dwelling metadata. The Klanttypering file links household type, dwelling type and building age by customer ID'
 links:
   - url: https://www.liander.nl/over-ons/open-data#verbruiksdata-slimme-meter
   - label: data description
@@ -12,8 +12,10 @@ title: Alliander Smart Meters
 summary: Smart-meter electricity and gas time series from about 80 anonymized Dutch households.
 origins: [Measured]
 granularity: [Household]
+householdMetadata: [Household type, Dwelling type]
 components:
   - variables: [Electricity demand]
+    householdLoad: true
     seconds: [900]
     coverage: [2012, 2014]
   - variables: [Gas demand]

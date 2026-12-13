@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Dataset } from '../scripts/catalog.ts'
 import data from './catalog.json' with { type: 'json' }
-import { hasTerms, matches, keywords, searchText, type Filters } from './search.ts'
+import { disaggregation, hasTerms, matches, keywords, searchText, type Filters } from './search.ts'
 
 function find(id: string) {
   const d = (data as Dataset[]).find(d => d.id === id)
@@ -41,4 +41,29 @@ test('search combines terms across text and metadata', () => {
   const terms = keywords('OpenDSS  smart-meter United States')
   assert.ok(hasTerms(searchText(find('iowa')), terms))
   assert.ok(!hasTerms(searchText(find('smart-ds')), terms))
+})
+
+test('load disaggregation needs household series, network connections and linked metadata together', () => {
+  const study = { requirements: disaggregation }
+  const eligible = (id: string) => matches(find(id), study, '', '')
+  assert.ok(eligible('smart-ds'))
+  assert.ok(!eligible('iowa'))
+  assert.ok(!eligible('go-e'))
+  assert.ok(!eligible('heapo'))
+  assert.ok(!eligible('ausgrid'))
+  assert.ok(!eligible('cigre-lv'))
+  assert.ok(matches(find('smart-ds'), { ...study, resolution: ['15 min'] }, '2018', ''))
+  assert.ok(!matches(find('smart-ds'), { ...study, resolution: ['1 hr'] }, '2018', ''))
+})
+
+test('household fields are cumulative and do not infer ownership from a charging series', () => {
+  const fields = ['PV capacity', 'EV presence']
+  assert.ok(matches(find('smart-ds'), { householdMetadata: fields }, '', ''))
+  assert.ok(!matches(find('ausgrid'), { householdMetadata: fields }, '', ''))
+  assert.ok(!matches(find('pecan-street'), { householdMetadata: ['EV presence'] }, '', ''))
+  const all = { householdMetadata: [...fields, 'Number of residents'] }
+  assert.ok(matches(find('heapo'), all, '', ''))
+  assert.ok(!matches(find('smart-ds'), all, '', ''))
+  assert.ok(!matches(find('heapo'), { ...all, requirements: ['Grid topology'] }, '', ''))
+  assert.ok(!matches(find('alliander-smart-meters'), { requirements: ['Household load time series'], resolution: ['1 hr'] }, '', ''))
 })

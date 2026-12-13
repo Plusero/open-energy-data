@@ -8,6 +8,7 @@ const text = z.string().trim().min(1)
 const labels = z.array(text).min(1)
 const component = z.strictObject({
   variables: labels,
+  householdLoad: z.literal(true).optional(),
   seconds: z.array(z.number().positive()).min(1).optional(),
   coverage: z.tuple([z.int(), z.int()]).refine(([start, end]) => start <= end).optional(),
 })
@@ -28,6 +29,7 @@ const dataset = z.strictObject({
   granularity: labels.optional(),
   formats: labels.optional(),
   license: text.optional(),
+  householdMetadata: labels.optional(),
   households: z.int().positive().optional(),
   buses: z.array(z.int().positive()).min(1).optional(),
   voltage: z.array(z.enum(['LV', 'MV', 'HV', 'EHV'])).min(1).optional(),

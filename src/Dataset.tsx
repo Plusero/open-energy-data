@@ -29,7 +29,12 @@ export function Card({ d }: { d: Dataset }) {
   const size = d.buses?.length === 1 && d.buses[0].toLocaleString('en')
   return <a className="card" href={`#dataset/${d.id}`}>
     <div className="card-top"><Category d={d} /><Access d={d} /></div>
-    <div className="card-content"><h3>{d.title}</h3><p>{d.summary}</p></div>
+    <div className="card-content">
+      <h3>{d.title}</h3><p>{d.summary}</p>
+      {d.householdMetadata && <div className="tags" aria-label="Household metadata">
+        {d.householdMetadata.map(field => <span key={field}>{field}</span>)}
+      </div>}
+    </div>
     <div className="card-bottom">
       {d.region !== 'unknown' && <span><MapPin />{regions[d.region]}</span>}
       {seconds ? <span><Clock3 />{seconds.length > 2 ? interval(Math.min(...seconds)) + '–' + interval(Math.max(...seconds)) : seconds.map(interval).join(' / ')}</span>
@@ -49,6 +54,7 @@ export function Detail({ d, back }: { d: Dataset; back: () => void }) {
     ['Formats', d.formats?.join(', ')],
     ['License', d.license],
     ['Households', d.households?.toLocaleString('en')],
+    ['Household metadata', d.householdMetadata?.join(', ')],
     ['Buses', d.buses?.map(n => n.toLocaleString('en')).join(' / ')],
     ['Network type', d.network],
     ['Voltage level', d.voltage?.join(', ')],

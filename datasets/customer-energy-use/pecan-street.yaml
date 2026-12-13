@@ -14,4 +14,5 @@ origins: [Measured]
 granularity: [Household, Circuit, Appliance]
 components:
   - variables: [Electricity demand, Appliance demand, Solar generation, EV charging]
+    householdLoad: true
     seconds: [1, 60, 900]

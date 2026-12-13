@@ -1,20 +1,42 @@
 name: SMART-DS
 access: direct
 region: US
-description: synthetic distribution-network models bundled with customer load and weather time series, distributed-energy-resource
-  scenarios, and outage scenarios. OpenDSS networks and associated profiles support time-series power-flow
-  and resilience studies; geographic and temporal coverage depend on the release
+description: synthetic US distribution networks with customer loads, end-use breakdowns, weather and
+  outage scenarios. For load disaggregation, use the 2018 Austin P1R high-solar scenario. Match the
+  residential load ID load_p1rlv10078 in the EV placement file to the two split-phase loads ending
+  in _1 and _2 in Loads.dss. They share bus p1rlv10078 and the 15-minute profile res_kw_6616_pu.
+  Lines.dss connects that bus to the feeder and PVSystems.dss gives its 3 kW PV rating (Pmpp).
+  EV presence indicates a simulated placement. The placement file contains no charging time series
 links:
   - label: Dataset
     url: https://data.openei.org/submissions/2981
-  - label: project overview
+  - label: Project overview
     url: https://www.nrel.gov/grid/smart-ds
+  - label: SMART-DS user guide
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/User_Guide/Readme.pdf
+  - label: Austin · Household loads
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/2018/AUS/P1R/scenarios/solar_high_batteries_none_timeseries/opendss/p1rhs0_1247/p1rhs0_1247--p1rdt5663/Loads.dss
+  - label: Austin · Load profile (per unit)
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/2018/AUS/P1R/profiles/res_kw_6616_pu.csv
+  - label: Austin · End uses (Parquet)
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/2018/AUS/P1R/load_data/res_6616.parquet
+  - label: Austin · Feeder lines
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/2018/AUS/P1R/scenarios/solar_high_batteries_none_timeseries/opendss/p1rhs0_1247/p1rhs0_1247--p1rdt5663/Lines.dss
+  - label: Austin · PV capacity
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/2018/AUS/P1R/scenarios/solar_high_batteries_none_timeseries/opendss/p1rhs0_1247/p1rhs0_1247--p1rdt5663/PVSystems.dss
+  - label: Austin · Residential EV placements
+    url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/placements/AUS/P1R/ev_residential=H.json
 title: SMART-DS
-summary: Synthetic distribution networks with customer loads, weather, and outage scenarios.
+summary: Synthetic household loads linked to feeder topology, PV ratings and residential EV placements.
 origins: [Synthetic]
-formats: [OpenDSS]
-granularity: [Network, Feeder]
+formats: [OpenDSS, Parquet, CSV, JSON]
+granularity: [Network, Feeder, Household]
+householdMetadata: [PV capacity, EV presence]
 components:
-  - variables: [Topology, Network parameters, Load profiles, Weather, Generation, Outages]
+  - variables: [Topology, Network parameters, Weather, Generation, Outages]
+  - variables: [Load profiles, Electricity demand, Active power, Reactive power]
+    householdLoad: true
+    seconds: [900]
+    coverage: [2016, 2018]
 network: Distribution
 profiles: true

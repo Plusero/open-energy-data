@@ -3,7 +3,9 @@ access: direct
 region: CH
 description: measured smart-meter electricity consumption from 1,408 households with heat pumps in the canton
   of Zurich, at 15-minute and daily resolutions (2018-11-03 to 2024-03-21), plus household metadata, weather
-  data from 8 stations, and 410 on-site inspection protocols
+  data from 8 stations, and 410 on-site inspection protocols. Use Household_ID to join meter data with survey and inspection
+  records. Inspection fields include PV capacity in kWp, EV or plug-in hybrid presence and resident count.
+  Field availability varies by household
 links:
   - label: Dataset
     url: https://zenodo.org/records/15056919
@@ -11,12 +13,16 @@ links:
     url: https://doi.org/10.1145/3679240.3734637
   - label: code and data loader
     url: https://github.com/tbrumue/heapo
+  - label: Household fields (Tables 4 and 5)
+    url: https://arxiv.org/pdf/2503.16993#page=9
 title: HEAPO Heat Pump Loads
-summary: Electricity consumption from 1,408 heat-pump households with weather and inspection data.
+summary: Measured heat-pump household loads with survey data and inspection records for a subset of homes.
 origins: [Measured]
 granularity: [Household, Station]
+householdMetadata: [PV capacity, EV presence, Number of residents, Dwelling type]
 components:
   - variables: [Electricity demand]
+    householdLoad: true
     seconds: [900, 86400]
     coverage: [2018, 2024]
   - variables: [Weather]

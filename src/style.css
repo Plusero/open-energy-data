@@ -76,7 +76,20 @@ details select, .number input { padding: 8px; margin-bottom: 16px; width: 100%; 
 .hint { color: #63756e; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px }
 .results { min-width: 0 }
 .toolbar { margin-bottom: 18px; gap: 20px }
-.toolbar h2 { margin-right: auto; font-size: 24px }
+.toolbar h2 { font-size: 24px }
+.study {
+  margin-right: auto; padding: 8px 11px; border: 1px solid #bdd6ca; border-radius: 9px;
+  font-size: 14px; font-weight: 600; color: var(--green); background: white;
+}
+.study:hover { background: #e6f4eb }
+.study[aria-pressed=true] { background: var(--green); border-color: var(--green); color: white }
+.match-note { margin: -10px 0 14px; font-size: 13px }
+.alternatives { margin-top: 24px; padding: 18px 20px; border-left: 3px solid #e8ad66; background: #faf6ea }
+.alternatives h3 { font-size: 17px }
+.alternatives p { margin: 6px 0 10px; font-size: 14px }
+.alternatives a { color: var(--green); font-size: 15px; font-weight: 650; gap: 5px; width: fit-content }
+.card-content .tags { margin-top: 14px; gap: 5px }
+.card-content .tags span { font-size: 12px; padding: 4px 7px; color: #355749; background: #eef4f1 }
 .sort { font-size: 14px; gap: 6px; position: relative; color: var(--muted) }
 .sort select { appearance: none; font-weight: 600; color: #20392f; background: transparent; padding: 8px 18px 8px 0; border: none }
 .sort svg { position: absolute; right: 0; pointer-events: none; color: #264339 }
@@ -158,7 +171,7 @@ dd { font-weight: 550 }
 .about p + p { margin-top: 16px }
 .about p a { display: inline; color: var(--green); text-decoration: underline }
 @media (max-width: 1310px) {
-  .hero { background-size: 61% 100% }
+  .hero { background-size: auto 100% }
   .hero .wrap { padding-block: 42px }
   .hero p { font-size: 16px }
   .explorer { grid-template-columns: 230px 1fr; gap: 30px }
@@ -181,6 +194,9 @@ dd { font-weight: 550 }
   .search { width: 53%; padding-inline: 13px; gap: 8px; height: 52px }
   .explorer { display: block; padding-block: 24px 50px }
   .desktop { display: none }
+  .toolbar { flex-wrap: wrap; height: auto; row-gap: 12px }
+  .toolbar h2 { margin-right: auto }
+  .study { order: 5; width: 100% }
   .mobile-filter { display: flex; padding: 8px 12px; font-size: 14px }
   .detail-grid { grid-template-columns: 1fr 280px; gap: 5% }
   .sources { padding: 18px }

@@ -18,8 +18,10 @@ summary: Half-hourly household consumption and photovoltaic generation from 300 
 origins: [Measured]
 formats: [CSV]
 granularity: [Household]
+householdMetadata: [PV capacity, Postcode]
 components:
   - variables: [Electricity demand, Solar generation]
+    householdLoad: true
     seconds: [1800]
     coverage: [2010, 2013]
 households: 300

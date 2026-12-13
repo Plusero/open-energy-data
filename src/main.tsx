@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft, ArrowUpRight, ChevronDown, Github, LayoutGrid, List, Search, SearchX,
+  ArrowLeft, ArrowUpRight, ChevronDown, Github, LayoutGrid, List, ListChecks, Search, SearchX,
   SlidersHorizontal, X,
 } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
 import { FilterPanel, chosen, empty, toggle, type Selection } from './Filters.tsx'
-import { hasTerms, keywords, matches, searchText } from './search.ts'
+import { disaggregation, hasTerms, keywords, matches, searchText } from './search.ts'
 import logo from './logo.svg'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/newsreader'
@@ -24,11 +24,13 @@ const alphabetical = (a: Dataset, b: Dataset) => a.title.localeCompare(b.title, 
 const data = (catalog as Dataset[]).sort((a, b) => rank(a) - rank(b) || alphabetical(a, b))
 const index = new Map(data.map(d => [d.id, searchText(d)]))
 const pageSize = 12
+const study = { ...empty, filters: { requirements: disaggregation } }
+const studyUrl = '?study=load-disaggregation'
 
 function App() {
   const [route, setRoute] = useState(location.hash)
   const [query, setQuery] = useState('')
-  const [selection, setSelection] = useState(empty)
+  const [selection, setSelection] = useState<Selection>(location.search === studyUrl ? study : empty)
   const [sort, setSort] = useState('Featured')
   const [list, setList] = useState(false)
   const [limit, setLimit] = useState(pageSize)
@@ -65,6 +67,10 @@ function App() {
   }, [route])
 
   function change(next: Selection) {
+    const active = disaggregation.every(r => next.filters.requirements?.includes(r))
+    if (active !== (location.search === studyUrl)) {
+      history.replaceState(null, '', location.pathname + (active ? studyUrl : '') + location.hash)
+    }
     setSelection(next)
     setLimit(pageSize)
   }
@@ -75,7 +81,13 @@ function App() {
   const terms = keywords(query)
   const searched = data.filter(d => hasTerms(index.get(d.id)!, terms))
   const { filters, year, minBuses } = selection
+  const studyActive = disaggregation.every(r => filters.requirements?.includes(r))
   const results = searched.filter(d => matches(d, filters, year, minBuses))
+  const alternatives = studyActive ? searched.filter(d => !results.includes(d) && matches(d, {
+    ...filters,
+    requirements: disaggregation.filter(r => r !== 'Grid topology'),
+    householdMetadata: [...(filters.householdMetadata ?? []), 'PV capacity', 'EV presence', 'Number of residents'],
+  }, year, minBuses)) : []
   if (sort === 'Name A–Z') results.sort(alphabetical)
   if (sort === 'Name Z–A') results.sort((a, b) => alphabetical(b, a))
   const selected = chosen(selection)
@@ -101,7 +113,8 @@ function App() {
       <h1>About Open Energy Data</h1>
       <p>Open Energy Data is a community catalog of {data.length} energy datasets, network models, and data portals. It links to the original providers, who host the data and set the terms of use.</p>
       <h2>Finding a dataset</h2>
-      <p>Search by name, provider, or topic. Select several options within a filter to match any of them. Different filters work together. For example, selecting weather and a five-minute sampling interval finds sources that offer five-minute weather data.</p>
+      <p>Search by name, provider, or topic. Must include and Household metadata require every checked item. Other filters match any option within a group. Different filters work together.</p>
+      <p>Load disaggregation selects household load time series, grid topology and linked household metadata. Pick individual fields to narrow the results. Metadata may describe simulated households or cover only a subset of homes.</p>
       <p>Coverage shows calendar years represented in the data. Sampling intervals describe the observations, independently of how often the provider publishes updates. If a value is undocumented, that entry won’t appear when you filter on it.</p>
       <h2>Contribute</h2>
       <p>Found a missing resource or an outdated entry? <a href={github + '/issues/new'}>Suggest a change on GitHub</a> or <a href={github + '#contributing'}>edit the catalog</a>.</p>
@@ -125,6 +138,12 @@ function App() {
         <section className="results">
           <div className="toolbar">
             <h2 aria-live="polite">{count}</h2>
+            <button className="study" aria-pressed={studyActive} onClick={() => {
+              setQuery('')
+              change(studyActive ? empty : study)
+            }}>
+              <ListChecks size={17} />Load disaggregation
+            </button>
             <button className="mobile-filter" onClick={() => dialog.current?.showModal()}>
               <SlidersHorizontal size={16} /> Filters{selected.length ? ` (${selected.length})` : ''}
             </button>
@@ -135,10 +154,10 @@ function App() {
               </select>
               <ChevronDown size={16} />
             </label>
-            <div className="views">
+            {results.length > 1 && <div className="views">
               <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}><LayoutGrid /></button>
               <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}><List /></button>
-            </div>
+            </div>}
           </div>
           {selected.length > 0 && <div className="selected">
             {selected.map(({ key, label }) => <button key={key + label} onClick={() => change(
@@ -150,9 +169,14 @@ function App() {
             <p>Try a different search or remove a filter.</p>
             <button className="primary" onClick={() => { setQuery(''); change(empty) }}>Clear search and filters</button>
           </div>}
-          <div className={list ? 'cards list' : 'cards'}>
+          <div className={list || (studyActive && results.length === 1) ? 'cards list' : 'cards'}>
             {results.slice(0, limit).map(d => <Card key={d.id} d={d} />)}
           </div>
+          {alternatives.length > 0 && <section className="alternatives">
+            <h3>Need resident counts?</h3>
+            <p>PV capacity, EV presence and resident counts are available here. Grid topology is unverified.</p>
+            {alternatives.map(d => <a key={d.id} href={`#dataset/${d.id}`}>{d.title} <ArrowUpRight size={16} /></a>)}
+          </section>}
           {limit < results.length && <button className="more" onClick={() => setLimit(limit + pageSize)}>Show more datasets<ChevronDown size={18} /></button>}
         </section>
       </div>

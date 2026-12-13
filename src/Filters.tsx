@@ -1,6 +1,6 @@
 import { ChevronDown, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
-import { facetKeys, facets, matches, options, type Facet, type Filters } from './search.ts'
+import { facetKeys, facets, matches, options, requireAll, type Facet, type Filters } from './search.ts'
 
 export type Selection = { filters: Filters; year: string; minBuses: string }
 export const empty: Selection = { filters: {}, year: '', minBuses: '' }
@@ -37,13 +37,16 @@ export function FilterPanel({ data, searched, selection, change, close }: Props)
   function group(key: Facet) {
     const labels = options(data, key)
     const active = filters[key] ?? []
-    return <details key={key} open={['category', 'access', 'origins'].includes(key) || active.length > 0}>
+    const showFields = key === 'householdMetadata' && filters.requirements?.includes('Household metadata')
+    return <details key={key} open={showFields || ['category', 'access', 'origins'].includes(key) || active.length > 0}>
       <summary>{facets[key]}{active.length > 0 && <span className="badge">{active.length}</span>}<ChevronDown /></summary>
+      {key === 'householdMetadata' && <p className="match-note">Require every selected field.</p>}
       <div className="choices">
         {labels.map(label => {
-          const candidate = { ...filters, [key]: [label] }
-          const count = searched.filter(d => matches(d, candidate, year, minBuses)).length
           const checked = active.includes(label)
+          const choices = requireAll(key) ? (checked ? active : [...active, label]) : [label]
+          const candidate = { ...filters, [key]: choices }
+          const count = searched.filter(d => matches(d, candidate, year, minBuses)).length
           return <label key={label}>
             <input type="checkbox" checked={checked} disabled={!checked && !count}
               onChange={() => change(toggle(selection, key, label))} />
@@ -62,7 +65,7 @@ export function FilterPanel({ data, searched, selection, change, close }: Props)
       </button>
       {close && <button className="icon" aria-label="Close filters" onClick={close}><X /></button>}
     </div>
-    {facetKeys.slice(0, 5).map(group)}
+    {facetKeys.slice(0, facetKeys.indexOf('variables')).map(group)}
     <details open={!!year}>
       <summary>Year covered<ChevronDown /></summary>
       <select aria-label="Year covered" value={year} onChange={e => change({ ...selection, year: e.target.value })}>
@@ -70,7 +73,7 @@ export function FilterPanel({ data, searched, selection, change, close }: Props)
         {[...new Set(years)].sort((a, b) => b - a).map(y => <option key={y}>{y}</option>)}
       </select>
     </details>
-    {facetKeys.slice(5).map(group)}
+    {facetKeys.slice(facetKeys.indexOf('variables')).map(group)}
     <details open={!!minBuses}>
       <summary>Network size<ChevronDown /></summary>
       <label className="number">Minimum buses

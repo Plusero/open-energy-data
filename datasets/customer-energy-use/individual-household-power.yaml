@@ -11,6 +11,7 @@ origins: [Measured]
 granularity: [Household]
 components:
   - variables: [Active power, Reactive power, Voltage, Current, Electricity demand]
+    householdLoad: true
     seconds: [60]
     coverage: [2006, 2010]
 households: 1
