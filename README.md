@@ -1,6 +1,5 @@
 # open-energy-data
 
-A curated catalog of energy datasets, network models, and data portals.
 
 **[Explore the interactive catalog](https://plusero.github.io/open-energy-data/)** · [Find load disaggregation data](https://plusero.github.io/open-energy-data/?study=load-disaggregation) · [Contribute a dataset](#contributing)
 
@@ -10,13 +9,17 @@ Resources are grouped by their main content and listed once. Access requirements
 
 Descriptions identify the data form, variables, and temporal resolution and coverage where documented. Publication update frequency is separate from the sampling interval.
 
-- [Customer energy use](#customer-energy-use)
-- [Power system operations and markets](#power-system-operations-and-markets)
-- [Weather and solar resources](#weather-and-solar-resources)
-- [Network models and test systems](#network-models-and-test-systems)
-- [Grid assets and geospatial data](#grid-assets-and-geospatial-data)
-- [Disturbances, data quality, and cybersecurity](#disturbances-data-quality-and-cybersecurity)
-- [Language-model training](#language-model-training)
+- [open-energy-data](#open-energy-data)
+  - [Customer energy use](#customer-energy-use)
+  - [Power system operations and markets](#power-system-operations-and-markets)
+  - [Weather and solar resources](#weather-and-solar-resources)
+  - [Network models and test systems](#network-models-and-test-systems)
+  - [Grid assets and geospatial data](#grid-assets-and-geospatial-data)
+    - [Generation installations and capacity](#generation-installations-and-capacity)
+    - [Asset locations and infrastructure plans](#asset-locations-and-infrastructure-plans)
+  - [Disturbances, data quality, and cybersecurity](#disturbances-data-quality-and-cybersecurity)
+  - [Language-model training](#language-model-training)
+  - [Contributing](#contributing)
 
 ## Customer energy use
 
