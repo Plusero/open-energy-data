@@ -8,7 +8,10 @@ import { interval, seriesMatches } from './search.ts'
 import { CompareButton, type Shortlist } from './Compare.tsx'
 import { facts } from './comparison.ts'
 import { MatchInfo } from './Requirements.tsx'
-import type { Constraints, Result } from './requirements.ts'
+import { evaluate, type Constraints, type Result } from './requirements.ts'
+
+const none: Constraints = { filters: {}, year: '', minBuses: '' }
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
 const categoryIcons = {
   'customer-energy-use': HousePlug, operations: Activity, networks: Network, weather: CloudSun,
@@ -56,9 +59,14 @@ export function Card({ result, shortlist, limits }: { result: Result; shortlist:
   </article>
 }
 
-export function Detail({ d, back, shortlist }: { d: Dataset; back: () => void; shortlist: Shortlist }) {
+export function Detail({ d, back, shortlist, similar }: { d: Dataset; back: () => void; shortlist: Shortlist; similar: Dataset[] }) {
   const properties = Object.entries(facts(d)).filter(([label, value]) => value ||
     ['License', 'Formats', 'Metadata checked'].includes(label))
+  // The open archive avoids a subscription. Otherwise the first link is the provider's dataset page.
+  const source = d.links.find(l => l.label === 'open archive') ?? d.links[0]
+  const get = <a className="primary get" target="_blank" rel="noreferrer" href={source.url}>
+    <span>Get the data<small>{host(source.url)}</small></span><ArrowUpRight size={19} />
+  </a>
   return <main tabIndex={-1} className="wrap page">
     <button className="back" onClick={back}><ArrowLeft size={17} />Back to datasets</button>
     <div className="detail-grid">
@@ -67,6 +75,7 @@ export function Detail({ d, back, shortlist }: { d: Dataset; back: () => void; s
         <h1>{d.title}</h1>
         {d.title !== d.name && <p className="full-name">{d.name}</p>}
         <p className="description">{d.description[0].toUpperCase() + d.description.slice(1)}.</p>
+        <div className="quick-get">{get}</div>
         <h2>Variables and coverage</h2>
         {d.components.map(({ variables, seconds, coverage, units }, i) => <section className="component" key={i}>
           <div className="tags">{variables.map(v => <span key={v}>{v}</span>)}</div>
@@ -79,16 +88,23 @@ export function Detail({ d, back, shortlist }: { d: Dataset; back: () => void; s
         <dl>{properties.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? 'Unknown'}</dd></div>)}</dl>
       </article>
       <aside className="sources">
-        <CompareButton d={d} shortlist={shortlist} />
         <h2>Access and resources</h2>
         <Access d={d} />
         {d.access !== 'direct' && <p>{access[d.access][1].replace(/[✓📝🔒] ?/gu, '').replace(/^./, c => c.toUpperCase())}.</p>}
-        {d.links.map(({ url, label, kind }) => <a key={url} className={`source${label === 'open archive' ? ' archive' : ''}`}
+        {get}
+        <CompareButton d={d} shortlist={shortlist} />
+        {d.links.filter(l => l !== source).map(({ url, label, kind }) => <a key={url} className="source"
           target="_blank" rel="noreferrer" href={url}>
-          {kind === 'doi' ? new URL(url).pathname.slice(1) : label ?? new URL(url).hostname.replace(/^www\./, '')} <ArrowUpRight size={17} />
+          {kind === 'doi' ? new URL(url).pathname.slice(1) : label ?? host(url)} <ArrowUpRight size={17} />
         </a>)}
         {d.license === 'CC BY 4.0' && <a className="source" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 terms <ArrowUpRight size={17} /></a>}
       </aside>
     </div>
+    {similar.length > 0 && <section className="similar">
+      <h2>Similar datasets</h2>
+      <div className="cards">
+        {similar.map(x => <Card key={x.id} result={evaluate(x, [], none)} shortlist={shortlist} limits={none} />)}
+      </div>
+    </section>}
   </main>
 }

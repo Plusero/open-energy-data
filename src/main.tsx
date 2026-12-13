@@ -8,7 +8,7 @@ import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
 import { FilterPanel, chosen, empty, toggle } from './Filters.tsx'
-import { matches, parse, relevance, searchIndex, suggest } from './search.ts'
+import { matches, parse, relevance, searchIndex, similar, suggest } from './search.ts'
 import { Compare, Tray } from './Compare.tsx'
 import { maxCompare } from './comparison.ts'
 import { Requirements } from './Requirements.tsx'
@@ -190,7 +190,7 @@ function App() {
       <p>Use Compare to select up to four datasets. The table highlights differences and exports the visible rows. Unknown indicates insufficient evidence. Unavailable indicates a documented exclusion. Metadata check dates refer to the most recent check of source documentation.</p>
       <h2>Contribute</h2>
       <p>Found a missing resource or an outdated entry? <a href={github + '/issues/new'}>Suggest a change on GitHub</a> or <a href={github + '#contributing'}>edit the catalog</a>.</p>
-    </main> : detail ? <Detail d={detail} back={back} shortlist={shortlist} /> :
+    </main> : detail ? <Detail d={detail} back={back} shortlist={shortlist} similar={similar(detail, data)} /> :
     <main>
       <section className="hero">
         <div className="wrap">

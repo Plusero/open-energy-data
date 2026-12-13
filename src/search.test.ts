@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Dataset } from '../scripts/catalog.ts'
 import data from './catalog.json' with { type: 'json' }
-import { disaggregation, matches, parse, relevance, searchIndex, suggest, type Filters } from './search.ts'
+import { disaggregation, matches, parse, relevance, searchIndex, similar, suggest, type Filters } from './search.ts'
 
 function find(id: string) {
   const d = (data as Dataset[]).find(d => d.id === id)
@@ -75,6 +75,13 @@ test('misspelt words suggest a query that finds datasets', () => {
   assert.equal(suggest('houshold eletricity', indexes), 'household electricity')
   assert.equal(suggest('weather', indexes), undefined)
   assert.equal(suggest('battery', indexes), undefined)
+})
+
+test('similar datasets share category and variables', () => {
+  const related = similar(find('refit'), catalog).map(d => d.id)
+  assert.equal(related.length, 3)
+  assert.ok(!related.includes('refit'))
+  assert.ok(related.every(id => find(id).category === 'customer-energy-use'))
 })
 
 test('load disaggregation needs household series, network connections and linked metadata together', () => {

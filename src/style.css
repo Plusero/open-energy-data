@@ -175,7 +175,6 @@ dialog .icon { margin-left: 12px }
 .sources .access { margin-bottom: 15px }
 .sources p { margin-bottom: 17px; font-size: 14px }
 .source { font-size: 15px; padding: 13px 10px; border-top: 1px solid var(--line); justify-content: space-between; overflow-wrap: anywhere }
-.source.archive { color: light-dark(#174e34, #95e0c3); background: var(--hover) }
 .component, dl > div { border-top: 1px solid var(--line); padding-block: 14px; font-size: 15px }
 .component p { margin-top: 8px }
 .component strong { margin-left: 10px; font-weight: 600; color: light-dark(#253e32, #dcebe6) }
@@ -424,10 +423,19 @@ dd { white-space: pre-line; min-width: 0; overflow-wrap: anywhere }
 .no-results h3 { overflow-wrap: anywhere }
 .suggestion, .contribute a { display: inline; color: var(--green); font-weight: 650; text-decoration: underline; text-underline-offset: 3px }
 .no-results .contribute { font-size: 14px; margin-top: 8px }
+.get { justify-content: space-between; width: 100%; padding: 13px 16px; margin-bottom: 12px; font-size: 16px }
+.get:hover { background: light-dark(#0b4e3d, #a6eed6) }
+.get span { display: grid; gap: 2px }
+.get small { font-size: 12.5px; font-weight: 500; opacity: .85; overflow-wrap: anywhere }
+.similar { margin-top: 60px; border-top: 1px solid var(--line) }
+.page .similar h2 { margin: 30px 0 18px }
 @media (max-width: 940px) {
   .examples { width: 53% }
 }
+.quick-get { display: none }
 @media (max-width: 740px) {
+  .quick-get { display: block; margin-top: 22px }
   .examples { width: 100%; margin-top: 12px; gap: 6px; font-size: 13px }
   .examples button { padding: 4px 9px }
+  .similar { margin-top: 40px }
 }

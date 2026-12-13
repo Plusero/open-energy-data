@@ -223,6 +223,19 @@ export function suggest(query: string, indexes: Field[][]) {
   return changed && finds(text) ? text : undefined
 }
 
+// Datasets sharing the most category, variables, granularity, location and network traits.
+export function similar(d: Dataset, data: Dataset[], count = 3) {
+  const weights: Partial<Record<Facet, number>> = {
+    category: 3, variables: 2, householdMetadata: 1, granularity: 1, region: 1, network: 1, voltage: 1, origins: .5,
+  }
+  const traits = (x: Dataset) => Object.entries(weights).map(([key, weight]) =>
+    [weight, new Set(values(x, key as Facet).filter(v => v !== regions.unknown))] as const)
+  const own = traits(d)
+  return data.filter(x => x !== d).map(x => ({
+    x, score: traits(x).reduce((sum, [weight, set], i) => sum + weight * [...set].filter(v => own[i][1].has(v)).length, 0),
+  })).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, count).map(r => r.x)
+}
+
 export function seriesMatches(c: Dataset['components'][number], filters: Filters, year: string) {
   const needLoad = filters.requirements?.includes('Household load time series') && (year || filters.resolution?.length)
   return (!needLoad || c.householdLoad) &&
