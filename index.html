@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved scheme before the first paint.
+      try {
+        const theme = localStorage.getItem('open-energy-data-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {
+        // Storage is unavailable. Follow the device setting.
+      }
+    </script>
     <meta name="description" content="Find energy research datasets, power network models, and data portals by location, variables, sampling interval and access." />
     <link rel="icon" type="image/svg+xml" href="./src/logo.svg" />
     <title>Explore datasets · Open Energy Data</title>

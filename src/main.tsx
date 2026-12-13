@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowLeft, ArrowUpRight, ChevronDown, Github, LayoutGrid, List, ListChecks, Search, SearchX,
-  SlidersHorizontal, X,
+  Moon, SlidersHorizontal, Sun, SunMoon, X,
 } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
 import { FilterPanel, chosen, empty, toggle, type Selection } from './Filters.tsx'
 import { disaggregation, hasTerms, keywords, matches, searchText } from './search.ts'
-import logo from './logo.svg'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/newsreader'
 import './style.css'
@@ -26,6 +25,31 @@ const index = new Map(data.map(d => [d.id, searchText(d)]))
 const pageSize = 12
 const study = { ...empty, filters: { requirements: disaggregation } }
 const studyUrl = '?study=load-disaggregation'
+
+function ThemePicker() {
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? '')
+  const Icon = theme === 'dark' ? Moon : theme === 'light' ? Sun : SunMoon
+
+  function choose(value: string) {
+    document.documentElement.dataset.theme = value
+    setTheme(value)
+    try {
+      localStorage.setItem('open-energy-data-theme', value)
+    } catch {
+      // The selection still applies to this page when storage is blocked.
+    }
+  }
+
+  return <label className="theme" title="Color scheme">
+    <Icon size={18} />
+    <select aria-label="Color scheme" value={theme} onChange={e => choose(e.target.value)}>
+      <option value="">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+    <ChevronDown size={15} />
+  </label>
+}
 
 function App() {
   const [route, setRoute] = useState(location.hash)
@@ -100,9 +124,10 @@ function App() {
   }}>
     <header>
       <nav className="wrap">
-        <a className="brand" href="#"><img alt="" src={logo} />Open Energy Data</a>
+        <a className="brand" href="#">Open Energy Data</a>
         <a className={!about ? 'current' : ''} href="#">Datasets</a>
         <a className={about ? 'current' : ''} href="#about">About</a>
+        <ThemePicker />
         <a href={github} target="_blank" rel="noreferrer" className="github" aria-label="GitHub">
           <Github size={18} /><span>GitHub</span><ArrowUpRight size={15} />
         </a>
