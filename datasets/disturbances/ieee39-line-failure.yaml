@@ -8,13 +8,21 @@ links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/renewable-integrated-line-failure-dataset-ieee39-bus-system
   - label: DOI
+    kind: doi
     url: https://doi.org/10.21227/18zj-2f33
   - label: simulation and processing code
     url: https://github.com/14bhuvaneshwari/IEEE39_IBR_SG
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.21227/18zj-2f33
+    kind: terms
 title: IEEE39 Renewable Line Failures
 summary: Simulated IEEE39-bus fault time series with electrical and generator rotor responses.
 origins: [Simulated]
 granularity: [Network, System]
 buses: [39]
+groundTruth: Simulated fault and controller scenarios with rotor response traces.
+license: CC BY 4.0
+redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
+verified: "2026-12-13"
 components:
-  - variables: [Electrical measurements, Rotor response]
+  - variables: [Voltage, Current, Rotor response]

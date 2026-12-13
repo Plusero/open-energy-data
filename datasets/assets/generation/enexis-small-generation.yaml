@@ -12,5 +12,10 @@ title: Enexis Small-Connection Generation
 summary: Registered generation installations and capacity at small connections by CBS neighbourhood.
 origins: [Derived]
 granularity: [Neighbourhood]
+privacy: Generation installations grouped by CBS neighbourhood.
+unavailable: [Household load time series, Household metadata]
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Capacity]
+    units: kWp

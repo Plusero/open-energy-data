@@ -5,9 +5,14 @@ description: GIS asset records for electricity and gas infrastructure, including
   and station locations. Supports mapping and spatial infrastructure analysis
 links:
   - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: Asset data guide
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/toelichting-open-asset-data-v1022.pdf
 title: Enexis Infrastructure Assets
 summary: GIS records of Enexis electricity and gas cables, pipelines, and station locations.
 origins: [Real network]
 granularity: [Asset, Station, Network]
+quality: The metadata bundled in each ZIP describes the supplied objects and their attributes.
+formats: [SHP, CSV, WMS, WFS]
+verified: "2026-12-13"
 components:
   - variables: [Asset locations]

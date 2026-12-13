@@ -10,6 +10,7 @@ summary: ArcGIS line features and attributes for Liander operational main gas pi
 origins: [Real network]
 formats: [ArcGIS]
 granularity: [Network, Asset]
+quality: The GIS service contains pipeline geometry and attributes and is refreshed monthly.
 components:
   - variables: [Asset locations]
 license: CC BY 4.0

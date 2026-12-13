@@ -10,5 +10,6 @@ summary: ArcGIS layers of Liander electricity distribution asset locations and g
 origins: [Real network]
 formats: [ArcGIS]
 granularity: [Network, Asset]
+quality: Distribution asset geometry in ArcGIS. Electrical connectivity cannot be established from locations alone.
 components:
   - variables: [Asset locations]

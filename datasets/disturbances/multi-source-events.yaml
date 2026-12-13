@@ -8,11 +8,21 @@ links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/power-system-multi-source-events-dataset
   - label: DOI
+    kind: doi
     url: https://doi.org/10.21227/tj1p-4y20
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.21227/tj1p-4y20
+    kind: terms
 title: Power System Multi-Source Events
 summary: Simulated IEEE 34-node feeder samples with PMU channels and concurrent fault labels.
 origins: [Simulated]
 granularity: [Feeder, Network]
+scale: {Graph samples: 7500, Feeder nodes: 34, Feature channels: 9, Fault classes: 10}
+groundTruth: Simulated fault events labelled on nodes and edges.
+mapping: PMU channels are represented on the IEEE 34-node feeder graph.
+license: CC BY 4.0
+redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
+verified: "2026-12-13"
 components:
   - variables: [Voltage, Current, Power factor, Event labels]
     seconds: [0.0083333333]

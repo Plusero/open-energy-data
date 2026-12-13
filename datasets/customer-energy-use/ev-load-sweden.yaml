@@ -8,11 +8,22 @@ links:
   - url: https://github.com/alicecallanan/ev-load-profiles-sweden?tab=readme-ov-file
   - label: archived release
     url: https://zenodo.org/records/18670475
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.18670475
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1016/j.ijepes.2025.111204
+    kind: publication
 title: Swedish EV Load Profiles
 summary: Synthetic hourly electric-vehicle charging demand profiles for Swedish demographic areas.
 origins: [Synthetic, Simulated]
 formats: [CSV]
 granularity: [Region]
+privacy: Simulated profiles for demographic statistical areas.
+quality: One year per Monte Carlo run. Profiles represent area demand.
+license: CC BY 4.0
+verified: "2026-12-13"
 components:
   - variables: [EV charging]
+    units: kW
     seconds: [3600]

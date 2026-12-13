@@ -15,6 +15,9 @@ title: GO-e Distribution Networks
 summary: 48 Dutch low-voltage study networks with topology, neighbourhoods, PV, and EV charging profiles.
 formats: [GNF]
 granularity: [Network, Neighbourhood]
+scale: {Study networks: 48}
+privacy: Networks carry neighbourhood IDs.
+quality: The 2030 scenario year does not establish historical coverage or sampling frequency.
 components:
   - variables: [Topology, Load profiles, Solar generation, EV charging]
 voltage: [LV]

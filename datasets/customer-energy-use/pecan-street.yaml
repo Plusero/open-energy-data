@@ -12,6 +12,11 @@ title: Pecan Street Energy Data
 summary: Household and circuit electricity time series with appliance, solar, and electric-vehicle data.
 origins: [Measured]
 granularity: [Household, Circuit, Appliance]
+license: Package-specific terms
+redistribution: Consult the agreement for the selected Dataport package.
+groundTruth: Separate appliance and circuit readings, depending on the package.
+quality: Survey metadata and time-series availability vary by license and home.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Appliance demand, Solar generation, EV charging]
     householdLoad: true

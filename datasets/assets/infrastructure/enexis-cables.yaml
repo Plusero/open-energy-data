@@ -5,9 +5,15 @@ description: GIS location data for Enexis electricity distribution cables and tr
   physical infrastructure for mapping and spatial planning
 links:
   - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: Coverage and file formats
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/datapaspoort_liggingsgegevens_elektriciteitsnet_enexis.pdf
 title: Enexis Electricity Network Locations
 summary: GIS locations of Enexis electricity cables and transformer stations.
 origins: [Real network]
 granularity: [Network, Station, Asset]
+quality: Public lighting-only connections are excluded. Layers are grouped by voltage class.
+formats: [SHP, CSV]
+voltage: [LV, MV, HV]
+verified: "2026-12-13"
 components:
   - variables: [Asset locations]

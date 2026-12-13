@@ -8,11 +8,19 @@ links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/training-dataset-small-signal-modelling-power-systems-0
   - label: DOI
+    kind: doi
     url: https://doi.org/10.21227/g4bg-3y74
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.21227/g4bg-3y74
+    kind: terms
 title: Small-Signal Power System Training
 summary: Synthetic JSONL instruction examples for small-signal modelling of power-system components.
 origins: [Synthetic]
 formats: [JSONL]
 granularity: [System, Asset]
+groundTruth: Reference responses paired with synthetic modelling instructions.
+license: CC BY 4.0
+redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
+verified: "2026-12-13"
 components:
   - variables: [Instructions, Responses]

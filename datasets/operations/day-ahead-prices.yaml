@@ -8,9 +8,17 @@ links:
   - url: https://ieee-dataport.org/documents/global-day-ahead-electricity-price-dataset
   - label: open archive
     url: https://data.mendeley.com/datasets/s54n4tyyz4/1
+  - label: Dataset DOI
+    url: https://doi.org/10.17632/s54n4tyyz4.1
+    kind: doi
 title: Day-Ahead Electricity Prices
 summary: Compiled day-ahead electricity-price time series for 40 countries with market and bidding-zone prices.
 formats: [CSV]
 granularity: [Country, Region]
+scale: {Countries: 40}
+license: CC BY 4.0
+redistribution: Applies to the Mendeley archive. Credit the authors and retain the license link.
+verified: "2026-12-13"
 components:
   - variables: [Prices]
+    units: See the unit column in each country file.

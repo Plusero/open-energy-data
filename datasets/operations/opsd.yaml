@@ -8,14 +8,23 @@ links:
   - url: https://open-power-system-data.org/
   - label: time-series package
     url: https://data.open-power-system-data.org/time_series/
+  - label: Dataset DOI
+    url: https://doi.org/10.25832/time_series/2020-10-06
+    kind: doi
 title: Open Power System Data
 summary: Harmonized European time series for electricity demand, renewable generation, capacity, and prices.
 origins: [Measured]
 formats: [CSV, XLSX, SQLite]
 granularity: [Country, Region]
+timeZone: UTC and CET/CEST, interval start
+scale: {Countries in the 2020 release: 32}
+quality: Quarter-hourly and half-hourly files cover a subset of series.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Wind generation, Solar generation, Prices]
+    units: Load and generation in MW. Prices use market-specific currencies.
     seconds: [3600, 900, 1800]
     coverage: [2015, 2020]
   - variables: [Capacity]
+    units: MW
     coverage: [2015, 2020]

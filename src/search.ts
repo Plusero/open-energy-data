@@ -12,6 +12,7 @@ export const facets = {
   variables: 'Variables',
   granularity: 'Spatial granularity',
   formats: 'Format',
+  license: 'License',
   network: 'Network type',
   voltage: 'Voltage level',
   topology: 'Topology',
@@ -41,12 +42,17 @@ export function values(d: Dataset, key: Facet): string[] {
       ...(d.components.some(c => c.householdLoad) ? ['Household load time series'] : []),
       ...(d.components.some(c => c.variables.includes('Topology')) ? ['Grid topology'] : []),
       ...(d.householdMetadata ? ['Household metadata'] : []),
+      ...(d.mapping ? ['Network node mapping'] : []),
+      ...(d.groundTruth ? ['Ground truth'] : []),
+      ...(d.verified ? ['Source checked'] : []),
+      ...(d.links.some(l => l.kind === 'doi') ? ['Dataset DOI'] : []),
     ]
     case 'category': return [categories[d.category]]
     case 'region': return [regions[d.region]]
     case 'access': return [access[d.access][0]]
     case 'variables': return d.components.flatMap(c => c.variables)
     case 'resolution': return d.components.flatMap(c => c.seconds?.map(interval) ?? [])
+    case 'license':
     case 'network':
     case 'topology':
     case 'phases': return d[key] ? [d[key]] : []
@@ -56,7 +62,7 @@ export function values(d: Dataset, key: Facet): string[] {
 }
 
 export function options(data: Dataset[], key: Facet) {
-  if (key === 'requirements') return disaggregation
+  if (key === 'requirements') return [...new Set([...disaggregation, ...data.flatMap(d => values(d, key))])]
   if (key === 'category') return Object.values(categories)
   if (key === 'resolution') {
     const seconds = data.flatMap(d => d.components.flatMap(c => c.seconds ?? []))
@@ -71,13 +77,22 @@ export function keywords(text: string) {
 
 export function searchText(d: Dataset) {
   return keywords([
-    d.id, d.name, d.title, d.summary, d.description, d.region, d.license,
+    d.id, d.name, d.title, d.summary, d.description, d.region, d.license, d.timeZone, d.groundTruth,
+    ...d.components.map(c => c.units), ...d.links.filter(l => l.kind).map(l => l.url),
     ...facetKeys.flatMap(key => values(d, key)), ...d.links.map(l => new URL(l.url).hostname),
   ].join(' '))
 }
 
 export function hasTerms(words: string[], terms: string[]) {
   return terms.every(term => words.some(word => word.startsWith(term)))
+}
+
+export function seriesMatches(c: Dataset['components'][number], filters: Filters, year: string) {
+  const needLoad = filters.requirements?.includes('Household load time series') && (year || filters.resolution?.length)
+  return (!needLoad || c.householdLoad) &&
+    (!filters.variables?.length || c.variables.some(name => filters.variables!.includes(name))) &&
+    (!filters.resolution?.length || c.seconds?.some(s => filters.resolution!.includes(interval(s)))) &&
+    (!year || (c.coverage && c.coverage[0] <= Number(year) && c.coverage[1] >= Number(year)))
 }
 
 export function matches(d: Dataset, filters: Filters, year: string, minBuses: string) {
@@ -89,12 +104,5 @@ export function matches(d: Dataset, filters: Filters, year: string, minBuses: st
     const available = values(d, key)
     if (requireAll(key) ? !selected.every(v => available.includes(v)) : !selected.some(v => available.includes(v))) return false
   }
-  // Keep interval and year constraints on the requested load series.
-  const needLoad = filters.requirements?.includes('Household load time series') && (year || filters.resolution?.length)
-  return d.components.some(c =>
-    (!needLoad || c.householdLoad) &&
-    (!filters.variables?.length || c.variables.some(name => filters.variables!.includes(name))) &&
-    (!filters.resolution?.length || c.seconds?.some(s => filters.resolution!.includes(interval(s)))) &&
-    (!year || (c.coverage && c.coverage[0] <= Number(year) && c.coverage[1] >= Number(year)))
-  )
+  return d.components.some(c => seriesMatches(c, filters, year))
 }

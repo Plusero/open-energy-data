@@ -5,9 +5,16 @@ description: annual snapshots of registered installed solar capacity per municip
   CERES register. Values depend on self-registration and may be incomplete or inaccurate
 links:
   - url: https://www.stedin.net/zakelijk/open-data/opgesteld-vermogen
+  - label: Stedin data policy
+    url: https://www.stedin.net/zakelijk/open-data
+    kind: terms
 title: Stedin Municipal Generation Capacity
 summary: Annual registered solar capacity snapshots for municipalities from the CERES register.
 origins: [Derived]
 granularity: [Municipality]
+privacy: Municipal totals only.
+quality: Self-registration can leave installations missing or incorrectly recorded.
+unavailable: [Household load time series, Household metadata]
+verified: "2026-12-13"
 components:
   - variables: [Capacity]

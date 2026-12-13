@@ -13,14 +13,22 @@ links:
     url: https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2012-to-30-June-2013.zip
   - label: Ausgrid data notes (archived copy)
     url: https://github.com/rockey-abhishek/Ausgrid-Dataset/blob/main/Ausgrid%20solar%20home%20electricity%20data%20notes%20%28Aug%202014%29.pdf
+  - label: Study of the 300 households
+    url: https://doi.org/10.1080/14786451.2015.1100196
+    kind: publication
 title: Ausgrid Solar Homes
 summary: Half-hourly household consumption and photovoltaic generation from 300 New South Wales homes.
 origins: [Measured]
 formats: [CSV]
 granularity: [Household]
 householdMetadata: [PV capacity, Postcode]
+privacy: De-identified residential customers with postcodes.
+quality: Flags distinguish estimated and substituted readings.
+groundTruth: Separate general consumption, controlled load and gross PV generation.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Solar generation]
+    units: kWh per half hour
     householdLoad: true
     seconds: [1800]
     coverage: [2010, 2013]

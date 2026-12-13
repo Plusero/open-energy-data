@@ -10,5 +10,7 @@ summary: Current and historical Liander grid-outage event records available thro
 origins: [Measured]
 formats: [API]
 granularity: [Network, Asset]
+quality: Irregular event records. No fixed sampling interval.
+verified: "2026-12-13"
 components:
   - variables: [Outages]

@@ -12,8 +12,11 @@ summary: Low-voltage pandapower benchmark with 44 buses, equipment parameters, t
 origins: [Benchmark]
 formats: [pandapower]
 granularity: [Network]
+mapping: Load elements reference network buses in the pandapower model.
+scale: {Lines: 37, Transformers: 3, Loads: 15}
 components:
   - variables: [Topology, Network parameters, Electricity demand]
+    units: Load setpoints in MW and MVAr
 buses: [44]
 voltage: [LV]
 network: Distribution

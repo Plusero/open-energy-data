@@ -32,9 +32,16 @@ origins: [Synthetic]
 formats: [OpenDSS, Parquet, CSV, JSON]
 granularity: [Network, Feeder, Household]
 householdMetadata: [PV capacity, EV presence]
+mapping: Match the OpenDSS load ID and bus to lines, PV systems and residential EV placements.
+privacy: Synthetic networks assigned to buildings in the modeled regions.
+groundTruth: Simulated building end uses and customer-level technology placements.
+quality: An EV placement identifies a modeled vehicle. It does not give a measured charging trace.
+license: CC BY 4.0
+verified: "2026-12-13"
 components:
   - variables: [Topology, Network parameters, Weather, Generation, Outages]
   - variables: [Load profiles, Electricity demand, Active power, Reactive power]
+    units: kW and kvar, with per-unit load shapes
     householdLoad: true
     seconds: [900]
     coverage: [2016, 2018]

@@ -6,12 +6,23 @@ description: 5,658-bus synthetic Florida transmission-network snapshot in MATPOW
 links:
   - label: PGLib case5658_epigrids
     url: https://github.com/power-grid-lib/pglib-opf/blob/master/pglib_opf_case5658_epigrids.m
+  - label: Case license
+    url: https://github.com/power-grid-lib/pglib-opf/blob/master/LICENSE
+    kind: terms
+  - label: Benchmark paper
+    url: https://arxiv.org/abs/1908.02788
+    kind: publication
 title: PGLib Case 5658
 summary: Synthetic 5,658-bus Florida transmission snapshot for MATPOWER AC optimal-power-flow benchmarking.
 origins: [Synthetic, Benchmark]
 formats: [MATPOWER]
 granularity: [Network, System]
+mapping: Bus numbers link static demand, generators and branch endpoints.
+unavailable: [Household load time series]
+license: CC BY 4.0
+verified: "2026-12-13"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
+    units: Active power in MW and reactive power in MVAr
 buses: [5658]
 network: Transmission

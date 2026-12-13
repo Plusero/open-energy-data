@@ -10,18 +10,30 @@ links:
   - label: Dataset
     url: https://zenodo.org/records/15056919
   - label: paper
+    kind: publication
     url: https://doi.org/10.1145/3679240.3734637
   - label: code and data loader
     url: https://github.com/tbrumue/heapo
   - label: Household fields (Tables 4 and 5)
     url: https://arxiv.org/pdf/2503.16993#page=9
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.15056919
+    kind: doi
 title: HEAPO Heat Pump Loads
 summary: Measured heat-pump household loads with survey data and inspection records for a subset of homes.
 origins: [Measured]
 granularity: [Household, Station]
 householdMetadata: [PV capacity, EV presence, Number of residents, Dwelling type]
+timeZone: UTC
+scale: {Weather stations: 8, Inspection records: 410}
+quality: Household attributes and separate heat pump metering cover subsets of homes.
+groundTruth: On-site heat pump inspection protocols linked by Household_ID.
+license: CC BY 4.0
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand]
+    units: Active energy in kWh
     householdLoad: true
     seconds: [900, 86400]
     coverage: [2018, 2024]

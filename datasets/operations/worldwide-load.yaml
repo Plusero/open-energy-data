@@ -8,10 +8,18 @@ links:
   - url: https://ieee-dataport.org/documents/worldwide-electricity-load-dataset
   - label: open archive
     url: https://data.mendeley.com/datasets/ybggkc58fz/1
+  - label: Dataset DOI
+    url: https://doi.org/10.17632/ybggkc58fz.1
+    kind: doi
 title: Worldwide Electricity Load
 summary: Compiled electricity-demand time series for 36 countries across four continents.
 origins: [Measured]
 formats: [CSV]
 granularity: [Country, Region]
+scale: {Countries: 36}
+license: CC BY 4.0
+redistribution: Applies to the Mendeley archive. Credit the authors and retain the license link.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand]
+    units: See the unit column in each country file.

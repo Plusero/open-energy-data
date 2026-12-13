@@ -1,10 +1,14 @@
 import {
-  Activity, ArrowLeft, ArrowRight, ArrowUpRight, Boxes, BrainCircuit, CheckCircle2, Clock3,
+  Activity, ArrowLeft, ArrowUpRight, Boxes, BrainCircuit, CheckCircle2, Clock3,
   CloudSun, FileLock2, HousePlug, MapPin, Network, RadioTower, UserRound, Zap,
 } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
 import { access, categories, regions } from './metadata.ts'
-import { interval } from './search.ts'
+import { interval, seriesMatches } from './search.ts'
+import { CompareButton, type Shortlist } from './Compare.tsx'
+import { facts } from './comparison.ts'
+import { MatchInfo } from './Requirements.tsx'
+import type { Constraints, Result } from './requirements.ts'
 
 const categoryIcons = {
   'customer-energy-use': HousePlug, operations: Activity, networks: Network, weather: CloudSun,
@@ -24,16 +28,22 @@ function Access({ d }: { d: Dataset }) {
   return <span className={`access ${d.access}`}><Icon size={14} />{label}</span>
 }
 
-export function Card({ d }: { d: Dataset }) {
-  const seconds = d.components.find(c => c.seconds)?.seconds
+export function Card({ result, shortlist, limits }: { result: Result; shortlist: Shortlist; limits: Constraints }) {
+  const { d } = result
+  const requested = result.checks.filter(c => c.facet === 'variables' && c.status === 'Available')
+  const series = d.components.filter(c => seriesMatches(c, limits.filters, limits.year))
+  const seconds = requested.length
+    ? series.find(c => requested.some(r => c.variables.includes(r.label)))?.seconds
+    : series.find(c => c.seconds)?.seconds
   const size = d.buses?.length === 1 && d.buses[0].toLocaleString('en')
-  return <a className="card" href={`#dataset/${d.id}`}>
+  return <article className="card">
     <div className="card-top"><Category d={d} /><Access d={d} /></div>
     <div className="card-content">
-      <h3>{d.title}</h3><p>{d.summary}</p>
+      <h3><a href={`#dataset/${d.id}`}>{d.title}</a></h3><p>{d.summary}</p>
       {d.householdMetadata && <div className="tags" aria-label="Household metadata">
         {d.householdMetadata.map(field => <span key={field}>{field}</span>)}
       </div>}
+      <MatchInfo result={result} />
     </div>
     <div className="card-bottom">
       {d.region !== 'unknown' && <span><MapPin />{regions[d.region]}</span>}
@@ -41,27 +51,14 @@ export function Card({ d }: { d: Dataset }) {
         : size ? <span><Network />{size} buses</span>
         : d.formats ? <span><Boxes />{d.formats[0]}</span>
         : <span><Zap />{d.origins?.[0] ?? categories[d.category]}</span>}
-      <ArrowRight className="forward" />
+      <CompareButton d={d} shortlist={shortlist} />
     </div>
-  </a>
+  </article>
 }
 
-export function Detail({ d, back }: { d: Dataset; back: () => void }) {
-  const properties = [
-    ['Location', d.region !== 'unknown' && regions[d.region]],
-    ['Data origin', d.origins?.join(', ')],
-    ['Granularity', d.granularity?.join(', ')],
-    ['Formats', d.formats?.join(', ')],
-    ['License', d.license],
-    ['Households', d.households?.toLocaleString('en')],
-    ['Household metadata', d.householdMetadata?.join(', ')],
-    ['Buses', d.buses?.map(n => n.toLocaleString('en')).join(' / ')],
-    ['Network type', d.network],
-    ['Voltage level', d.voltage?.join(', ')],
-    ['Topology', d.topology],
-    ['Phases', d.phases],
-    ['Time series', d.profiles && 'Included'],
-  ]
+export function Detail({ d, back, shortlist }: { d: Dataset; back: () => void; shortlist: Shortlist }) {
+  const properties = Object.entries(facts(d)).filter(([label, value]) => value ||
+    ['License', 'Formats', 'Metadata checked'].includes(label))
   return <main tabIndex={-1} className="wrap page">
     <button className="back" onClick={back}><ArrowLeft size={17} />Back to datasets</button>
     <div className="detail-grid">
@@ -71,22 +68,26 @@ export function Detail({ d, back }: { d: Dataset; back: () => void }) {
         {d.title !== d.name && <p className="full-name">{d.name}</p>}
         <p className="description">{d.description[0].toUpperCase() + d.description.slice(1)}.</p>
         <h2>Variables and coverage</h2>
-        {d.components.map(({ variables, seconds, coverage }, i) => <section className="component" key={i}>
+        {d.components.map(({ variables, seconds, coverage, units }, i) => <section className="component" key={i}>
           <div className="tags">{variables.map(v => <span key={v}>{v}</span>)}</div>
+          {units && <p>Units <strong>{units}</strong></p>}
           {seconds && <p>Sampling interval <strong>{seconds.map(interval).join(', ')}</strong></p>}
           {coverage && <p>Years covered <strong>{[...new Set(coverage)].join('–')}</strong></p>}
         </section>)}
         <h2>Dataset information</h2>
-        <dl>{properties.map(([label, value]) => value && <div key={String(label)}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        {d.unavailable && <p>Unavailable in this release · {d.unavailable.join(', ')}</p>}
+        <dl>{properties.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? 'Unknown'}</dd></div>)}</dl>
       </article>
       <aside className="sources">
+        <CompareButton d={d} shortlist={shortlist} />
         <h2>Access and resources</h2>
         <Access d={d} />
         {d.access !== 'direct' && <p>{access[d.access][1].replace(/[✓📝🔒] ?/gu, '').replace(/^./, c => c.toUpperCase())}.</p>}
-        {d.links.map(({ url, label }) => <a key={url} className={`source${label === 'open archive' ? ' archive' : ''}`}
+        {d.links.map(({ url, label, kind }) => <a key={url} className={`source${label === 'open archive' ? ' archive' : ''}`}
           target="_blank" rel="noreferrer" href={url}>
-          {label ?? new URL(url).hostname.replace(/^www\./, '')} <ArrowUpRight size={17} />
+          {kind === 'doi' ? new URL(url).pathname.slice(1) : label ?? new URL(url).hostname.replace(/^www\./, '')} <ArrowUpRight size={17} />
         </a>)}
+        {d.license === 'CC BY 4.0' && <a className="source" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 terms <ArrowUpRight size={17} /></a>}
       </aside>
     </div>
   </main>

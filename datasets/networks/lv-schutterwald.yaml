@@ -10,7 +10,10 @@ title: LV Schutterwald
 summary: Generic low-voltage network with customer loads, topology, equipment parameters, and 14 MV/LV substations.
 formats: [pandapower]
 granularity: [Network, Customer, Substation]
+mapping: Load elements reference network buses in the pandapower model.
+scale: {Customers: 1506, Substations: 14}
 components:
   - variables: [Topology, Network parameters, Electricity demand]
+    units: Load setpoints in MW and MVAr
 voltage: [LV]
 network: Distribution

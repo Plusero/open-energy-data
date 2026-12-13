@@ -11,5 +11,6 @@ summary: European demand, generation, cross-border flows, balancing, and market 
 origins: [Measured, Forecast]
 formats: [API]
 granularity: [Country, Region]
+quality: Temporal and geographic coverage vary by bidding zone and product.
 components:
   - variables: [Electricity demand, Generation, Prices, Interchange, Balancing]

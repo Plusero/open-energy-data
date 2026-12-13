@@ -5,12 +5,23 @@ description: 'one-minute measurements from a single household in Sceaux, Decembe
   and reactive power, voltage, current, and energy from three submeters. The time series includes missing observations'
 links:
   - url: https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+  - label: Dataset DOI
+    url: https://doi.org/10.24432/C58K54
+    kind: doi
 title: Individual Household Power
 summary: One-minute active and reactive power, voltage, current, and energy from one French household.
 origins: [Measured]
 granularity: [Household]
+scale: {Readings: 2075259, Submeters: 3}
+missing: Approximately 1.25% of rows have missing readings. Timestamps are retained.
+groundTruth: Three submeter channels alongside the aggregate load.
+unavailable: [Grid topology]
+license: CC BY 4.0
+formats: [TXT]
+verified: "2026-12-13"
 components:
   - variables: [Active power, Reactive power, Voltage, Current, Electricity demand]
+    units: Power in kW, voltage in V, current in A and submeter energy in Wh
     householdLoad: true
     seconds: [60]
     coverage: [2006, 2010]

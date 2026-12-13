@@ -13,5 +13,10 @@ title: Enexis Large-Connection Generation
 summary: Registered wind and solar capacity at large connections by CBS neighbourhood.
 origins: [Derived]
 granularity: [Neighbourhood]
+privacy: Generation installations grouped by CBS neighbourhood.
+unavailable: [Household load time series, Household metadata]
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Capacity]
+    units: MW

@@ -6,10 +6,16 @@ description: measured hourly weather-station time series for the Netherlands, in
   variables depend on the station
 links:
   - url: https://www.daggegevens.knmi.nl/klimatologie/uurgegevens
+  - label: Hourly ASCII archives
+    url: https://www.knmi.nl/nederland-nu/klimatologie/uurgegevens
 title: KNMI Hourly Weather
 summary: Measured hourly weather-station observations for the Netherlands, including temperature, wind, and radiation.
 origins: [Measured]
 granularity: [Station]
+quality: Station moves and changes in instrumentation can interrupt comparability.
+formats: [TXT]
+verified: "2026-12-13"
 components:
   - variables: [Temperature, Wind speed, Weather, Precipitation, Solar irradiance]
+    units: Wind in 0.1 m/s, temperature in 0.1 °C and solar radiation in J/cm²
     seconds: [3600]

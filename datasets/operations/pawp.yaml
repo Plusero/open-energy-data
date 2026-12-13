@@ -9,6 +9,7 @@ links:
   - label: Dataset and documentation
     url: https://offshorewind-measurements.tno.nl/en/measurement-locations/princess-amalia-offshore-wind-farm/
   - label: DOI
+    kind: doi
     url: https://doi.org/10.82135/tno-1036183
 title: Princess Amalia Wind Farm SCADA
 summary: Ten-minute SCADA records from 60 offshore wind turbines, with wave heights from 2011.
@@ -16,10 +17,17 @@ origins: [Measured]
 formats: [CSV]
 granularity: [Turbine, Station]
 license: CC BY 4.0
+timeZone: UTC, interval end for SCADA
+scale: {Turbines: 60}
+missing: "4.2% for turbine signals, 29.4% for significant wave height and 32.7% for maximum wave height, derived from reported availability."
+quality: Missing observations are marked NaN. Wave measurements start in September 2011.
+verified: "2026-12-13"
 components:
   - variables: [Active power, Wind speed, Wind direction, Temperature, Blade pitch, Rotor speed, Alarms]
+    units: kW, m/s, degrees, °C and rpm
     seconds: [600]
     coverage: [2008, 2017]
   - variables: [Wave height]
+    units: m
     seconds: [60]
     coverage: [2011, 2017]

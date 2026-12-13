@@ -8,10 +8,17 @@ links:
   - url: https://www.elia.be/en/grid-data/open-data
   - label: data portal
     url: https://opendata.elia.be/pages/home/
+  - label: Open Data license
+    url: https://opendata.elia.be/pages/licence/
+    kind: terms
+  - label: API and formats
+    url: https://opendata.elia.be/api-console/explore/v2.1/
 title: Elia Electricity System Data
 summary: Belgian electricity demand, generation, wind, and solar time series with measured and forecast records.
 origins: [Measured, Forecast]
-formats: [API]
+formats: [API, CSV]
 granularity: [Country, Region]
+license: CC BY 4.0
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Generation, Wind generation, Solar generation]

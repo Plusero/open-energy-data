@@ -5,8 +5,15 @@ description: annual releases of aggregated electricity and gas consumption stati
   grouped by postal code and anonymized. These describe customer counts and annual consumption at area level
 links:
   - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
+  - label: Data dictionary
+    url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/toelichtingkleinverbruiksgegevensopendataenexisnetbeheer.pdf
 title: Enexis Small-Consumer Consumption
 summary: Aggregated annual electricity and gas consumption statistics for anonymized small connections by postal code.
 granularity: [Postal code]
+privacy: At least 10 connections per postcode group.
+unavailable: [Household load time series, Household metadata]
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Gas demand]
+    units: Electricity in kWh and gas in m³

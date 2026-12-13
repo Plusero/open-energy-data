@@ -2,7 +2,7 @@ name: Alliander Smart meter consumption data 2012-2014
 access: direct
 region: NL
 description: 'cleaned smart-meter time series from about 80 households: electricity at 15-minute intervals
-  (May 2012–March 2014) and gas at hourly intervals (May 2012–January 2014), with anonymized household and
+  (1 May 2012 to 7 March 2014) and gas at hourly intervals (1 May 2012 to 7 January 2014), with anonymized household and
   dwelling metadata. The Klanttypering file links household type, dwelling type and building age by customer ID'
 links:
   - url: https://www.liander.nl/over-ons/open-data#verbruiksdata-slimme-meter
@@ -13,11 +13,17 @@ summary: Smart-meter electricity and gas time series from about 80 anonymized Du
 origins: [Measured]
 granularity: [Household]
 householdMetadata: [Household type, Dwelling type]
+timeZone: Europe/Amsterdam (local time with daylight saving)
+privacy: Anonymized customer IDs link the Klanttypering file to readings.
+quality: Some gaps and implausible readings were replaced by averages. Some incomplete series were removed.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand]
+    units: Wh per 15 min
     householdLoad: true
     seconds: [900]
     coverage: [2012, 2014]
   - variables: [Gas demand]
+    units: m³ per hour
     seconds: [3600]
     coverage: [2012, 2014]

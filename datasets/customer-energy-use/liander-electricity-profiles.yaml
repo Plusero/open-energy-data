@@ -6,11 +6,18 @@ description: electricity demand profiles by business sector (SBI code), derived 
   of large customers in 2023, with standard profiles and a sector-to-profile lookup
 links:
   - url: https://www.liander.nl/over-ons/open-data#verbruiksprofielen-grootverbruikaansluitingen-elektriciteit
+  - label: Profile methodology and formats
+    url: https://www.liander.nl/-/media/files/open-data/verbruiksprofielen-gv-elektriciteit-2023/toelichting-externe-documentatie-sbi-profielen-liander.pdf?d=20240919T151047Z&v=1
 title: Liander Large-Consumer Electricity
 summary: Derived 15-minute electricity demand profiles for large customers by business sector in 2023.
 origins: [Derived]
 granularity: [Business sector]
+privacy: Aggregate business-sector profiles grouped by SBI code.
+quality: An Excel lookup recommends a profile per sector.
+verified: "2026-12-13"
+formats: [CSV]
 components:
   - variables: [Electricity demand, Load profiles]
+    units: Normalized profiles derived from kWh per quarter hour
     seconds: [900]
     coverage: [2023, 2023]

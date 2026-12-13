@@ -8,12 +8,23 @@ links:
   - url: https://www.liander.nl/over-ons/open-data#storm-onderstation
   - label: data description
     url: https://www.liander.nl/-/media/files/open-data/storm-onderstation/databeschrijving-storm-onderstation-data.pdf?d=20241030T100913Z&v=1
+  - label: Related paper
+    url: https://arxiv.org/abs/2405.16164
+    kind: publication
 title: Liander STORM Substation Data
 summary: Labelled 15-minute load time series for 180 substations in 2020 or 2021.
 origins: [Measured, Derived]
 formats: [CSV]
 granularity: [Substation, Station]
+timeZone: UTC
+groundTruth: Timestamp labels mark switching events, outliers and normal operation.
+scale: {Stations: 180}
+quality: Each station covers one year in either 2020 or 2021.
+privacy: Station totals aggregate multiple customers.
+unavailable: [Household load time series, Household metadata]
+verified: "2026-12-13"
 components:
   - variables: [Active power, Apparent power, Grid loading, Outlier labels]
+    units: Apparent load in MVA and estimated active load in MW
     seconds: [900]
     coverage: [2020, 2021]

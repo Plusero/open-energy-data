@@ -10,6 +10,8 @@ title: IEEE Test Feeders
 summary: Benchmark distribution feeders with topology, equipment parameters, loads, and voltage-control equipment.
 origins: [Benchmark]
 granularity: [Network, Feeder]
+mapping: Feeder definitions place loads and equipment at network nodes.
+quality: Available components and file formats depend on the selected feeder.
 components:
   - variables: [Topology, Network parameters, Electricity demand]
 network: Distribution

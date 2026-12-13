@@ -7,14 +7,26 @@ links:
   - url: https://pureportal.strath.ac.uk/en/datasets/refit-electrical-load-measurements-cleaned/
   - label: Household characteristics (Table 2)
     url: https://www.nature.com/articles/sdata2016122.pdf
+  - label: Dataset DOI
+    url: https://doi.org/10.15129/9ab14b0e-19ac-4279-938f-27f643078cec
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/sdata.2016.122
+    kind: publication
 title: REFIT
 summary: Eight-second whole-house and appliance electricity measurements from 20 UK homes.
 origins: [Measured]
-formats: [CSV]
+formats: [CSV, XLSX]
 granularity: [Household, Appliance]
 householdMetadata: [Number of residents, Dwelling type]
+accuracy: The study cites about 6% relative error for the aggregate sensor. Mains voltage was not measured.
+quality: PV affects the aggregate readings for houses 3, 11 and 21.
+groundTruth: Nine appliance channels per house alongside the aggregate load.
+license: CC BY 4.0
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Appliance demand]
+    units: W
     householdLoad: true
     seconds: [8]
     coverage: [2013, 2015]

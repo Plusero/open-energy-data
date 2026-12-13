@@ -9,6 +9,9 @@ title: Liander Operational Measurements
 summary: Measured 15-minute grid-loading time series at multiple voltage levels during 2024.
 origins: [Measured]
 granularity: [Network]
+quality: Separate readings are available for substation installations, transformers and outgoing MV cables.
+verified: "2026-12-13"
+privacy: Wind and solar farm series are normalized and only approximate locations are supplied.
 components:
   - variables: [Grid loading]
     seconds: [900]

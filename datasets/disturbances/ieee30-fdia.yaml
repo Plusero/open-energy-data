@@ -9,12 +9,22 @@ links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/stealthy-false-data-injection-attacks-fdia-ieee-30-bus-system-multi-scenario-dataset-deep
   - label: DOI
+    kind: doi
     url: https://doi.org/10.21227/hpgk-gs53
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.21227/hpgk-gs53
+    kind: terms
 title: IEEE 30-Bus False Data Injection Attacks
 summary: Simulated IEEE 30-bus measurements and labels for five false-data-injection scenarios.
 origins: [Simulated]
 formats: [CSV, NumPy]
 granularity: [Network, System]
 buses: [30]
+scale: {Attack scenarios: 5}
+groundTruth: Simulated attack and location labels for branch measurements.
+mapping: Branch active power is indexed to the IEEE 30-bus model.
+license: CC BY 4.0
+redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
+verified: "2026-12-13"
 components:
   - variables: [Active power, Load profiles, Attack labels]

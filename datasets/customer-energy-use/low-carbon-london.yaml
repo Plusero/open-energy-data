@@ -12,11 +12,16 @@ origins: [Measured]
 formats: [CSV]
 granularity: [Household]
 householdMetadata: [Tariff group]
+license: CC BY (version unspecified)
+quality: The dynamic tariff schedule applies only to the 2013 trial group.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand]
+    units: kWh per half hour
     householdLoad: true
     seconds: [1800]
     coverage: [2011, 2014]
   - variables: [Prices]
+    units: Pence per kWh
     coverage: [2013, 2013]
 households: 5567

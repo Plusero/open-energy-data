@@ -12,6 +12,10 @@ title: Enexis Congestion Profiles
 summary: Illustrative hourly station-loading profiles combining demand and renewable generation for congestion studies.
 origins: [Synthetic]
 granularity: [Station]
+quality: Renewable generation is added to real station data to construct an illustrative scenario.
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Grid loading, Electricity demand, Generation]
+    units: MW
     seconds: [3600]

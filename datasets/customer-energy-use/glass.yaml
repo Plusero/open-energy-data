@@ -9,13 +9,28 @@ links:
   - label: Dataset
     url: https://huggingface.co/datasets/OpenSynth/tud-glass
   - label: DOI
+    kind: doi
     url: https://doi.org/10.4121/b18de4df-0f67-4a6f-aa84-6634cdd63991
+  - label: Associated paper
+    url: https://arxiv.org/abs/2601.21706
+    kind: publication
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.4121/b18de4df-0f67-4a6f-aa84-6634cdd63991
+    kind: terms
+  - label: Hugging Face license terms
+    url: https://cdla.dev/permissive-2-0/
+    kind: terms
 title: GLASS Smart-Meter Samples
 summary: Synthetic 15-minute large-customer electricity load and generation profiles for 2022–2024.
 origins: [Synthetic, Derived]
 formats: [Parquet]
 granularity: [Customer]
+license: Conflicting source terms
+redistribution: Hugging Face lists CDLA Permissive 2.0. The DataCite record lists CC BY 4.0. Confirm the terms for the release you use.
+privacy: Synthetic samples by large-customer category.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Generation]
+    units: kW
     seconds: [900]
     coverage: [2022, 2024]

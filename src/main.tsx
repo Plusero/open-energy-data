@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft, ArrowUpRight, ChevronDown, Github, LayoutGrid, List, ListChecks, Search, SearchX,
+  ArrowLeft, ArrowUpRight, ChevronDown, Github, LayoutGrid, List, HousePlug, Search, SearchX,
   Moon, SlidersHorizontal, Sun, SunMoon, X,
 } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
-import { FilterPanel, chosen, empty, toggle, type Selection } from './Filters.tsx'
-import { disaggregation, hasTerms, keywords, matches, searchText } from './search.ts'
+import { FilterPanel, chosen, empty, toggle } from './Filters.tsx'
+import { hasTerms, keywords, matches, searchText } from './search.ts'
+import { Compare, Tray } from './Compare.tsx'
+import { maxCompare } from './comparison.ts'
+import { Requirements } from './Requirements.tsx'
+import { loadStudy, rank, ruleGroups, same, type Constraints, type Rule } from './requirements.ts'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/newsreader'
 import './style.css'
@@ -18,12 +22,17 @@ const featured = [
   'low-carbon-london', 'smart-ds', 'entsoe', 'lianderpower', 'heapo', 'knmi',
   'iowa', 'pawp', 'liander-storm', 'ausgrid', 'stedin-cables', 'opsd',
 ]
-const rank = (d: Dataset) => featured.includes(d.id) ? featured.indexOf(d.id) : featured.length
+const featuredRank = (d: Dataset) => featured.includes(d.id) ? featured.indexOf(d.id) : featured.length
 const alphabetical = (a: Dataset, b: Dataset) => a.title.localeCompare(b.title, 'en')
-const data = (catalog as Dataset[]).sort((a, b) => rank(a) - rank(b) || alphabetical(a, b))
+const data = (catalog as Dataset[]).sort((a, b) => featuredRank(a) - featuredRank(b) || alphabetical(a, b))
 const index = new Map(data.map(d => [d.id, searchText(d)]))
 const pageSize = 12
-const study = { ...empty, filters: { requirements: disaggregation } }
+const groups = ruleGroups(data)
+function compared(hash: string) {
+  if (!hash.startsWith('#compare/')) return []
+  const ids = [...new Set(hash.slice(9).split(','))]
+  return ids.flatMap(id => data.filter(d => d.id === id)).slice(0, maxCompare)
+}
 const studyUrl = '?study=load-disaggregation'
 
 function ThemePicker() {
@@ -54,7 +63,10 @@ function ThemePicker() {
 function App() {
   const [route, setRoute] = useState(location.hash)
   const [query, setQuery] = useState('')
-  const [selection, setSelection] = useState<Selection>(location.search === studyUrl ? study : empty)
+  const [selection, setSelection] = useState<Constraints>(empty)
+  const [rules, setRules] = useState<Rule[]>(location.search === studyUrl ? loadStudy : [])
+  const [selectedData, setSelectedData] = useState(() => compared(location.hash))
+  const [showAllAlternatives, setShowAllAlternatives] = useState(false)
   const [sort, setSort] = useState('Featured')
   const [list, setList] = useState(false)
   const [limit, setLimit] = useState(pageSize)
@@ -63,16 +75,20 @@ function App() {
   const scroll = useRef<number | null>(null)
   const detail = data.find(d => route === '#dataset/' + d.id)
   const about = route === '#about'
-  const explore = !detail && !about
+  const comparing = route.startsWith('#compare/') && selectedData.length >= 2
+  const explore = !detail && !about && !comparing
 
   useEffect(() => {
-    const navigate = () => setRoute(location.hash)
+    const navigate = () => {
+      setRoute(location.hash)
+      if (location.hash.startsWith('#compare/')) setSelectedData(compared(location.hash))
+    }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
 
   useEffect(() => {
-    document.title = `${detail?.title ?? (about ? 'About' : 'Explore datasets')} · Open Energy Data`
+    document.title = `${detail?.title ?? (about ? 'About' : comparing ? 'Compare datasets' : 'Explore datasets')} · Open Energy Data`
     if (explore) {
       if (scroll.current !== null) window.scrollTo(0, scroll.current)
       scroll.current = null
@@ -81,7 +97,7 @@ function App() {
       document.querySelector('main')?.focus({ preventScroll: true })
     }
     function shortcut(e: KeyboardEvent) {
-      if (e.key === '/' && explore && !dialog.current?.open && !(e.target instanceof HTMLInputElement)) {
+      if (e.key === '/' && explore && !document.querySelector('dialog[open]') && !(e.target instanceof HTMLInputElement)) {
         e.preventDefault()
         search.current?.focus()
       }
@@ -90,14 +106,35 @@ function App() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [route])
 
-  function change(next: Selection) {
-    const active = disaggregation.every(r => next.filters.requirements?.includes(r))
-    if (active !== (location.search === studyUrl)) {
-      history.replaceState(null, '', location.pathname + (active ? studyUrl : '') + location.hash)
-    }
+  function change(next: Constraints) {
     setSelection(next)
     setLimit(pageSize)
+    setShowAllAlternatives(false)
   }
+  function applyRules(next: Rule[]) {
+    const isStudy = next.length === loadStudy.length && loadStudy.every(r =>
+      next.some(n => same(n, r) && n.priority === r.priority))
+    if (isStudy !== (location.search === studyUrl)) {
+      history.replaceState(null, '', location.pathname + (isStudy ? studyUrl : '') + location.hash)
+    }
+    setRules(isStudy ? loadStudy : next)
+    setSort('Featured')
+    setLimit(pageSize)
+    setShowAllAlternatives(false)
+  }
+  function reset() {
+    change(empty)
+    applyRules([])
+  }
+  function toggleDataset(d: Dataset) {
+    const next = selectedData.includes(d) ? selectedData.filter(x => x !== d) : [...selectedData, d]
+    setSelectedData(next)
+    if (comparing) {
+      if (next.length < 2) back()
+      else history.replaceState(null, '', '#compare/' + next.map(x => x.id).join(','))
+    }
+  }
+  const shortlist = { selected: selectedData, toggle: toggleDataset }
   function back() {
     location.hash = ''
   }
@@ -105,21 +142,20 @@ function App() {
   const terms = keywords(query)
   const searched = data.filter(d => hasTerms(index.get(d.id)!, terms))
   const { filters, year, minBuses } = selection
-  const studyActive = disaggregation.every(r => filters.requirements?.includes(r))
-  const results = searched.filter(d => matches(d, filters, year, minBuses))
-  const alternatives = studyActive ? searched.filter(d => !results.includes(d) && matches(d, {
-    ...filters,
-    requirements: disaggregation.filter(r => r !== 'Grid topology'),
-    householdMetadata: [...(filters.householdMetadata ?? []), 'PV capacity', 'EV presence', 'Number of residents'],
-  }, year, minBuses)) : []
-  if (sort === 'Name A–Z') results.sort(alphabetical)
-  if (sort === 'Name Z–A') results.sort((a, b) => alphabetical(b, a))
+  const studyActive = rules === loadStudy
+  const candidates = searched.filter(d => matches(d, filters, year, minBuses))
+  const { results, alternatives } = rank(candidates, rules, selection)
+  if (sort === 'Name A–Z') results.sort((a, b) => alphabetical(a.d, b.d))
+  if (sort === 'Name Z–A') results.sort((a, b) => alphabetical(b.d, a.d))
   const selected = chosen(selection)
-  const panel = { data, searched, selection, change }
+  const panel = { data, searched, selection, change, rules, applyRules, reset }
+  const comparedCount = selectedData.length
+  const matchingRules = rules.length > 0
+  const filterCount = selected.length + rules.length
   const close = () => dialog.current?.close()
   const count = `${results.length} ${results.length === 1 ? 'dataset' : 'datasets'}`
 
-  return <div onClick={e => {
+  return <div className={comparedCount && !comparing ? 'has-tray' : undefined} onClick={e => {
     if (explore && (e.target as HTMLElement).closest('a[href^="#"]')) scroll.current = window.scrollY
   }}>
     <header>
@@ -133,17 +169,18 @@ function App() {
         </a>
       </nav>
     </header>
-    {about ? <main tabIndex={-1} className="wrap page about">
+    {comparing ? <Compare {...shortlist} rules={rules} limits={selection} back={back} /> : about ? <main tabIndex={-1} className="wrap page about">
       <button className="back" onClick={back}><ArrowLeft size={17} />Back to datasets</button>
       <h1>About Open Energy Data</h1>
       <p>Open Energy Data is a community catalog of {data.length} energy datasets, network models, and data portals. It links to the original providers, who host the data and set the terms of use.</p>
       <h2>Finding a dataset</h2>
       <p>Search by name, provider, or topic. Must include and Household metadata require every checked item. Other filters match any option within a group. Different filters work together.</p>
-      <p>Load disaggregation selects household load time series, grid topology and linked household metadata. Pick individual fields to narrow the results. Metadata may describe simulated households or cover only a subset of homes.</p>
+      <p>Load disaggregation requires household loads, grid topology and household metadata. It prefers measured data, PV capacity, EV presence and resident counts. Edit Requirements to change these priorities. Each documented preference is worth one point. Alternatives fall short on one required item. Metadata may describe simulated households or cover only a subset of homes.</p>
       <p>Coverage shows calendar years represented in the data. Sampling intervals describe the observations, independently of how often the provider publishes updates. If a value is undocumented, that entry won’t appear when you filter on it.</p>
+      <p>Use Compare to select up to four datasets. The table highlights differences and exports the visible rows. Unknown indicates insufficient evidence. Unavailable indicates a documented exclusion. Metadata check dates refer to the most recent check of source documentation.</p>
       <h2>Contribute</h2>
       <p>Found a missing resource or an outdated entry? <a href={github + '/issues/new'}>Suggest a change on GitHub</a> or <a href={github + '#contributing'}>edit the catalog</a>.</p>
-    </main> : detail ? <Detail d={detail} back={back} /> :
+    </main> : detail ? <Detail d={detail} back={back} shortlist={shortlist} /> :
     <main>
       <section className="hero">
         <div className="wrap">
@@ -163,19 +200,21 @@ function App() {
         <section className="results">
           <div className="toolbar">
             <h2 aria-live="polite">{count}</h2>
-            <button className="study" aria-pressed={studyActive} onClick={() => {
+            <Requirements groups={groups} candidates={candidates} limits={selection} rules={rules} apply={applyRules} />
+            <button className="study shortcut" aria-pressed={studyActive} onClick={() => {
               setQuery('')
-              change(studyActive ? empty : study)
+              change(empty)
+              applyRules(studyActive ? [] : loadStudy)
             }}>
-              <ListChecks size={17} />Load disaggregation
+              <HousePlug size={17} />Load disaggregation
             </button>
             <button className="mobile-filter" onClick={() => dialog.current?.showModal()}>
-              <SlidersHorizontal size={16} /> Filters{selected.length ? ` (${selected.length})` : ''}
+              <SlidersHorizontal size={16} /> Filters{filterCount ? ` (${filterCount})` : ''}
             </button>
             <label className="sort">
               <span>Sort by</span>
               <select aria-label="Sort by" value={sort} onChange={e => setSort(e.target.value)}>
-                <option>Featured</option><option>Name A–Z</option><option>Name Z–A</option>
+                <option value="Featured">{matchingRules ? 'Best match' : 'Featured'}</option><option>Name A–Z</option><option>Name Z–A</option>
               </select>
               <ChevronDown size={16} />
             </label>
@@ -184,6 +223,17 @@ function App() {
               <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}><List /></button>
             </div>}
           </div>
+          {matchingRules && <div className="rule-summary">
+            {(['Required', 'Preferred'] as const).map(priority => {
+              const active = rules.filter(r => r.priority === priority)
+              return active.length > 0 && <div className="selected" data-priority={priority} key={priority}>
+                <strong>{priority}</strong>
+                {active.map(rule => <button key={rule.facet + rule.label}
+                  aria-label={`Remove ${priority.toLowerCase()} ${rule.label}`}
+                  onClick={() => applyRules(rules.filter(r => r !== rule))}>{rule.label}<X size={13} /></button>)}
+              </div>
+            })}
+          </div>}
           {selected.length > 0 && <div className="selected">
             {selected.map(({ key, label }) => <button key={key + label} onClick={() => change(
               key === 'year' || key === 'minBuses' ? { ...selection, [key]: '' } : toggle(selection, key, label)
@@ -191,18 +241,24 @@ function App() {
           </div>}
           {results.length === 0 && <div className="no-results">
             <SearchX size={32} /><h3>No matching datasets</h3>
-            <p>Try a different search or remove a filter.</p>
-            <button className="primary" onClick={() => { setQuery(''); change(empty) }}>Clear search and filters</button>
+            <p>{alternatives.length ? 'See close alternatives below, or change a required item to Preferred.' : 'Try a different search or remove a filter.'}</p>
+            <button className="primary" onClick={() => { setQuery(''); reset() }}>Clear search and filters</button>
           </div>}
-          <div className={list || (studyActive && results.length === 1) ? 'cards list' : 'cards'}>
-            {results.slice(0, limit).map(d => <Card key={d.id} d={d} />)}
+          <div className={list || (matchingRules && results.length === 1) ? 'cards list' : 'cards'}>
+            {results.slice(0, limit).map(result => <Card key={result.d.id} result={result} shortlist={shortlist} limits={selection} />)}
           </div>
-          {alternatives.length > 0 && <section className="alternatives">
-            <h3>Need resident counts?</h3>
-            <p>PV capacity, EV presence and resident counts are available here. Grid topology is unverified.</p>
-            {alternatives.map(d => <a key={d.id} href={`#dataset/${d.id}`}>{d.title} <ArrowUpRight size={16} /></a>)}
-          </section>}
           {limit < results.length && <button className="more" onClick={() => setLimit(limit + pageSize)}>Show more datasets<ChevronDown size={18} /></button>}
+          {alternatives.length > 0 && <section className="alternatives">
+            <h2>Close alternatives ({alternatives.length})</h2>
+            <p>Each falls short on one required item. Expand the match details to see which preferences are documented.</p>
+            <div className={list ? 'cards list' : 'cards'}>
+              {alternatives.slice(0, showAllAlternatives ? undefined : 3).map(result =>
+                <Card key={result.d.id} result={result} shortlist={shortlist} limits={selection} />)}
+            </div>
+            {alternatives.length > 3 && <button className="more" onClick={() => setShowAllAlternatives(!showAllAlternatives)}>
+              {showAllAlternatives ? 'Show fewer alternatives' : 'Show all alternatives'}
+            </button>}
+          </section>}
         </section>
       </div>
       <dialog ref={dialog} aria-label="Filter datasets">
@@ -210,6 +266,7 @@ function App() {
         <div className="apply"><button className="primary" onClick={close}>Show {count}</button></div>
       </dialog>
     </main>}
+    {comparedCount > 0 && !comparing && <Tray {...shortlist} clear={() => setSelectedData([])} />}
     <footer><div className="wrap">Open Energy Data<a href={github} target="_blank" rel="noreferrer">Contribute on GitHub <ArrowUpRight size={15} /></a></div></footer>
   </div>
 }

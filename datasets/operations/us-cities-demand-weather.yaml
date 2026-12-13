@@ -7,12 +7,23 @@ links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/hourly-electricity-demand-and-weather-data-major-us-cities-2019-2023
   - label: DOI
+    kind: doi
     url: https://doi.org/10.21227/fpqq-nr70
+  - label: DataCite rights record
+    url: https://api.datacite.org/dois/10.21227/fpqq-nr70
+    kind: terms
 title: US Cities Demand and Weather
 summary: Hourly electricity demand, weather, and solar irradiance time series for 141 US metropolitan areas.
 origins: [Measured]
 granularity: [City]
+scale: {Metropolitan areas: 141, Hourly records per city: 43824, Columns per file: 22}
+missing: "101 city files have no missing or imputed values. The remaining 40 have documented quality issues."
+quality: County-level demand is paired with weather observations and satellite irradiance.
+license: CC BY 4.0
+redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Weather, Solar irradiance]
+    units: Electricity demand in MW
     seconds: [3600]
     coverage: [2019, 2023]

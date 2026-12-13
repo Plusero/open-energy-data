@@ -12,8 +12,10 @@ summary: Medium-voltage pandapower benchmark with 15 buses, equipment parameters
 origins: [Benchmark]
 formats: [pandapower]
 granularity: [Network]
+mapping: Load elements reference network buses in the pandapower model.
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
+    units: Load setpoints in MW and MVAr
 buses: [15]
 voltage: [MV]
 network: Distribution

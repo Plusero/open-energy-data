@@ -11,8 +11,11 @@ summary: Static 13.8 kV radial benchmark with 202 buses, loads, and branch param
 origins: [Benchmark]
 formats: [TXT]
 granularity: [Network, Feeder]
+mapping: Static load values at buses and branch endpoints in the 13.8 kV case.
+unavailable: [Household load time series]
 components:
   - variables: [Topology, Network parameters, Electricity demand]
+    units: Nominal voltage in kV
 buses: [202]
 voltage: [MV]
 network: Distribution

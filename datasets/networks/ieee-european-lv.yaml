@@ -16,8 +16,11 @@ summary: 0.416 kV radial feeder with 906 buses, synthetic loads, and three unbal
 origins: [Real network, Synthetic, Benchmark]
 formats: [pandapower]
 granularity: [Network, Feeder]
+mapping: Load elements reference network buses in the pandapower model.
+scale: {Single-phase loads: 55, Operating snapshots in pandapower: 3}
 components:
   - variables: [Topology, Network parameters, Electricity demand]
+    units: Load setpoints in MW and MVAr
 buses: [906]
 voltage: [LV]
 network: Distribution

@@ -5,9 +5,15 @@ description: annual electricity and gas consumption statistics for small connect
   from 2009 onwards. Records aggregate at least 10 connections; postal codes may be merged for anonymity
 links:
   - url: https://www.stedin.net/zakelijk/open-data/verbruiksgegevens
+  - label: Stedin data policy
+    url: https://www.stedin.net/zakelijk/open-data
+    kind: terms
 title: Stedin Small-Consumer Consumption
 summary: Annual electricity and gas consumption statistics for anonymized small connections by postal code.
 formats: [CSV]
 granularity: [Postal code]
+privacy: Postcodes may be combined to reach a minimum of 10 connections.
+unavailable: [Household load time series, Household metadata]
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Gas demand]

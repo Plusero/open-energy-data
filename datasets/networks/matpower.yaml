@@ -6,11 +6,19 @@ description: steady-state network cases, including standard IEEE 14-, 30-, 57-, 
   flow and optimal power flow
 links:
   - url: https://matpower.org/
+  - label: Case file terms
+    url: https://www.matpower.org/docs/manual.pdf#page=13
+    kind: terms
+  - label: Case format
+    url: https://matpower.org/docs/ref/matpower7.0/lib/caseformat.html
 title: MATPOWER Case Files
 summary: MATLAB and Octave network cases with bus, generator, branch, and power-flow or OPF cost data.
 origins: [Benchmark]
 formats: [MATPOWER]
 granularity: [Network, System]
+mapping: Generator and branch rows refer to bus numbers.
+redistribution: Check the case source. The software license excludes the case files.
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
+    units: Active power in MW and reactive power in MVAr
 buses: [14, 30, 57, 118, 300]

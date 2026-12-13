@@ -11,6 +11,10 @@ title: ACTIVSg70k
 summary: Synthetic 70,000-bus Eastern US transmission model with generation, loads, and branch parameters.
 origins: [Synthetic]
 granularity: [Network]
+privacy: Synthetic geography and electrical parameters represent the Eastern US.
+mapping: Bus, branch and generator tables use bus identifiers.
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Topology, Network parameters, Generation, Electricity demand]
 buses: [70000]

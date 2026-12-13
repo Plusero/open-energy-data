@@ -12,7 +12,9 @@ summary: Synthetic low-voltage pandapower benchmark networks with varied feeders
 origins: [Synthetic, Benchmark]
 formats: [pandapower]
 granularity: [Network, Feeder]
+mapping: Load elements reference network buses in the pandapower model.
 components:
   - variables: [Topology, Network parameters, Electricity demand]
+    units: Load setpoints in MW and MVAr
 voltage: [LV]
 network: Distribution

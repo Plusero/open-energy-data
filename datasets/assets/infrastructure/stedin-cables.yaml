@@ -5,10 +5,15 @@ description: GIS snapshots of low-, medium-, and high-voltage electricity networ
   substations and distribution boxes. Provided as SHP files and refreshed annually
 links:
   - url: https://www.stedin.net/zakelijk/open-data/liggingsdata-kabels-en-leidingen
+  - label: Stedin data policy
+    url: https://www.stedin.net/zakelijk/open-data
+    kind: terms
 title: Stedin Cable and Pipeline Locations
 summary: Annual SHP snapshots of Stedin electricity networks, gas pipelines, and network assets.
 origins: [Real network]
 formats: [SHP]
 granularity: [Network, Asset, Station]
+quality: Annual snapshots of stations, distribution boxes and cable routes.
+verified: "2026-12-13"
 components:
   - variables: [Asset locations]

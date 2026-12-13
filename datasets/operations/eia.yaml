@@ -6,11 +6,17 @@ description: US energy time-series portal and API. Electricity products include 
   data; coverage depends on the series
 links:
   - url: https://www.eia.gov/opendata/
+  - label: Copyright and reuse
+    url: https://www.eia.gov/about/copyrights_reuse.php
+    kind: terms
 title: EIA Electricity Data
 summary: US electricity demand, forecasts, generation, interchange, and price statistics from the EIA portal.
 origins: [Measured, Forecast]
 formats: [API]
 granularity: [Region, Country]
+license: US public domain (EIA material)
+redistribution: EIA data can be shared. Third-party material may have separate terms.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Generation, Interchange]
     seconds: [3600]

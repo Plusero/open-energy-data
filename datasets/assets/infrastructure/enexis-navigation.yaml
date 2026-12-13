@@ -9,5 +9,6 @@ title: Enexis Network Navigation Points
 summary: Geographic points for Enexis stations, distribution boxes, and gas shutoff valves.
 origins: [Real network]
 granularity: [Asset, Station]
+quality: Point locations support navigation. They do not establish which assets are connected.
 components:
   - variables: [Asset locations]

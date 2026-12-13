@@ -11,7 +11,10 @@ title: MV Oberrhein
 summary: Generic 20 kV distribution network with four feeders, two substations, loads, and generation snapshots.
 formats: [pandapower]
 granularity: [Network, Feeder, Substation]
+mapping: Load elements reference network buses in the pandapower model.
+scale: {Feeders: 4, Substations: 2}
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
+    units: Load setpoints in MW and MVAr
 voltage: [MV]
 network: Distribution

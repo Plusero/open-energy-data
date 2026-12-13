@@ -13,10 +13,16 @@ summary: Aggregated 5-minute distribution-network power time series and hourly w
 origins: [Measured]
 formats: [Parquet]
 granularity: [Network]
+license: CC BY 4.0
+privacy: Location jitter up to 5 km. Low-density locations are merged. Customer and feeder IDs are withheld.
+quality: Weather is hourly even where power is sampled every five minutes.
+verified: "2026-12-13"
+unavailable: [Household load time series, Grid topology, Household metadata]
+scale: {Weather variables: 38}
 components:
   - variables: [Grid loading]
     seconds: [300]
     coverage: [2013, 2024]
-  - variables: [Weather]
+  - variables: [Weather, Temperature, Wind speed, Precipitation, Solar irradiance]
     seconds: [3600]
     coverage: [2013, 2024]

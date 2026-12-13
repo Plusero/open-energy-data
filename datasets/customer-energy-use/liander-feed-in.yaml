@@ -5,8 +5,15 @@ description: annual snapshots of aggregated small-customer electricity feed-in s
   code. Each record combines at least 10 connections; postal codes may be merged for anonymity
 links:
   - url: https://www.liander.nl/over-ons/open-data#terugleverdata-kleinverbruikaansluitingen
+  - label: Data dictionary from 2025
+    url: https://www.liander.nl/-/media/files/open-data/terugleverdata-kleinverbruikaansluitingen/toelichting-terugleverdataset-kleinverbruik.pdf
 title: Liander Small-Consumer Feed-in
 summary: Aggregated annual electricity feed-in statistics for anonymized small customers by postal code.
 granularity: [Postal code]
+privacy: At least 10 connections per group. Small postcodes are combined.
+unavailable: [Household load time series, Household metadata]
+formats: [CSV]
+verified: "2026-12-13"
 components:
   - variables: [Generation]
+    units: kWh

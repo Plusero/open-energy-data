@@ -6,10 +6,16 @@ description: collection of synthetic grid models, including large US systems. Ca
   scenarios, or time series
 links:
   - url: https://electricgrids.engr.tamu.edu/electric-grid-test-cases/
+  - label: File formats
+    url: https://electricgrids.engr.tamu.edu/file-formats/
 title: Texas A&M Grid Test Cases
 summary: Synthetic grid models with power-flow topology, equipment parameters, scenarios, and selected time series.
 origins: [Synthetic]
 granularity: [Network, System]
+privacy: Synthetic network models.
+quality: Formats, dynamic models and time series vary by case.
+formats: [PowerWorld, MATPOWER, PSS/E]
+verified: "2026-12-13"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation, Load profiles]
 profiles: true

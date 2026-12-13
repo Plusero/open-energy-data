@@ -1,11 +1,11 @@
-import { ChevronDown, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronDown, RotateCcw, SlidersHorizontal, Star, X } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
-import { facetKeys, facets, matches, options, requireAll, type Facet, type Filters } from './search.ts'
+import { facetKeys, facets, matches, options, requireAll, type Facet } from './search.ts'
+import { same, status, type Constraints, type Rule } from './requirements.ts'
 
-export type Selection = { filters: Filters; year: string; minBuses: string }
-export const empty: Selection = { filters: {}, year: '', minBuses: '' }
+export const empty: Constraints = { filters: {}, year: '', minBuses: '' }
 
-export function chosen({ filters, year, minBuses }: Selection) {
+export function chosen({ filters, year, minBuses }: Constraints) {
   return [
     ...facetKeys.flatMap(key => (filters[key] ?? []).map(label => ({ key, label }))),
     ...(year ? [{ key: 'year' as const, label: `Year: ${year}` }] : []),
@@ -13,7 +13,7 @@ export function chosen({ filters, year, minBuses }: Selection) {
   ]
 }
 
-export function toggle(selection: Selection, key: Facet, value: string) {
+export function toggle(selection: Constraints, key: Facet, value: string) {
   const values = selection.filters[key] ?? []
   const next = values.includes(value) ? values.filter(v => v !== value) : [...values, value]
   return { ...selection, filters: { ...selection.filters, [key]: next } }
@@ -22,13 +22,17 @@ export function toggle(selection: Selection, key: Facet, value: string) {
 type Props = {
   data: Dataset[]
   searched: Dataset[]
-  selection: Selection
-  change: (next: Selection) => void
+  rules: Rule[]
+  applyRules: (rules: Rule[]) => void
+  reset: () => void
+  selection: Constraints
+  change: (next: Constraints) => void
   close?: () => void
 }
 
-export function FilterPanel({ data, searched, selection, change, close }: Props) {
+export function FilterPanel({ data, searched, selection, change, close, rules, applyRules, reset }: Props) {
   const { filters, year, minBuses } = selection
+  const required = rules.filter(r => r.priority === 'Required')
   const years = data.flatMap(d => d.components.flatMap(c => {
     if (!c.coverage) return []
     const [first, last] = c.coverage
@@ -36,21 +40,31 @@ export function FilterPanel({ data, searched, selection, change, close }: Props)
   }))
   function group(key: Facet) {
     const labels = options(data, key)
-    const active = filters[key] ?? []
-    const showFields = key === 'householdMetadata' && filters.requirements?.includes('Household metadata')
+    const isRule = requireAll(key)
+    const active = isRule ? required.filter(r => r.facet === key).map(r => r.label) : filters[key] ?? []
+    const showFields = key === 'householdMetadata' && required.some(r => r.label === 'Household metadata')
     return <details key={key} open={showFields || ['category', 'access', 'origins'].includes(key) || active.length > 0}>
       <summary>{facets[key]}{active.length > 0 && <span className="badge">{active.length}</span>}<ChevronDown /></summary>
       {key === 'householdMetadata' && <p className="match-note">Require every selected field.</p>}
       <div className="choices">
         {labels.map(label => {
           const checked = active.includes(label)
-          const choices = requireAll(key) ? (checked ? active : [...active, label]) : [label]
-          const candidate = { ...filters, [key]: choices }
-          const count = searched.filter(d => matches(d, candidate, year, minBuses)).length
+          const criterion = { facet: key, label }
+          const preferred = isRule && rules.some(r => same(r, criterion) && r.priority === 'Preferred')
+          const candidate = isRule ? filters : { ...filters, [key]: [label] }
+          const limits = { filters: candidate, year, minBuses }
+          const count = searched.filter(d => matches(d, candidate, year, minBuses) &&
+            (!isRule || status(d, criterion, limits) === 'Available') &&
+            required.every(r => status(d, r, limits) === 'Available')).length
+          function select() {
+            if (!isRule) return change(toggle(selection, key, label))
+            const rest = rules.filter(r => !same(r, criterion))
+            applyRules(checked ? rest : [...rest, { ...criterion, priority: 'Required' }])
+          }
           return <label key={label}>
             <input type="checkbox" checked={checked} disabled={!checked && !count}
-              onChange={() => change(toggle(selection, key, label))} />
-            {label}<span>{count}</span>
+              onChange={select} />
+            {label}{preferred && <Star size={13} aria-label="Preferred" />}<span>{count}</span>
           </label>
         })}
       </div>
@@ -60,7 +74,7 @@ export function FilterPanel({ data, searched, selection, change, close }: Props)
   return <>
     <div className="filter-title">
       <SlidersHorizontal size={19} /><h2>Filters</h2>
-      <button className="text-button" disabled={!chosen(selection).length} onClick={() => change(empty)}>
+      <button className="text-button" disabled={!chosen(selection).length && !rules.length} onClick={reset}>
         <RotateCcw size={14} />Reset
       </button>
       {close && <button className="icon" aria-label="Close filters" onClick={close}><X /></button>}

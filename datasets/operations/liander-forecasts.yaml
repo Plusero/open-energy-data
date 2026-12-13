@@ -10,6 +10,9 @@ summary: 15-minute subnetwork consumption and feed-in forecasts with actual flow
 origins: [Forecast, Measured]
 formats: [CSV]
 granularity: [Network]
+groundTruth: Actual subnetwork flows for the previous seven days accompany the forecasts.
+verified: "2026-12-13"
 components:
   - variables: [Electricity demand, Generation]
+    units: MW
     seconds: [900]
