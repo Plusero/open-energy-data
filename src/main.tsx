@@ -8,7 +8,7 @@ import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
 import { FilterPanel, chosen, empty, toggle } from './Filters.tsx'
-import { matches, parse, relevance, searchIndex } from './search.ts'
+import { matches, parse, relevance, searchIndex, suggest } from './search.ts'
 import { Compare, Tray } from './Compare.tsx'
 import { maxCompare } from './comparison.ts'
 import { Requirements } from './Requirements.tsx'
@@ -26,6 +26,7 @@ const featuredRank = (d: Dataset) => featured.includes(d.id) ? featured.indexOf(
 const alphabetical = (a: Dataset, b: Dataset) => a.title.localeCompare(b.title, 'en')
 const data = (catalog as Dataset[]).sort((a, b) => featuredRank(a) - featuredRank(b) || alphabetical(a, b))
 const index = new Map(data.map(d => [d.id, searchIndex(d)]))
+const indexes = [...index.values()]
 const pageSize = 12
 const groups = ruleGroups(data)
 function compared(hash: string) {
@@ -106,6 +107,10 @@ function App() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [route])
 
+  function searchFor(text: string) {
+    setQuery(text)
+    setLimit(pageSize)
+  }
   function change(next: Constraints) {
     setSelection(next)
     setLimit(pageSize)
@@ -142,6 +147,7 @@ function App() {
   const concepts = parse(query)
   const scores = new Map(data.map(d => [d, relevance(index.get(d.id)!, concepts)]))
   const searched = data.filter(d => scores.get(d)! > 0).sort((a, b) => scores.get(b)! - scores.get(a)!)
+  const suggestion = query.trim() && !searched.length ? suggest(query, indexes) : undefined
   const { filters, year, minBuses } = selection
   const studyActive = rules === loadStudy
   const candidates = searched.filter(d => matches(d, filters, year, minBuses))
@@ -154,7 +160,8 @@ function App() {
   const matchingRules = rules.length > 0
   const filterCount = selected.length + rules.length
   const close = () => dialog.current?.close()
-  const count = `${results.length} ${results.length === 1 ? 'dataset' : 'datasets'}`
+  const datasets = (n: number) => `${n} ${n === 1 ? 'dataset' : 'datasets'}`
+  const count = datasets(results.length)
 
   return <div className={comparedCount && !comparing ? 'has-tray' : undefined} onClick={e => {
     if (explore && (e.target as HTMLElement).closest('a[href^="#"]')) scroll.current = window.scrollY
@@ -191,8 +198,8 @@ function App() {
             <Search size={22} />
             <input ref={search} value={query} aria-label="Search datasets"
               placeholder="Search datasets, variables, providers…"
-              onChange={e => { setQuery(e.target.value); setLimit(pageSize) }} />
-            {query ? <button aria-label="Clear search" onClick={() => { setQuery(''); setLimit(pageSize); search.current?.focus() }}><X size={20} /></button> : <kbd>/</kbd>}
+              onChange={e => searchFor(e.target.value)} />
+            {query ? <button aria-label="Clear search" onClick={() => { searchFor(''); search.current?.focus() }}><X size={20} /></button> : <kbd>/</kbd>}
           </div>
         </div>
       </section>
@@ -241,9 +248,19 @@ function App() {
             )}>{label}<X size={14} /></button>)}
           </div>}
           {results.length === 0 && <div className="no-results">
-            <SearchX size={32} /><h3>No matching datasets</h3>
-            <p>{alternatives.length ? 'See close alternatives below, or change a required item to Preferred.' : 'Try a different search or remove a filter.'}</p>
-            <button className="primary" onClick={() => { setQuery(''); reset() }}>Clear search and filters</button>
+            <SearchX size={32} />
+            {searched.length ? <>
+              <h3>No dataset meets every filter</h3>
+              <p>{alternatives.length ? 'See close alternatives below, or change a required item to Preferred.'
+                : <>Without them, {query.trim() ? <>“{query.trim()}” finds</> : 'the catalog has'} {datasets(searched.length)}.</>}</p>
+              <button className="primary" onClick={reset}>{rules.length ? 'Remove filters and requirements' : 'Remove filters'}</button>
+            </> : <>
+              <h3>No datasets match “{query.trim()}”</h3>
+              <p>{suggestion ? <>Did you mean <button className="suggestion" onClick={() => searchFor(suggestion)}>{suggestion}</button>?</>
+                : 'Try fewer or broader words, or one of the example searches.'}</p>
+              <button className="primary" onClick={() => { searchFor(''); search.current?.focus() }}>Clear search</button>
+            </>}
+            <p className="contribute">Know a dataset that belongs here? <a href={github + '/issues/new'} target="_blank" rel="noreferrer">Suggest it on GitHub</a></p>
           </div>}
           <div className={list || (matchingRules && results.length === 1) ? 'cards list' : 'cards'}>
             {results.slice(0, limit).map(result => <Card key={result.d.id} result={result} shortlist={shortlist} limits={selection} />)}

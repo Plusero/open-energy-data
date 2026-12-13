@@ -409,3 +409,9 @@ dd { white-space: pre-line; min-width: 0; overflow-wrap: anywhere }
   .rule-row button { flex: 1 }
   .toolbar .study svg { display: none }
 }
+
+/* Finding datasets */
+.no-results { max-width: 520px; margin-inline: auto }
+.no-results h3 { overflow-wrap: anywhere }
+.suggestion, .contribute a { display: inline; color: var(--green); font-weight: 650; text-decoration: underline; text-underline-offset: 3px }
+.no-results .contribute { font-size: 14px; margin-top: 8px }

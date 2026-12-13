@@ -190,6 +190,39 @@ export function relevance(fields: Field[], concepts: Concept[]) {
   return total
 }
 
+// Edit distance, counting a swap of neighbouring letters as one edit.
+function distance(a: string, b: string) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i || j))
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
+  }
+  return d[a.length][b.length]
+}
+
+// A corrected query for misspelt words, when the correction finds datasets.
+export function suggest(query: string, indexes: Field[][]) {
+  const counts = new Map<string, number>()
+  for (const fields of indexes) for (const word of new Set(fields.flatMap(([w, words]) => w > 1 ? words : []))) {
+    counts.set(word, (counts.get(word) ?? 0) + 1)
+  }
+  const finds = (text: string) => indexes.some(fields => relevance(fields, parse(text)) > 0)
+  let changed = false
+  const words = keywords(query).map(word => {
+    if (word.length < 4 || /\d/.test(word) || finds(word)) return word
+    let best = word, score = [word.length > 6 ? 3 : 2, Infinity]
+    for (const [candidate, count] of counts) {
+      if (Math.abs(candidate.length - word.length) > 2) continue
+      const d = distance(word, candidate)
+      if (d < score[0] || (d === score[0] && count > score[1])) [best, score] = [candidate, [d, count]]
+    }
+    changed ||= best !== word
+    return best
+  })
+  const text = words.join(' ')
+  return changed && finds(text) ? text : undefined
+}
+
 export function seriesMatches(c: Dataset['components'][number], filters: Filters, year: string) {
   const needLoad = filters.requirements?.includes('Household load time series') && (year || filters.resolution?.length)
   return (!needLoad || c.householdLoad) &&

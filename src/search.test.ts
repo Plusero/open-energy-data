@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Dataset } from '../scripts/catalog.ts'
 import data from './catalog.json' with { type: 'json' }
-import { disaggregation, matches, parse, relevance, searchIndex, type Filters } from './search.ts'
+import { disaggregation, matches, parse, relevance, searchIndex, suggest, type Filters } from './search.ts'
 
 function find(id: string) {
   const d = (data as Dataset[]).find(d => d.id === id)
@@ -68,6 +68,13 @@ test('titles rank above passing mentions', () => {
   assert.ok(weather.indexOf('knmi') < weather.indexOf('heapo'))
   assert.ok(weather.indexOf('solcast') < weather.indexOf('smart-ds'))
   assert.equal(search('OPF')[0], 'pglib-opf')
+})
+
+test('misspelt words suggest a query that finds datasets', () => {
+  assert.equal(suggest('weahter', indexes), 'weather')
+  assert.equal(suggest('houshold eletricity', indexes), 'household electricity')
+  assert.equal(suggest('weather', indexes), undefined)
+  assert.equal(suggest('battery', indexes), undefined)
 })
 
 test('load disaggregation needs household series, network connections and linked metadata together', () => {
