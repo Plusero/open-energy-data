@@ -75,16 +75,119 @@ export function keywords(text: string) {
   return text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 }
 
-export function searchText(d: Dataset) {
-  return keywords([
-    d.id, d.name, d.title, d.summary, d.description, d.region, d.license, d.timeZone, d.groundTruth,
-    ...d.components.map(c => c.units), ...d.links.filter(l => l.kind).map(l => l.url),
-    ...facetKeys.flatMap(key => values(d, key)), ...d.links.map(l => new URL(l.url).hostname),
-  ].join(' '))
+// Research vocabulary. A phrase before '>' also finds the phrases after it.
+// Phrases in a group without '>' find each other.
+const vocabulary = [
+  'nilm, non intrusive load monitoring, disaggregation, appliance, submeter, sub metering',
+  'smart meter, smart metering, ami, advanced metering infrastructure > smartmeter, household electricity demand measured',
+  'residential, domestic, household, home, house, dwelling',
+  'consumption, usage, demand',
+  'load > demand, consumption',
+  'pv, photovoltaic, solar',
+  'ev, electric vehicle, electric car',
+  'charging, charger, charge point, charging station, evse',
+  'heatpump > heat pump',
+  'power flow, load flow',
+  'opf, optimal power flow',
+  'test system, test case, test feeder, test network, benchmark',
+  'grid > network',
+  'lv, low voltage', 'mv, medium voltage', 'hv, high voltage', 'ehv, extra high voltage',
+  'cyber, cyberattack, cybersecurity, cyber security, fdi, fdia > attack, false data injection',
+  'pmu, synchrophasor, phasor',
+  'outage, blackout, power cut, interruption > failure, fault',
+  'irradiance, irradiation, radiation, ghi, insolation',
+  'meteorological, meteo, climate > weather',
+  'price, pricing, tariff',
+  'prediction, predict > forecast',
+  'wind turbine, wind farm, wind park > wind',
+  'geospatial, map, shapefile, geographic, coordinates > gis, spatial, shp',
+  'free, open access, no registration > direct download',
+  'uk, britain, great britain, england, scotland, british > united kingdom',
+  'us, usa, america, american > united states',
+  'dutch, holland > netherlands',
+  'german > germany', 'belgian > belgium', 'swiss > switzerland', 'swedish > sweden',
+  'australian > australia', 'french > france', 'eu, european > europe', 'worldwide, international, world > global',
+]
+
+// Abbreviations of up to three letters match whole words, so 'ev' does not find 'events'.
+type Token = { word: string; exact: boolean }
+const tokens = (phrase: string): Token[] => keywords(phrase).map(word => ({ word, exact: word.length <= 3 }))
+const groups = vocabulary.map(line => {
+  const [from, to = []] = line.split('>').map(side => side.split(',').map(tokens))
+  return { from, all: [...from, ...to] }
+})
+const plural = (typed: string, word: string) => typed === word || typed === word + 's' || typed === word + 'es' ||
+  (word.endsWith('y') && typed === word.slice(0, -1) + 'ies')
+
+// A shorter form, so 'forecasting' also finds 'forecast'.
+function stem(word: string) {
+  for (const [suffix, end] of [['ies', 'y'], ['ing', ''], ['ed', ''], ['es', ''], ['s', '']]) {
+    const base = word.slice(0, -suffix.length) + end
+    if (word.endsWith(suffix) && base.length >= 4) return base
+  }
+  return word
 }
 
-export function hasTerms(words: string[], terms: string[]) {
-  return terms.every(term => words.some(word => word.startsWith(term)))
+// Each concept must match. Any of its options may match. The first option is what was typed.
+export type Concept = { typed: string; options: Token[][] }
+
+export function parse(query: string): Concept[] {
+  const words = keywords(query)
+  const concepts: Concept[] = []
+  for (let i = 0; i < words.length;) {
+    let match: { phrase: Token[]; all: Token[][] } | undefined
+    for (const { from, all } of groups) for (const phrase of from) {
+      if (phrase.length > (match?.phrase.length ?? 0) && phrase.every((t, j) => words[i + j] && plural(words[i + j], t.word))) {
+        match = { phrase, all }
+      }
+    }
+    if (match) {
+      const { phrase, all } = match
+      concepts.push({ typed: words.slice(i, i + phrase.length).join(' '), options: [phrase, ...all.filter(p => p !== phrase)] })
+      i += phrase.length
+    } else {
+      const word = words[i++]
+      const options = [[{ word, exact: false }]]
+      if (stem(word) !== word) options.push([{ word: stem(word), exact: false }])
+      concepts.push({ typed: word, options })
+    }
+  }
+  return concepts
+}
+
+// Words of a dataset, weighted by where they appear.
+export type Field = [weight: number, words: string[]]
+
+export function searchIndex(d: Dataset): Field[] {
+  return [
+    [8, keywords([d.id, d.name, d.title].join(' '))],
+    [4, keywords(d.summary)],
+    [3, keywords(facetKeys.flatMap(key => values(d, key)).join(' '))],
+    [2, keywords(d.description)],
+    [1, keywords([
+      d.region, d.locationNote, d.license, d.timeZone, d.groundTruth, ...d.components.map(c => c.units),
+      ...d.links.map(l => l.label), ...d.links.filter(l => l.kind).map(l => l.url), ...d.links.map(l => new URL(l.url).hostname),
+    ].join(' '))],
+  ]
+}
+
+const found = (words: string[], { word, exact }: Token) =>
+  words.some(w => exact ? w === word || w === word + 's' : w.startsWith(word))
+
+// Zero when a concept is missing. Higher when terms appear in the title or summary.
+export function relevance(fields: Field[], concepts: Concept[]) {
+  if (!concepts.length) return 1
+  let total = 0
+  for (const { options } of concepts) {
+    let best = 0
+    options.forEach((option, i) => {
+      const weights = option.map(token => Math.max(0, ...fields.filter(([, words]) => found(words, token)).map(([w]) => w)))
+      if (weights.every(Boolean)) best = Math.max(best, (i ? 0.8 : 1) * weights.reduce((a, b) => a + b) / weights.length)
+    })
+    if (!best) return 0
+    total += best
+  }
+  return total
 }
 
 export function seriesMatches(c: Dataset['components'][number], filters: Filters, year: string) {

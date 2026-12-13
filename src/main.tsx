@@ -8,7 +8,7 @@ import type { Dataset } from '../scripts/catalog.ts'
 import catalog from './catalog.json'
 import { Card, Detail } from './Dataset.tsx'
 import { FilterPanel, chosen, empty, toggle } from './Filters.tsx'
-import { hasTerms, keywords, matches, searchText } from './search.ts'
+import { matches, parse, relevance, searchIndex } from './search.ts'
 import { Compare, Tray } from './Compare.tsx'
 import { maxCompare } from './comparison.ts'
 import { Requirements } from './Requirements.tsx'
@@ -25,7 +25,7 @@ const featured = [
 const featuredRank = (d: Dataset) => featured.includes(d.id) ? featured.indexOf(d.id) : featured.length
 const alphabetical = (a: Dataset, b: Dataset) => a.title.localeCompare(b.title, 'en')
 const data = (catalog as Dataset[]).sort((a, b) => featuredRank(a) - featuredRank(b) || alphabetical(a, b))
-const index = new Map(data.map(d => [d.id, searchText(d)]))
+const index = new Map(data.map(d => [d.id, searchIndex(d)]))
 const pageSize = 12
 const groups = ruleGroups(data)
 function compared(hash: string) {
@@ -139,8 +139,9 @@ function App() {
     location.hash = ''
   }
 
-  const terms = keywords(query)
-  const searched = data.filter(d => hasTerms(index.get(d.id)!, terms))
+  const concepts = parse(query)
+  const scores = new Map(data.map(d => [d, relevance(index.get(d.id)!, concepts)]))
+  const searched = data.filter(d => scores.get(d)! > 0).sort((a, b) => scores.get(b)! - scores.get(a)!)
   const { filters, year, minBuses } = selection
   const studyActive = rules === loadStudy
   const candidates = searched.filter(d => matches(d, filters, year, minBuses))
@@ -214,7 +215,7 @@ function App() {
             <label className="sort">
               <span>Sort by</span>
               <select aria-label="Sort by" value={sort} onChange={e => setSort(e.target.value)}>
-                <option value="Featured">{matchingRules ? 'Best match' : 'Featured'}</option><option>Name A–Z</option><option>Name Z–A</option>
+                <option value="Featured">{matchingRules || concepts.length ? 'Best match' : 'Featured'}</option><option>Name A–Z</option><option>Name Z–A</option>
               </select>
               <ChevronDown size={16} />
             </label>

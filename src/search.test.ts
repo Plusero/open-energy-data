@@ -2,12 +2,20 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Dataset } from '../scripts/catalog.ts'
 import data from './catalog.json' with { type: 'json' }
-import { disaggregation, hasTerms, matches, keywords, searchText, type Filters } from './search.ts'
+import { disaggregation, matches, parse, relevance, searchIndex, type Filters } from './search.ts'
 
 function find(id: string) {
   const d = (data as Dataset[]).find(d => d.id === id)
   assert.ok(d)
   return d
+}
+
+const catalog = data as Dataset[]
+const indexes = catalog.map(searchIndex)
+function search(query: string) {
+  const concepts = parse(query)
+  return catalog.map((d, i) => ({ id: d.id, score: relevance(indexes[i], concepts) }))
+    .filter(r => r.score > 0).sort((a, b) => b.score - a.score).map(r => r.id)
 }
 
 test('variable, sampling interval and year must belong to the same series', () => {
@@ -38,9 +46,28 @@ test('network filters use documented case sizes and time series', () => {
 })
 
 test('search combines terms across text and metadata', () => {
-  const terms = keywords('OpenDSS  smart-meter United States')
-  assert.ok(hasTerms(searchText(find('iowa')), terms))
-  assert.ok(!hasTerms(searchText(find('smart-ds')), terms))
+  const concepts = parse('OpenDSS  smart-meter United States')
+  assert.ok(relevance(searchIndex(find('iowa')), concepts) > 0)
+  assert.ok(relevance(searchIndex(find('smart-ds')), concepts) === 0)
+})
+
+test('search understands research vocabulary, abbreviations and word forms', () => {
+  assert.ok(search('NILM').includes('refit'))
+  assert.ok(search('smart meters UK').includes('low-carbon-london'))
+  assert.ok(!search('smart meter').includes('smart-ds'))
+  assert.ok(search('load forecasting').includes('entsoe'))
+  assert.ok(search('cyber attack').includes('ieee30-fdia'))
+  assert.ok(search('USA').includes('smart-ds'))
+  assert.ok(search('residential').includes('refit'))
+  assert.ok(!search('EV').includes('multi-source-events'))
+  assert.ok(!search('England').includes('ausgrid'))
+})
+
+test('titles rank above passing mentions', () => {
+  const weather = search('weather')
+  assert.ok(weather.indexOf('knmi') < weather.indexOf('heapo'))
+  assert.ok(weather.indexOf('solcast') < weather.indexOf('smart-ds'))
+  assert.equal(search('OPF')[0], 'pglib-opf')
 })
 
 test('load disaggregation needs household series, network connections and linked metadata together', () => {
