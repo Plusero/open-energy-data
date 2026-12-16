@@ -2,7 +2,7 @@ name: "AI.grids OPFData"
 access: "direct"
 region: "unknown"
 description: "standardized graph-based optimal-power-flow benchmark with cross-grid-size training and testing tasks, using ten PGLib-based cases with and without N-1 topology perturbations"
-links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/OPFData"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/opfdata.md"},{"label":"Raw data","url":"https://console.cloud.google.com/storage/browser/gridopt-dataset/"}]
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/AI-grids/OPFData"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/opfdata.md"},{"label":"Raw data","url":"https://console.cloud.google.com/storage/browser/gridopt-dataset/"}]
 title: "AI.grids OPFData"
 summary: "Graph-based OPF benchmark for cross-grid-size generalization and topology perturbations."
 origins: ["Simulated","Benchmark"]
