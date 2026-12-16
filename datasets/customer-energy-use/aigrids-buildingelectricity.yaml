@@ -1,0 +1,12 @@
+name: "AI.grids BuildingElectricity"
+access: "direct"
+region: "unknown"
+description: "building electricity load-profile benchmark with standardized forecasting tasks for 92- and 451-building groups, including spatial and temporal generalization splits"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/BuildingElectricity"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/buildingelectricity.md"},{"label":"Raw data","url":"https://doi.org/10.7910/DVN/3VYYET"}]
+title: "AI.grids BuildingElectricity"
+summary: "Building electricity time series for out-of-distribution load forecasting."
+origins: ["Benchmark"]
+granularity: ["Building"]
+license: "CC BY 4.0"
+verified: "2026-12-16"
+components: [{"variables":["Electricity demand"]}]

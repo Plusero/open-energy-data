@@ -1,0 +1,12 @@
+name: "AI.grids SolarCube"
+access: "direct"
+region: "unknown"
+description: "satellite and ground-observation solar forecasting benchmark with point and area tasks and out-of-distribution splits across space and time"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/SolarCube"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/solarcube.md"},{"label":"Raw data","url":"https://zenodo.org/records/11498739"}]
+title: "AI.grids SolarCube"
+summary: "Satellite imagery and solar radiation benchmark for spatial and temporal generalization."
+origins: ["Measured","Derived","Benchmark"]
+granularity: ["Region","Point"]
+license: "CC BY 4.0"
+verified: "2026-12-16"
+components: [{"variables":["Solar irradiance","Satellite imagery"]}]

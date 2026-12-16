@@ -1,0 +1,12 @@
+name: "AI.grids PowerGraph"
+access: "direct"
+region: "unknown"
+description: "standardized transmission-grid graph benchmark for cascading-failure classification, demand-not-served regression, and failure-sequence prediction"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/PowerGraph"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/powergraph.md"},{"label":"Raw data","url":"https://figshare.com/articles/dataset/PowerGraph/22820534"}]
+title: "AI.grids PowerGraph"
+summary: "Transmission-grid graph data for cascading-failure and unserved-demand prediction."
+origins: ["Benchmark"]
+granularity: ["Network"]
+network: "Transmission"
+verified: "2026-12-16"
+components: [{"variables":["Topology","Cascading failures","Demand not served"]}]

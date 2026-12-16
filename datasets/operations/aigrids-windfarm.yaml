@@ -1,0 +1,12 @@
+name: "AI.grids WindFarm"
+access: "direct"
+region: "unknown"
+description: "wind farm SCADA and weather time series with standardized 48- and 72-hour forecasting tasks and out-of-distribution splits across space and time"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/WindFarm"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/windfarm.md"},{"label":"Raw data","url":"https://doi.org/10.6084/m9.figshare.24798654"}]
+title: "AI.grids WindFarm"
+summary: "Wind generation and weather benchmark for 48- and 72-hour prediction."
+origins: ["Measured","Benchmark"]
+granularity: ["Wind turbine","Wind farm"]
+license: "CC BY 4.0"
+verified: "2026-12-16"
+components: [{"variables":["Wind generation","Weather"]}]
