@@ -25,17 +25,19 @@ origins: [Measured]
 granularity: [Household, Station]
 householdMetadata: [PV capacity, EV presence, Number of residents, Dwelling type]
 timeZone: UTC
+missing: Erroneous measurements were excluded.
 scale: {Weather stations: 8, Inspection records: 410}
 quality: Household attributes and separate heat pump metering cover subsets of homes.
 groundTruth: On-site heat pump inspection protocols linked by Household_ID.
 license: CC BY 4.0
 formats: [CSV]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand]
-    units: Active energy in kWh
+    units: Active energy in kWh. Daily data add reactive energy in kvarh
     householdLoad: true
     seconds: [900, 86400]
     coverage: [2018, 2024]
   - variables: [Weather]
+    seconds: [3600, 86400]
 households: 1408

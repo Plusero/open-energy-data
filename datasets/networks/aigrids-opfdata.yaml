@@ -1,12 +1,14 @@
 name: "AI.grids OPFData"
 access: "direct"
 region: "unknown"
-description: "standardized graph-based optimal-power-flow benchmark with cross-grid-size training and testing tasks, using ten PGLib-based cases with and without N-1 topology perturbations"
-links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/AI-grids/OPFData"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/opfdata.md"},{"label":"Raw data","url":"https://console.cloud.google.com/storage/browser/gridopt-dataset/"}]
+description: "standardized graph-based optimal-power-flow benchmark with cross-grid-size training and testing tasks, using ten PGLib-based cases with and without N-1 topology perturbations. The raw data hold 300,000 solved examples per grid for each of the two variants"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/OPFData"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/opfdata.md"},{"label":"Raw data","url":"https://console.cloud.google.com/storage/browser/gridopt-dataset/"},{"label":"Raw data paper","url":"https://arxiv.org/abs/2406.07234","kind":"publication"}]
 title: "AI.grids OPFData"
 summary: "Graph-based OPF benchmark for cross-grid-size generalization and topology perturbations."
 origins: ["Simulated","Benchmark"]
 granularity: ["Network","Bus"]
 buses: [14,30,57,118,500,2000,4661,6470,10000,13659]
-verified: "2026-12-16"
+license: "CC BY 4.0"
+redistribution: "CC BY 4.0 is stated in the license file of the Hugging Face repository."
+verified: "2026-12-27"
 components: [{"variables":["Topology","Optimal power flow"]}]

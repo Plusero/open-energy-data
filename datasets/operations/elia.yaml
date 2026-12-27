@@ -3,7 +3,7 @@ access: direct
 region: BE
 description: Belgian electricity-system time series, including measured and forecast demand, generation, wind,
   and solar output. The portal provides current and historical records with downloadable data and APIs; resolution
-  and coverage vary by product
+  and coverage vary by product. Solar data from 26 October 2026 onwards are in a new dataset (ods209)
 links:
   - url: https://www.elia.be/en/grid-data/open-data
   - label: data portal
@@ -18,7 +18,8 @@ summary: Belgian electricity demand, generation, wind, and solar time series wit
 origins: [Measured, Forecast]
 formats: [API, CSV]
 granularity: [Country, Region]
+quality: Elia reports a potential issue in the Elia grid load (ods003) and recommends the total load instead.
 license: CC BY 4.0
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Generation, Wind generation, Solar generation]

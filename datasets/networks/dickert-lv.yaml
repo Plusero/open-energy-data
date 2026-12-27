@@ -13,6 +13,7 @@ origins: [Synthetic, Benchmark]
 formats: [pandapower]
 granularity: [Network, Feeder]
 mapping: Load elements reference network buses in the pandapower model.
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand]
     units: Load setpoints in MW and MVAr

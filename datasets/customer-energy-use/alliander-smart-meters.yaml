@@ -8,15 +8,20 @@ links:
   - url: https://www.liander.nl/over-ons/open-data#verbruiksdata-slimme-meter
   - label: data description
     url: https://www.liander.nl/-/media/files/open-data/slimme-meter/over-liander-toelichting-datasets-zonnedael.pdf?d=20231027T074245Z&v=1
+  - label: Liander reuse terms
+    url: https://www.liander.nl/over-ons/open-data/disclaimer
+    kind: terms
 title: Alliander Smart Meters
 summary: Smart-meter electricity and gas time series from about 80 anonymized Dutch households.
 origins: [Measured]
 granularity: [Household]
-householdMetadata: [Household type, Dwelling type]
+householdMetadata: [Household type, Dwelling type, Building age]
+formats: [CSV]
+redistribution: Sharing and reuse are allowed when Liander and the year of publication are credited.
 timeZone: Europe/Amsterdam (local time with daylight saving)
 privacy: Anonymized customer IDs link the Klanttypering file to readings.
 quality: Some gaps and implausible readings were replaced by averages. Some incomplete series were removed.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand]
     units: Wh per 15 min

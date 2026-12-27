@@ -27,8 +27,9 @@ formats: [Parquet]
 granularity: [Customer]
 license: Conflicting source terms
 redistribution: Hugging Face lists CDLA Permissive 2.0. The DataCite record lists CC BY 4.0. Confirm the terms for the release you use.
+scale: {Rows: 43184437}
 privacy: Synthetic samples by large-customer category.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Generation]
     units: kW

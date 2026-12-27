@@ -1,9 +1,9 @@
-name: 'Stealthy False Data Injection Attacks (FDIA) on IEEE 30-Bus System: A Multi-Scenario Dataset for Deep
-  Learning'
+name: 'Stealthy False Data Injection Attacks (FDIA) on IEEE 30-Bus System and 118-Bus System: A Multi-Scenario
+  Dataset for Deep Learning'
 access: subscription
 region: unknown
-description: simulated IEEE 30-bus DC power-flow measurements driven by NYISO load profiles, with five false-data-injection
-  scenarios. Branch active-power data and attack/location labels are supplied as tabular CSV files and NumPy
+description: simulated IEEE 30-bus and 118-bus DC power-flow measurements driven by NYISO load profiles, with five false-data-injection
+  scenarios. The data cover 2025 in 105,120 five-minute steps. Branch active-power data and attack/location labels are supplied as tabular CSV files and NumPy
   sequences of 16 time steps for detection and localization
 links:
   - label: Dataset
@@ -14,17 +14,20 @@ links:
   - label: DataCite rights record
     url: https://api.datacite.org/dois/10.21227/hpgk-gs53
     kind: terms
-title: IEEE 30-Bus False Data Injection Attacks
-summary: Simulated IEEE 30-bus measurements and labels for five false-data-injection scenarios.
+title: IEEE 30- and 118-Bus False Data Injection Attacks
+summary: Simulated IEEE 30- and 118-bus measurements and labels for five false-data-injection scenarios.
 origins: [Simulated]
 formats: [CSV, NumPy]
 granularity: [Network, System]
-buses: [30]
-scale: {Attack scenarios: 5}
+buses: [30, 118]
+scale: {Attack scenarios: 5, Time steps: 105120}
 groundTruth: Simulated attack and location labels for branch measurements.
-mapping: Branch active power is indexed to the IEEE 30-bus model.
+mapping: Branch active power is indexed to the IEEE 30-bus (41 branches) and 118-bus (186 branches) models.
 license: CC BY 4.0
-redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
-verified: "2026-12-13"
+redistribution: IEEE DataPort lists Creative Commons Attribution and DataCite lists CC BY 4.0. Credit the authors.
+verified: "2026-12-27"
 components:
   - variables: [Active power, Load profiles, Attack labels]
+    units: Per unit
+    seconds: [300]
+    coverage: [2025, 2025]

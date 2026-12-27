@@ -1,11 +1,14 @@
 name: "AI.grids WindFarm"
 access: "direct"
 region: "unknown"
-description: "wind farm SCADA and weather time series with standardized 48- and 72-hour forecasting tasks and out-of-distribution splits across space and time"
-links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/AI-grids/WindFarm"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/windfarm.md"},{"label":"Raw data","url":"https://doi.org/10.6084/m9.figshare.24798654"}]
+description: "wind farm SCADA and weather time series with standardized 48- and 72-hour forecasting tasks and out-of-distribution splits across space and time, based on SCADA records from 134 turbines and ERA5 weather data for January 2020 to December 2021"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/WindFarm"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/windfarm.md"},{"label":"Raw data","url":"https://doi.org/10.6084/m9.figshare.24798654"},{"label":"Raw data paper","url":"https://doi.org/10.1038/s41597-024-03427-5","kind":"publication"}]
 title: "AI.grids WindFarm"
 summary: "Wind generation and weather benchmark for 48- and 72-hour prediction."
-origins: ["Measured","Benchmark"]
+origins: ["Measured","Derived","Benchmark"]
 granularity: ["Wind turbine","Wind farm"]
-verified: "2026-12-16"
-components: [{"variables":["Wind generation","Weather"]}]
+scale: {"Turbines": 134}
+license: "CC BY 4.0"
+redistribution: "Applies to the Hugging Face release."
+verified: "2026-12-27"
+components: [{"variables":["Wind generation","Weather"],"coverage":[2020,2021]}]

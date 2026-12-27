@@ -5,16 +5,16 @@ description: measured half-hourly electricity consumption (kWh) from 5,567 Londo
   2014. CSV records identify households and timestamps; the release includes tariff-group information and the
   2013 dynamic time-of-use price schedule
 links:
-  - url: https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households
+  - url: https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
 title: Low Carbon London
 summary: Half-hourly measured electricity consumption from 5,567 London households during 2011–2014.
 origins: [Measured]
-formats: [CSV]
+formats: [CSV, XLSX]
 granularity: [Household]
 householdMetadata: [Tariff group]
 license: CC BY (version unspecified)
 quality: The dynamic tariff schedule applies only to the 2013 trial group.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand]
     units: kWh per half hour

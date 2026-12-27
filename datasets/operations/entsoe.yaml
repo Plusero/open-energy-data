@@ -3,14 +3,18 @@ access: registration
 region: EU
 description: portal for reported and forecast European electricity demand, generation, cross-border flows,
   balancing, and market prices. Time-series resolution, history, and geographic aggregation vary by country
-  and data product; an API supports automated access
+  and data product; file downloads, an API and an SFTP
+  server need a registered account
 links:
   - url: https://transparency.entsoe.eu/
+  - label: Manual of Procedures and data descriptions
+    url: https://www.entsoe.eu/data/transparency-platform/mop/
 title: ENTSO-E Transparency
 summary: European demand, generation, cross-border flows, balancing, and market prices.
 origins: [Measured, Forecast]
-formats: [API]
+formats: [XML, CSV, XLSX, API]
 granularity: [Country, Region]
 quality: Temporal and geographic coverage vary by bidding zone and product.
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Generation, Prices, Interchange, Balancing]

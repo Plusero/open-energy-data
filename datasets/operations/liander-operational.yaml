@@ -2,15 +2,21 @@ name: Liander Historische 15-minuten bedrijfsmetingen (Historical 15-minute Oper
 access: direct
 region: NL
 description: measured grid-loading time series at multiple voltage levels, sampled every 15 minutes during
-  2024, for analysing demand and loading patterns in Liander's distribution network
+  2024, at substation installations, transformers, outgoing MV cables, and anonymized wind and solar farms, for analysing demand and loading patterns in Liander's distribution network
 links:
   - url: https://www.liander.nl/over-ons/open-data#historische-15-minuten-bedrijfsmetingen
+  - label: Liander reuse terms
+    url: https://www.liander.nl/over-ons/open-data/disclaimer
+    kind: terms
 title: Liander Operational Measurements
 summary: Measured 15-minute grid-loading time series at multiple voltage levels during 2024.
 origins: [Measured]
-granularity: [Network]
+formats: [CSV]
+granularity: [Network, Station]
+timeZone: UTC
 quality: Separate readings are available for substation installations, transformers and outgoing MV cables.
-verified: "2026-12-13"
+redistribution: Sharing and reuse are allowed when Liander and the year of publication are credited.
+verified: "2026-12-27"
 privacy: Wind and solar farm series are normalized and only approximate locations are supplied.
 components:
   - variables: [Grid loading]

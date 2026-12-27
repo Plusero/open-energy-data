@@ -21,7 +21,7 @@ timeZone: UTC, interval end for SCADA
 scale: {Turbines: 60}
 missing: "4.2% for turbine signals, 29.4% for significant wave height and 32.7% for maximum wave height, derived from reported availability."
 quality: Missing observations are marked NaN. Wave measurements start in September 2011.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Active power, Wind speed, Wind direction, Temperature, Blade pitch, Rotor speed, Alarms]
     units: kW, m/s, degrees, °C and rpm

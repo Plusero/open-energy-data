@@ -1,12 +1,15 @@
 name: "AI.grids PowerGraph"
 access: "direct"
 region: "unknown"
-description: "standardized transmission-grid graph benchmark for cascading-failure classification, demand-not-served regression, and failure-sequence prediction"
-links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/AI-grids/PowerGraph"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/powergraph.md"},{"label":"Raw data","url":"https://figshare.com/articles/dataset/PowerGraph/22820534"}]
+description: "standardized transmission-grid graph benchmark for cascading-failure classification, demand-not-served regression, and failure-sequence prediction on the IEEE24, IEEE39, UK, and IEEE118 systems. Cascading failures are simulated with the physics-based Cascades model"
+links: [{"label":"Hugging Face","url":"https://huggingface.co/datasets/aigrids/PowerGraph"},{"label":"Python API and task documentation","url":"https://github.com/aigrids/aigrids/blob/main/docs/powergraph.md"},{"label":"Raw data","url":"https://figshare.com/articles/dataset/PowerGraph/22820534"}]
 title: "AI.grids PowerGraph"
 summary: "Transmission-grid graph data for cascading-failure and unserved-demand prediction."
-origins: ["Benchmark"]
+origins: ["Simulated","Benchmark"]
 granularity: ["Network"]
 network: "Transmission"
-verified: "2026-12-16"
+groundTruth: "The raw data include ground-truth explanations for the cascading-failure analysis."
+license: "CC BY 4.0"
+redistribution: "Applies to the Hugging Face release."
+verified: "2026-12-27"
 components: [{"variables":["Topology","Cascading failures","Demand not served"]}]

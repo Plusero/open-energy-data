@@ -18,6 +18,7 @@ granularity: [Network, Neighbourhood]
 scale: {Study networks: 48}
 privacy: Networks carry neighbourhood IDs.
 quality: The 2030 scenario year does not establish historical coverage or sampling frequency.
+verified: "2026-12-27"
 components:
   - variables: [Topology, Load profiles, Solar generation, EV charging]
 voltage: [LV]

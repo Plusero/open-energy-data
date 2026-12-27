@@ -2,7 +2,7 @@ name: SMART-DS
 access: direct
 region: US
 description: synthetic US distribution networks with customer loads, end-use breakdowns, weather and
-  outage scenarios. For load disaggregation, use the 2018 Austin P1R high-solar scenario. Match the
+  outage scenarios for Santa Fe, Greensboro, the San Francisco Bay Area and Austin. For load disaggregation, use the 2018 Austin P1R high-solar scenario. Match the
   residential load ID load_p1rlv10078 in the EV placement file to the two split-phase loads ending
   in _1 and _2 in Loads.dss. They share bus p1rlv10078 and the 15-minute profile res_kw_6616_pu.
   Lines.dss connects that bus to the feeder and PVSystems.dss gives its 3 kW PV rating (Pmpp).
@@ -11,7 +11,7 @@ links:
   - label: Dataset
     url: https://data.openei.org/submissions/2981
   - label: Project overview
-    url: https://www.nrel.gov/grid/smart-ds
+    url: https://www.nlr.gov/grid/smart-ds
   - label: SMART-DS user guide
     url: https://oedi-data-lake.s3.amazonaws.com/SMART-DS/v1.0/User_Guide/Readme.pdf
   - label: Austin · Household loads
@@ -37,7 +37,7 @@ privacy: Synthetic networks assigned to buildings in the modeled regions.
 groundTruth: Simulated building end uses and customer-level technology placements.
 quality: An EV placement identifies a modeled vehicle. It does not give a measured charging trace.
 license: CC BY 4.0
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Weather, Generation, Outages]
   - variables: [Load profiles, Electricity demand, Active power, Reactive power]

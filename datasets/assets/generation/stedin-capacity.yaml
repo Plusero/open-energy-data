@@ -2,7 +2,7 @@ name: Stedin Opgesteld vermogen productie-installaties per gemeente (Installed P
 access: direct
 region: NL
 description: annual snapshots of registered installed solar capacity per municipality, drawn from the national
-  CERES register. Values depend on self-registration and may be incomplete or inaccurate
+  CERES register. The latest figures are for 31 December 2025 and include Zeeland. Values depend on self-registration and may be incomplete or inaccurate
 links:
   - url: https://www.stedin.net/zakelijk/open-data/opgesteld-vermogen
   - label: Stedin data policy
@@ -11,10 +11,14 @@ links:
 title: Stedin Municipal Generation Capacity
 summary: Annual registered solar capacity snapshots for municipalities from the CERES register.
 origins: [Derived]
+formats: [XLSX]
 granularity: [Municipality]
 privacy: Municipal totals only.
 quality: Self-registration can leave installations missing or incorrectly recorded.
+missing: Large installations on large-consumer connections are not in the register.
 unavailable: [Household load time series, Household metadata]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Capacity]
+    units: MW
+    coverage: [2011, 2025]

@@ -2,7 +2,8 @@ name: Stedin Verbruiksgegevens kleinverbruikaansluitingen (Consumption Data – 
 access: direct
 region: NL
 description: annual electricity and gas consumption statistics for small connections, available as CSV releases
-  from 2009 onwards. Records aggregate at least 10 connections; postal codes may be merged for anonymity
+  from 2009 to 2026. Values are average standard annual consumption on 1 January, based on the previous year. The 2026 release
+  includes Zeeland. Records aggregate at least 10 connections; postal codes may be merged for anonymity
 links:
   - url: https://www.stedin.net/zakelijk/open-data/verbruiksgegevens
   - label: Stedin data policy
@@ -13,7 +14,9 @@ summary: Annual electricity and gas consumption statistics for anonymized small 
 formats: [CSV]
 granularity: [Postal code]
 privacy: Postcodes may be combined to reach a minimum of 10 connections.
+missing: Stedin notes that data from before 2012 may be incomplete.
 unavailable: [Household load time series, Household metadata]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Gas demand]
+    units: Electricity in kWh and gas in m³

@@ -15,13 +15,14 @@ links:
 title: US Cities Demand and Weather
 summary: Hourly electricity demand, weather, and solar irradiance time series for 141 US metropolitan areas.
 origins: [Measured]
+formats: [CSV, HDF5, Parquet]
 granularity: [City]
 scale: {Metropolitan areas: 141, Hourly records per city: 43824, Columns per file: 22}
 missing: "101 city files have no missing or imputed values. The remaining 40 have documented quality issues."
 quality: County-level demand is paired with weather observations and satellite irradiance.
 license: CC BY 4.0
-redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
-verified: "2026-12-13"
+redistribution: IEEE DataPort lists Creative Commons Attribution and DataCite lists CC BY 4.0. Credit the authors.
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Weather, Solar irradiance]
     units: Electricity demand in MW

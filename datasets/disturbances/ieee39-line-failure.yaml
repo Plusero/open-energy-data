@@ -2,7 +2,7 @@ name: Renewable Integrated Line Failure Dataset for IEEE39 Bus System
 access: subscription
 region: unknown
 description: simulated IEEE 39-bus fault time series with synchronous generators and inverter-based resources,
-  including electrical measurements and generator rotor responses. Fault and controller scenarios support transient
+  including electrical measurements and generator rotor responses. Faults are placed on all 46 lines. Fault and controller scenarios support transient
   stability assessment, inertia and damping estimation, and critical clearing time prediction
 links:
   - label: Dataset
@@ -18,11 +18,12 @@ links:
 title: IEEE39 Renewable Line Failures
 summary: Simulated IEEE39-bus fault time series with electrical and generator rotor responses.
 origins: [Simulated]
+formats: [MAT, XLSX]
 granularity: [Network, System]
 buses: [39]
 groundTruth: Simulated fault and controller scenarios with rotor response traces.
 license: CC BY 4.0
-redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
-verified: "2026-12-13"
+redistribution: IEEE DataPort lists Creative Commons Attribution and DataCite lists CC BY 4.0. Credit the authors.
+verified: "2026-12-27"
 components:
   - variables: [Voltage, Current, Rotor response]

@@ -2,18 +2,20 @@ name: Enexis Verbruiksdata kleinverbruikaansluitingen (Consumption Data – Smal
 access: registration
 region: NL
 description: annual releases of aggregated electricity and gas consumption statistics for small connections,
-  grouped by postal code and anonymized. These describe customer counts and annual consumption at area level
+  grouped by postal code and anonymized. Records give customer counts and the average standard annual consumption on 1 January,
+  based on the previous year. Files are requested through a form and sent by email
 links:
   - url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
   - label: Data dictionary
     url: https://www.enexis.nl/-/media/enexis-nl/pdf-documents/open-data/toelichtingkleinverbruiksgegevensopendataenexisnetbeheer.pdf
 title: Enexis Small-Consumer Consumption
 summary: Aggregated annual electricity and gas consumption statistics for anonymized small connections by postal code.
+origins: [Derived]
 granularity: [Postal code]
 privacy: At least 10 connections per postcode group.
 unavailable: [Household load time series, Household metadata]
 formats: [CSV]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Gas demand]
     units: Electricity in kWh and gas in m³
