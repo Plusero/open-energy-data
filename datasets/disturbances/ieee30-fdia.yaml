@@ -1,5 +1,5 @@
-name: 'Stealthy False Data Injection Attacks (FDIA) on IEEE 30-Bus System: A Multi-Scenario Dataset for Deep
-  Learning'
+name: 'Stealthy False Data Injection Attacks (FDIA) on IEEE 30-Bus System and 118-Bus System: A Multi-Scenario
+  Dataset for Deep Learning'
 access: subscription
 region: unknown
 description: simulated IEEE 30-bus and 118-bus DC power-flow measurements driven by NYISO load profiles, with five false-data-injection
