@@ -6,13 +6,15 @@ description: medium-voltage benchmark network model supplied as a pandapower obj
   support steady-state scenario studies
 links:
   - label: Via PandaPower
-    url: https://pandapower.readthedocs.io/en/v2.1.0/networks/cigre.html#medium-voltage-distribution-network
+    url: https://pandapower.readthedocs.io/en/stable/networks/cigre.html#medium-voltage-distribution-network
 title: CIGRE MV Grid
 summary: Medium-voltage pandapower benchmark with 15 buses, equipment parameters, loads, and DER scenarios.
 origins: [Benchmark]
 formats: [pandapower]
 granularity: [Network]
 mapping: Load elements reference network buses in the pandapower model.
+scale: {Lines: 15, Transformers: 2, Loads: 18, Switches: 8}
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
     units: Load setpoints in MW and MVAr

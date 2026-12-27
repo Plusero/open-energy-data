@@ -3,14 +3,17 @@ access: archive
 region: Global
 description: compiled electricity-demand time series for 36 countries across Asia, Europe, North America, and
   Oceania. CSV files are organized by country and year, with timestamped system or market-area demand and unit
-  metadata; sampling intervals and historical coverage should be checked in the selected files
+  metadata; the files span 2001–2025, with sampling intervals and history that vary by country
 links:
   - url: https://ieee-dataport.org/documents/worldwide-electricity-load-dataset
   - label: open archive
-    url: https://data.mendeley.com/datasets/ybggkc58fz/1
+    url: https://data.mendeley.com/datasets/ybggkc58fz/2
   - label: Dataset DOI
-    url: https://doi.org/10.17632/ybggkc58fz.1
+    url: https://doi.org/10.17632/ybggkc58fz.2
     kind: doi
+  - label: Data paper
+    url: https://doi.org/10.1109/IEEEDATA.2026.3686770
+    kind: publication
 title: Worldwide Electricity Load
 summary: Compiled electricity-demand time series for 36 countries across four continents.
 origins: [Measured]
@@ -19,7 +22,8 @@ granularity: [Country, Region]
 scale: {Countries: 36}
 license: CC BY 4.0
 redistribution: Applies to the Mendeley archive. Credit the authors and retain the license link.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand]
     units: See the unit column in each country file.
+    coverage: [2001, 2025]

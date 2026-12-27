@@ -3,7 +3,8 @@ access: subscription
 region: unknown
 description: 7,500 graph-structured samples from electromagnetic transient simulations of the IEEE 34-node
   feeder. Includes 120 Hz PMU voltage/current magnitudes and power-factor channels, with node/edge labels for
-  detecting, locating, and classifying concurrent fault events
+  detecting, locating, and classifying concurrent fault events.
+  A supplementary set added in October 2026 has 16,000 samples with 18 event classes and 1–8 events each
 links:
   - label: Dataset
     url: https://ieee-dataport.org/documents/power-system-multi-source-events-dataset
@@ -16,13 +17,14 @@ links:
 title: Power System Multi-Source Events
 summary: Simulated IEEE 34-node feeder samples with PMU channels and concurrent fault labels.
 origins: [Simulated]
+formats: [HDF5]
 granularity: [Feeder, Network]
 scale: {Graph samples: 7500, Feeder nodes: 34, Feature channels: 9, Fault classes: 10}
 groundTruth: Simulated fault events labelled on nodes and edges.
 mapping: PMU channels are represented on the IEEE 34-node feeder graph.
 license: CC BY 4.0
-redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
-verified: "2026-12-13"
+redistribution: IEEE DataPort lists Creative Commons Attribution and DataCite lists CC BY 4.0. Credit the authors.
+verified: "2026-12-27"
 components:
   - variables: [Voltage, Current, Power factor, Event labels]
     seconds: [0.0083333333]

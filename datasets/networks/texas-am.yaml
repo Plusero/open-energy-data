@@ -3,7 +3,7 @@ access: direct
 region: US
 description: collection of synthetic grid models, including large US systems. Cases provide power-flow topology
   and equipment parameters in several simulator formats; selected packages also include dynamic models, operating
-  scenarios, or time series
+  scenarios, or time series. Additions in 2025–2026 include Texas2k Series25 and Memphis 2026
 links:
   - url: https://electricgrids.engr.tamu.edu/electric-grid-test-cases/
   - label: File formats
@@ -14,8 +14,8 @@ origins: [Synthetic]
 granularity: [Network, System]
 privacy: Synthetic network models.
 quality: Formats, dynamic models and time series vary by case.
-formats: [PowerWorld, MATPOWER, PSS/E]
-verified: "2026-12-13"
+formats: [PowerWorld, MATPOWER, PSS/E, PSLF]
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation, Load profiles]
 profiles: true

@@ -1,19 +1,24 @@
 name: Liander Opwekdata kleinverbruikaansluitingen (Generation Data – Small Consumer Connections)
 access: direct
 region: NL
-description: asset inventory of connections, generation installations, and installed capacity (kWp) per CBS
-  neighbourhood; published as a snapshot refreshed every two years
+description: asset inventory of connections, generation installations, and installed solar capacity (kWp) per CBS
+  neighbourhood; published as a snapshot refreshed every two years. The current reference date is 9 April 2024
 links:
   - url: https://www.liander.nl/over-ons/open-data#opwekdata-kleinverbruikaansluitingen
   - label: File specification
     url: https://www.liander.nl/-/media/files/open-data/dataset-opwekdata-kleinverbruikaansluitingen/beschrijving-dataset-duurzame-opwek-kv-zon_20201127.pdf?d=20231027T094757Z&v=1
+  - label: Liander reuse terms
+    url: https://www.liander.nl/over-ons/open-data/disclaimer
+    kind: terms
 title: Liander Small-Connection Generation
-summary: Generation installations and capacity at small connections by CBS neighbourhood.
+summary: Solar installations and capacity at small connections by CBS neighbourhood.
 origins: [Derived]
 granularity: [Neighbourhood]
 privacy: Neighbourhoods with fewer than five installations are pooled at municipal level.
+missing: An estimated 10–15% of installations in the Netherlands are not registered.
+redistribution: Sharing and reuse are allowed when Liander and the year of publication are credited.
 unavailable: [Household load time series, Household metadata]
-verified: "2026-12-13"
+verified: "2026-12-27"
 formats: [CSV]
 components:
   - variables: [Capacity]

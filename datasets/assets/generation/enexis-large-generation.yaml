@@ -2,8 +2,8 @@ name: Enexis Opwekdata grootverbruikaansluitingen (Generation Data – Large Con
 access: registration
 region: NL
 description: asset inventory of registered wind and solar capacity (MW) at large connections, aggregated per
-  CBS neighbourhood. Separates installations under construction from those in operation at the publication
-  date
+  CBS neighbourhood. Separates installations under construction from those in operation. Published
+  twice a year, with reference dates 1 January and 1 July
 links:
   - label: Dataset
     url: https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data
@@ -14,9 +14,10 @@ summary: Registered wind and solar capacity at large connections by CBS neighbou
 origins: [Derived]
 granularity: [Neighbourhood]
 privacy: Generation installations grouped by CBS neighbourhood.
+missing: Unregistered installations and installations connected to the TenneT grid are not included.
 unavailable: [Household load time series, Household metadata]
 formats: [CSV]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Capacity]
     units: MW

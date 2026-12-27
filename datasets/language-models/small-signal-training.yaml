@@ -6,7 +6,7 @@ description: synthetic instruction and response examples in Alpaca-style JSONL f
   and simulation
 links:
   - label: Dataset
-    url: https://ieee-dataport.org/documents/training-dataset-small-signal-modelling-power-systems-0
+    url: https://ieee-dataport.org/documents/training-dataset-small-signal-modelling-power-systems
   - label: DOI
     kind: doi
     url: https://doi.org/10.21227/g4bg-3y74
@@ -20,7 +20,7 @@ formats: [JSONL]
 granularity: [System, Asset]
 groundTruth: Reference responses paired with synthetic modelling instructions.
 license: CC BY 4.0
-redistribution: DataCite lists CC BY 4.0. Confirm the release terms on IEEE DataPort before sharing.
-verified: "2026-12-13"
+redistribution: IEEE DataPort lists Creative Commons Attribution and DataCite lists CC BY 4.0. Credit the authors.
+verified: "2026-12-27"
 components:
   - variables: [Instructions, Responses]

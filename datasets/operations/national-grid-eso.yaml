@@ -12,9 +12,9 @@ title: NESO Electricity System Data
 summary: Great Britain electricity demand, generation, forecasts, and carbon-intensity time series from NESO.
 origins: [Measured, Forecast]
 granularity: [Country, Region]
-license: Varies by dataset
-redistribution: The NESO Open Licence only covers products explicitly marked with it.
-formats: [API]
-verified: "2026-12-13"
+license: NESO Open Data Licence v1.0
+redistribution: The portal API lists this licence for all 131 datasets. Check the licence shown for the product you use.
+formats: [API, CSV, XLSX]
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Generation, Carbon intensity]

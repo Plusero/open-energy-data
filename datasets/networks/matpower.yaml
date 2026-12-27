@@ -10,7 +10,7 @@ links:
     url: https://www.matpower.org/docs/manual.pdf#page=13
     kind: terms
   - label: Case format
-    url: https://matpower.org/docs/ref/matpower7.0/lib/caseformat.html
+    url: https://matpower.org/docs/ref/matpower7.1/lib/caseformat.html
 title: MATPOWER Case Files
 summary: MATLAB and Octave network cases with bus, generator, branch, and power-flow or OPF cost data.
 origins: [Benchmark]
@@ -18,6 +18,7 @@ formats: [MATPOWER]
 granularity: [Network, System]
 mapping: Generator and branch rows refer to bus numbers.
 redistribution: Check the case source. The software license excludes the case files.
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
     units: Active power in MW and reactive power in MVAr

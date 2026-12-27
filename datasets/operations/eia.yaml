@@ -16,7 +16,7 @@ formats: [API]
 granularity: [Region, Country]
 license: US public domain (EIA material)
 redistribution: EIA data can be shared. Third-party material may have separate terms.
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Electricity demand, Generation, Interchange]
     seconds: [3600]

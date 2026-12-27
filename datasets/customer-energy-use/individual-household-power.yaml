@@ -18,7 +18,7 @@ groundTruth: Three submeter channels alongside the aggregate load.
 unavailable: [Grid topology]
 license: CC BY 4.0
 formats: [TXT]
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Active power, Reactive power, Voltage, Current, Electricity demand]
     units: Power in kW, voltage in V, current in A and submeter energy in Wh

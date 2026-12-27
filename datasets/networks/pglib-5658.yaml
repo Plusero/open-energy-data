@@ -1,6 +1,6 @@
 name: PGLib case5658_epigrids
 access: direct
-region: unknown
+region: US
 description: 5,658-bus synthetic Florida transmission-network snapshot in MATPOWER format, with bus loads,
   branch parameters, generator limits, and costs for AC optimal-power-flow benchmarking
 links:
@@ -20,7 +20,7 @@ granularity: [Network, System]
 mapping: Bus numbers link static demand, generators and branch endpoints.
 unavailable: [Household load time series]
 license: CC BY 4.0
-verified: "2026-12-13"
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand, Generation]
     units: Active power in MW and reactive power in MVAr

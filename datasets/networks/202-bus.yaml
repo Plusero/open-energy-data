@@ -13,6 +13,7 @@ formats: [TXT]
 granularity: [Network, Feeder]
 mapping: Static load values at buses and branch endpoints in the 13.8 kV case.
 unavailable: [Household load time series]
+verified: "2026-12-27"
 components:
   - variables: [Topology, Network parameters, Electricity demand]
     units: Nominal voltage in kV
