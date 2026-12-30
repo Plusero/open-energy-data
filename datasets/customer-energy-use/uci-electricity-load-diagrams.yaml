@@ -1,0 +1,23 @@
+name: ElectricityLoadDiagrams20112014
+access: direct
+region: PT
+description: 15-minute electricity demand (kW) of 370 Portuguese clients, 2011–2014. Widely used as the
+  “Electricity” benchmark in time-series forecasting. Timestamps follow Portuguese local time
+links:
+  - url: https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014
+  - label: Dataset DOI
+    url: https://doi.org/10.24432/C58C86
+    kind: doi
+title: UCI Electricity Load Diagrams
+summary: Four years of 15-minute electricity demand for 370 Portuguese clients.
+origins: [Measured]
+formats: [TXT]
+granularity: [Customer]
+timeZone: Portuguese local time
+scale: {Clients: 370}
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand]
+    units: kW
+    seconds: [900]
+    coverage: [2011, 2014]

@@ -1,0 +1,21 @@
+name: SOLETE
+access: direct
+region: DK
+description: wind power, photovoltaic power and weather measured at the DTU Risø campus, 1 June 2018–1
+  September 2019, at resolutions from one second to one hour
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.11583/DTU.17040767
+    kind: doi
+title: SOLETE Wind and Solar Measurements
+summary: Co-located wind, solar and weather measurements from Denmark at one second to one hour.
+origins: [Measured]
+formats: [HDF5, Parquet]
+granularity: [Station]
+license: MIT
+timeZone: UTC
+verified: "2026-12-30"
+components:
+  - variables: [Wind generation, Solar generation, Wind speed, Wind direction, Solar irradiance, Temperature]
+    seconds: [1, 60, 300, 3600]
+    coverage: [2018, 2019]

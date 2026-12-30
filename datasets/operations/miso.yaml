@@ -1,0 +1,14 @@
+name: MISO Market Reports
+access: direct
+region: US
+locationNote: MISO
+description: market and load reports of the system operator for the central United States
+links:
+  - url: https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/
+title: MISO Market and Load Reports
+summary: Market and load reports for the MISO region in the central United States.
+origins: [Measured, Forecast]
+granularity: [Region, System]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Prices]

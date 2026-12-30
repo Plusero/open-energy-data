@@ -1,0 +1,17 @@
+name: Public Utility Data Liberation Project (PUDL)
+access: direct
+region: US
+description: cleaned and linked versions of public US energy data from EIA, FERC and EPA, covering plants,
+  generators, fuel use, utility finances and hourly emissions
+links:
+  - url: https://docs.catalyst.coop/pudl/en/latest/data_access.html
+  - label: Code
+    url: https://github.com/catalyst-cooperative/pudl
+title: Cleaned US Utility and Power Plant Data
+summary: Analysis-ready US plant, generator, utility and emissions tables from EIA, FERC and EPA filings.
+origins: [Derived]
+formats: [Parquet, CSV, SQLite]
+granularity: [Asset, Station, Region]
+verified: "2026-12-30"
+components:
+  - variables: [Generation, Capacity, Emissions, Energy costs]

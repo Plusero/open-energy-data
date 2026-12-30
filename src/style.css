@@ -82,7 +82,7 @@ summary::-webkit-details-marker { display: none }
 summary svg { width: 16px; height: 16px; margin-left: auto }
 details[open] summary svg { transform: rotate(180deg) }
 .badge { padding: 1px 6px; border-radius: 5px; background: light-dark(#e2efe9, #21423a); color: var(--green); font-size: 12px }
-.choices { display: grid; gap: 13px; padding: 0 0 20px; max-height: 306px; overflow-y: auto; scrollbar-width: thin }
+.choices { display: grid; gap: 13px; padding: 0 0 20px; max-height: 353px; overflow-y: auto; scrollbar-width: thin }
 .choices label { display: flex; align-items: center; gap: 10px; line-height: 1.3; cursor: pointer; color: light-dark(#354c44, #cbdad6) }
 .choices label span { margin-left: auto; font-size: 13px; color: light-dark(#6a7973, #9cb1ac); font-variant-numeric: tabular-nums }
 .choices label:has(:disabled) { color: light-dark(#85908a, #8ca09d); cursor: default }
@@ -133,6 +133,10 @@ details select, .number input { padding: 8px; margin-bottom: 16px; width: 100%; 
 .category.assets { color: light-dark(#786038, #f2d394); background: light-dark(#f9f0d7, #433922) }
 .category.disturbances { color: light-dark(#9c4750, #ffadb6); background: light-dark(#fae9e9, #4c2b36) }
 .category.language-models { color: light-dark(#7b52a7, #d0acf7); background: light-dark(#f4eafb, #3a2e4e) }
+.category.electric-mobility { color: light-dark(#4f55b0, #b9bdff); background: light-dark(#e9eafb, #2c2f56) }
+.category.renewable-generation { color: light-dark(#4d7420, #bfe08a); background: light-dark(#ecf5da, #2f4019) }
+.category.storage { color: light-dark(#94468a, #f3aee6); background: light-dark(#f9e8f6, #48294a) }
+.category.scenarios { color: light-dark(#52626f, #bccbd8); background: light-dark(#e9eef2, #2d3841) }
 .access { background: light-dark(#eaf6ed, #193b30); color: light-dark(#21744b, #8fe3b5); align-self: flex-start; font-size: 12px; font-weight: 580; gap: 5px; padding: 5px 9px; border-radius: 20px; white-space: nowrap; width: fit-content }
 .registration, .package { color: light-dark(#925512, #ffd08d); background: light-dark(#fff3da, #45341f) }
 .subscription { color: light-dark(#8d424b, #ffb5bc); background: light-dark(#f9ebed, #4a2c34) }

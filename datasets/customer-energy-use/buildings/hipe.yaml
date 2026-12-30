@@ -1,0 +1,17 @@
+name: HIPE
+access: direct
+region: DE
+description: electricity use of ten machines and the main terminal of a power-electronics production plant
+  at the Karlsruhe Institute of Technology, October–December 2017
+links:
+  - url: https://www.energystatusdata.kit.edu/hipe.php
+title: High-Resolution Industrial Production Energy
+summary: Three months of electricity measurements from ten machines in a German electronics plant.
+origins: [Measured]
+granularity: [Machine]
+license: CC BY 4.0
+scale: {Machines: 10}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand]
+    coverage: [2017, 2018]

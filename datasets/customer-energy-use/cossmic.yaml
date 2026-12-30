@@ -1,0 +1,19 @@
+name: CoSSMic Household Data (OPSD)
+access: direct
+region: DE
+description: measured loads of 11 households and small businesses in southern Germany, with solar
+  generation, EV charging, heat pumps, storage and individual appliances where present. Provided at 1, 15
+  and 60 minutes in UTC
+links:
+  - url: https://data.open-power-system-data.org/household_data/2020-04-15
+title: CoSSMic Household and Business Loads
+summary: Loads, solar generation and appliances of 11 households and small businesses in southern Germany.
+origins: [Measured]
+formats: [CSV, XLSX]
+granularity: [Household, Appliance]
+timeZone: UTC
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Appliance demand, Solar generation, EV charging, Heat pump demand]
+    householdLoad: true
+    seconds: [60, 900, 3600]

@@ -1,0 +1,19 @@
+name: C3S Climate and Energy Indicators for Europe
+access: registration
+region: EU
+description: climate variables with matching electricity demand and wind, solar and hydropower indicators
+  for Europe from 1979 to the present, at hourly and coarser resolution
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.24381/cds.4bd77450
+    kind: doi
+title: Climate and Energy Indicators for Europe
+summary: European demand and renewable generation indicators derived from climate reanalysis since 1979.
+origins: [Derived]
+formats: [NetCDF, CSV]
+granularity: [Country, Region]
+license: CC BY
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Wind generation, Solar generation, Capacity factors, Weather]
+    seconds: [3600]

@@ -1,0 +1,23 @@
+name: CARE to Compare
+access: direct
+region: unknown
+description: 95 labelled SCADA datasets with 89 turbine-years from 36 wind turbines in three wind farms,
+  for testing early fault detection. Use version 6 or later, because some labels were corrected
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.10958774
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.3390/data9120138
+    kind: publication
+title: Wind Turbine Fault Detection Benchmark
+summary: Labelled SCADA data from 36 turbines for early fault detection.
+origins: [Measured, Benchmark]
+granularity: [Turbine]
+license: CC BY-SA 4.0
+scale: {Turbines: 36, Datasets: 95}
+quality: Some labels were corrected in version 6.
+groundTruth: Fault and normal-operation labels.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Wind speed, Temperature, Event labels]

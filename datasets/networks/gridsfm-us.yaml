@@ -1,0 +1,22 @@
+name: GridSFM US Power Grid
+access: direct
+region: US
+description: transmission grid models for 48 US states built from OpenStreetMap, EIA and census data, with
+  solved AC and DC optimal power flow cases. Few of the electrical parameters are measured
+links:
+  - url: https://huggingface.co/datasets/microsoft/GridSFM_US_power_grid
+  - label: Research paper
+    url: https://arxiv.org/abs/2605.04289
+    kind: publication
+title: US State Grid Models with Optimal Power Flow
+summary: Transmission grid models of 48 US states with AC and DC optimal power flow solutions.
+origins: [Derived, Simulated]
+formats: [JSON]
+granularity: [Network]
+license: MIT
+quality: Most electrical parameters are estimated.
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Power flow solutions]
+network: Transmission
+topology: Meshed

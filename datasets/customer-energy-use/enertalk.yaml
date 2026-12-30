@@ -1,0 +1,25 @@
+name: ENERTALK
+access: direct
+region: KR
+description: active and reactive power of 22 Korean homes sampled at 15 Hz, for the whole house and per
+  appliance. Each home was measured for 29 to 122 days
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.c.4502780
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-019-0212-5
+    kind: publication
+title: ENERTALK Household Loads
+summary: Whole-house and appliance power from 22 Korean homes at 15 Hz.
+origins: [Measured]
+formats: [Parquet]
+granularity: [Household, Appliance]
+license: CC BY 4.0
+groundTruth: Per-appliance measurements alongside the whole-house signal.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Appliance demand, Active power, Reactive power]
+    householdLoad: true
+    seconds: [0.06666666666666667]
+households: 22

@@ -1,0 +1,22 @@
+name: WIND Toolkit
+access: direct
+region: US
+description: modelled wind and weather for the United States on a 2 km grid, 2007–2014, with wind every
+  five minutes and other variables every hour
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.25984/1822195
+    kind: doi
+title: WIND Toolkit
+summary: Modelled five-minute wind on a 2 km grid for the United States.
+origins: [Simulated]
+formats: [HDF5]
+granularity: [Grid cell]
+verified: "2026-12-30"
+components:
+  - variables: [Wind speed, Wind direction]
+    seconds: [300]
+    coverage: [2007, 2014]
+  - variables: [Temperature, Weather]
+    seconds: [3600]
+    coverage: [2007, 2014]

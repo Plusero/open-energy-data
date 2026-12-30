@@ -1,0 +1,15 @@
+name: Energi Data Service
+access: direct
+region: DK
+description: open data of the Danish transmission operator Energinet through an API that is free and needs
+  no key, with electricity and gas system data. Settlement data goes back to 2005
+links:
+  - url: https://www.energidataservice.dk/
+title: Danish Energy System Data
+summary: Danish electricity and gas system data from Energinet through a free API.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Country, Region]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Prices, Carbon intensity]

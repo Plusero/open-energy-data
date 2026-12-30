@@ -1,0 +1,20 @@
+name: M5BAT
+access: direct
+region: DE
+description: one month of operation (April 2023) of the M5BAT battery power plant in Aachen, with power,
+  current, voltage, temperature and state of charge for ten battery units, plus the 10 kV grid connection
+  and grid frequency
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.18154/RWTH-2024-04895
+    kind: doi
+title: M5BAT Battery Power Plant Operation
+summary: One month of measurements from ten battery units and the grid connection of a German battery plant.
+origins: [Measured]
+formats: [CSV]
+granularity: [Battery, Station]
+scale: {Battery units: 10}
+verified: "2026-12-30"
+components:
+  - variables: [Battery power, Voltage, Current, Temperature, State of charge, Frequency]
+    coverage: [2023, 2023]

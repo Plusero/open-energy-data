@@ -1,0 +1,15 @@
+name: REData
+access: direct
+region: ES
+description: demand, generation, exchanges and market data of the Spanish electricity system from Red
+  Eléctrica, through a JSON API
+links:
+  - url: https://www.ree.es/en/datos/apidata
+title: Spanish Electricity System Data
+summary: Spanish demand, generation, exchanges and market data from Red Eléctrica.
+origins: [Measured]
+formats: [JSON, API]
+granularity: [Country, Region]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Interchange, Prices]

@@ -1,0 +1,16 @@
+name: CAMS Solar Radiation Time Series
+access: registration
+region: Global
+locationNote: satellite field of view
+description: solar irradiance for a chosen location from 2004 to the present, under actual and clear-sky
+  conditions, from the Copernicus Atmosphere Monitoring Service
+links:
+  - url: https://ads.atmosphere.copernicus.eu/datasets/cams-solar-radiation-timeseries
+title: CAMS Solar Radiation
+summary: Satellite-based solar irradiance since 2004, with clear-sky values.
+origins: [Derived]
+formats: [NetCDF, ASCII]
+granularity: [Grid cell]
+verified: "2026-12-30"
+components:
+  - variables: [Solar irradiance]

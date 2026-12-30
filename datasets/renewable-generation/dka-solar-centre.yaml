@@ -1,0 +1,14 @@
+name: DKA Solar Centre
+access: direct
+region: AU
+description: measured output of photovoltaic demonstration systems in Alice Springs and Yulara, with
+  weather data and a microgrid with battery storage
+links:
+  - url: https://dkasolarcentre.com.au/
+title: DKA Solar Centre Measurements
+summary: Output of side-by-side photovoltaic systems in Central Australia, with weather data.
+origins: [Measured]
+granularity: [Station]
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation, Weather, Solar irradiance]

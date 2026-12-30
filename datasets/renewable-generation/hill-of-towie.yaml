@@ -1,0 +1,20 @@
+name: Hill of Towie Wind Farm
+access: direct
+region: UK
+description: SCADA data and alarms of 21 Siemens SWT-2.3-VS-82 turbines at Hill of Towie wind farm,
+  January 2016–August 2024
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.14870023
+    kind: doi
+title: Hill of Towie Wind Farm SCADA
+summary: More than eight years of SCADA data and alarms from 21 onshore turbines in Scotland.
+origins: [Measured]
+granularity: [Turbine]
+license: CC BY 4.0
+timeZone: UTC, interval end
+scale: {Turbines: 21}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Wind speed, Alarms]
+    coverage: [2016, 2024]

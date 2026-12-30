@@ -1,0 +1,25 @@
+name: PFΔ
+access: direct
+region: unknown
+description: 859,800 solved power flow cases for six test systems with 14 to 2,000 buses, with changes in
+  load, generation and topology up to two outages (N-2), including cases close to the voltage stability
+  limit
+links:
+  - url: https://huggingface.co/datasets/pfdelta/pfdelta
+  - label: Research paper
+    url: https://arxiv.org/abs/2510.22048
+    kind: publication
+  - label: Code
+    url: https://github.com/MOSSLab-MIT/pfdelta
+title: PFΔ Power Flow Benchmark
+summary: Solved power flow cases for training and testing machine learning models on six test systems.
+origins: [Simulated, Benchmark]
+granularity: [Network]
+license: CC BY 4.0
+scale: {Power flow cases: 859800}
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Power flow solutions]
+buses: [14, 30, 57, 118, 500, 2000]
+network: Transmission
+topology: Meshed

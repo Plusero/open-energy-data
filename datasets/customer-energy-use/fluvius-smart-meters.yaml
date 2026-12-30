@@ -1,0 +1,22 @@
+name: Fluvius Digital Meter Profiles
+access: direct
+region: BE
+description: 15-minute electricity profiles for a full year from a sample of 2,400 digital meters in
+  Flanders. The sample has groups of 300 meters for combinations of solar panels, a heat pump and home
+  charging of an electric vehicle. All meters have complete data for the year
+links:
+  - url: https://opendata.fluvius.be/explore/dataset/1_50-verbruiksprofielen-dm-elek-kwartierwaarden-voor-een-volledig-jaar/information/
+  - label: Fluvius open data portal
+    url: https://opendata.fluvius.be/
+title: Fluvius Digital Meter Profiles
+summary: One year of 15-minute profiles for 2,400 Flemish meters, grouped by solar panels, heat pump and EV.
+origins: [Measured]
+granularity: [Customer]
+householdMetadata: [PV presence, EV presence, Heat pump presence]
+scale: {Meters: 2400}
+quality: Meters count as having solar panels when they fed into the grid in all 12 months.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Feed-in]
+    householdLoad: true
+    seconds: [900]

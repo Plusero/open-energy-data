@@ -1,0 +1,14 @@
+name: ISO New England Express
+access: direct
+region: US
+locationNote: New England
+description: load, demand, generation and price reports of the system operator for New England
+links:
+  - url: https://www.iso-ne.com/isoexpress/web/reports/load-and-demand
+title: New England Load and Demand Reports
+summary: Load, demand and market reports for the New England power system.
+origins: [Measured, Forecast]
+granularity: [Region, System]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Prices]

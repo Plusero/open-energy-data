@@ -1,6 +1,6 @@
 import {
-  Activity, ArrowLeft, ArrowUpRight, Boxes, BrainCircuit, CheckCircle2, Clock3,
-  CloudSun, FileLock2, HousePlug, MapPin, Network, RadioTower, UserRound, Zap,
+  Activity, ArrowLeft, ArrowUpRight, BatteryCharging, Boxes, BrainCircuit, Car, ChartColumn, CheckCircle2, Clock3,
+  CloudSun, FileLock2, HousePlug, MapPin, Network, RadioTower, UserRound, Wind, Zap,
 } from 'lucide-react'
 import type { Dataset } from '../scripts/catalog.ts'
 import { access, categories, regions } from './metadata.ts'
@@ -15,7 +15,8 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
 const categoryIcons = {
   'customer-energy-use': HousePlug, operations: Activity, networks: Network, weather: CloudSun,
-  disturbances: RadioTower, assets: Boxes, 'language-models': BrainCircuit,
+  disturbances: RadioTower, assets: Boxes, 'language-models': BrainCircuit, 'electric-mobility': Car,
+  'renewable-generation': Wind, storage: BatteryCharging, scenarios: ChartColumn,
 }
 
 function Category({ d }: { d: Dataset }) {

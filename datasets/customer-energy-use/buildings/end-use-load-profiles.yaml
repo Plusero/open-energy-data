@@ -1,0 +1,20 @@
+name: End-Use Load Profiles for the U.S. Building Stock
+access: direct
+region: US
+description: calibrated building-stock simulations (ResStock and ComStock) with 15-minute load profiles by
+  end use for all major residential and commercial building types in the United States
+links:
+  - url: https://data.openei.org/submissions/4520
+  - label: Dataset DOI
+    url: https://doi.org/10.25984/1876417
+    kind: doi
+title: US Building Stock End-Use Load Profiles
+summary: Simulated 15-minute end-use profiles for all major US residential and commercial building types.
+origins: [Simulated]
+granularity: [Building, Region]
+groundTruth: Simulated load per end use.
+verified: "2026-12-30"
+components:
+  - variables: [Load profiles, Electricity demand, Appliance demand]
+    seconds: [900]
+profiles: true

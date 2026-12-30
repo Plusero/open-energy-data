@@ -1,0 +1,17 @@
+name: Renewables.ninja
+access: direct
+region: Global
+description: simulated hourly output of wind and solar plants at any location in the world, based on
+  weather reanalysis and satellite data, with a web interface and an API
+links:
+  - url: https://www.renewables.ninja/
+title: Renewables.ninja Wind and Solar Output
+summary: Simulated hourly wind and solar output for any location worldwide.
+origins: [Simulated]
+formats: [CSV, API]
+granularity: [Station, Country]
+license: CC BY-NC 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Wind generation, Solar generation, Capacity factors]
+    seconds: [3600]

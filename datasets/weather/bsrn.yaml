@@ -1,0 +1,16 @@
+name: Baseline Surface Radiation Network (BSRN)
+access: registration
+region: Global
+description: one-minute surface radiation measurements of high quality from about 80 stations worldwide,
+  since 1992. Often used to validate satellite-based irradiance
+links:
+  - url: https://bsrn.awi.de/
+title: Baseline Surface Radiation Measurements
+summary: One-minute solar radiation measured at about 80 stations worldwide since 1992.
+origins: [Measured]
+granularity: [Station]
+license: BSRN License 1.0
+verified: "2026-12-30"
+components:
+  - variables: [Solar irradiance]
+    seconds: [60]

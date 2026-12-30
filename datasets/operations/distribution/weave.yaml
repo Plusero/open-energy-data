@@ -1,0 +1,19 @@
+name: Weave Smart Meter Consumption
+access: direct
+region: UK
+description: half-hourly domestic electricity consumption summed per low-voltage feeder, combining open
+  data of four UK distribution operators into one GeoParquet collection. Represents 100,000 feeders and
+  two million smart meters
+links:
+  - url: https://data.ssen.co.uk/@undefined/weave-half-hourly-energy-consumption
+title: Weave Feeder-Level Smart Meter Data
+summary: Half-hourly smart meter consumption for 100,000 UK low-voltage feeders in one collection.
+origins: [Measured, Derived]
+formats: [GeoParquet]
+granularity: [Feeder]
+privacy: Readings are summed over the homes on each feeder.
+scale: {Feeders: 100000, Smart meters: 2000000}
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand]
+    seconds: [1800]

@@ -1,0 +1,15 @@
+name: ERCOT Hourly Load Archives
+access: direct
+region: US
+locationNote: Texas
+description: hourly load archives of the Texas system operator. Data is split by eight weather zones since
+  April 2003 and by control area before that
+links:
+  - url: https://www.ercot.com/gridinfo/load/load_hist
+title: Texas Hourly Load Archives
+summary: Hourly electricity load in Texas by weather zone.
+origins: [Measured]
+granularity: [Region, System]
+components:
+  - variables: [Electricity demand]
+    seconds: [3600]

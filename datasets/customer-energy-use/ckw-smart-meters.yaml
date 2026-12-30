@@ -1,0 +1,17 @@
+name: CKW Smart Meter Data
+access: direct
+region: CH
+description: anonymised smart meter readings of private households and small businesses using up to 25 MWh
+  a year in central Switzerland, available through an API without login. The provider notes that new data
+  is on hold during a system migration
+links:
+  - url: https://www.ckw.ch/landingpages/open-data
+title: CKW Smart Meter Data
+summary: Anonymised electricity use of Swiss households and small businesses from a grid operator.
+origins: [Measured]
+formats: [API]
+granularity: [Customer]
+quality: New data is on hold during a system migration.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand]

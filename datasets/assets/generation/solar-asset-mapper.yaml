@@ -1,0 +1,19 @@
+name: Solar Asset Mapper (TransitionZero)
+access: direct
+region: Global
+description: outlines and estimated capacity of 63,616 solar plants in 183 countries, together 711 GW,
+  detected in satellite images. This release covers the first quarter of 2024
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.11368204
+    kind: doi
+title: Global Solar Plants from Satellite Images
+summary: Outlines and capacity of 63,616 solar plants in 183 countries.
+origins: [Derived]
+formats: [GPKG, CSV]
+granularity: [Asset]
+license: CC BY-NC 4.0
+scale: {Solar plants: 63616}
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

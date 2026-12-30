@@ -1,0 +1,25 @@
+name: WPuQ
+access: direct
+region: DE
+description: measured household and heat pump loads of 38 single-family homes in Lower Saxony, together
+  with their local transformer, May 2018–end of 2020. Includes active, reactive and apparent power,
+  voltage, current and power factor at resolutions from 10 seconds to 60 minutes
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.5642902
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-022-01156-1
+    kind: publication
+title: WPuQ Household and Heat Pump Loads
+summary: Household, heat pump and local transformer measurements from 38 German single-family homes.
+origins: [Measured]
+granularity: [Household, Transformer]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Heat pump demand, Active power, Reactive power, Apparent power, Voltage, Current, Power factor]
+    householdLoad: true
+    seconds: [10, 60, 900, 3600]
+    coverage: [2018, 2020]
+households: 38

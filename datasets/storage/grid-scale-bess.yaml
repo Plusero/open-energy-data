@@ -1,0 +1,19 @@
+name: PNNL and EPRI Grid-Scale Battery Data
+access: direct
+region: US
+description: operating data of 12 grid-scale battery systems with LFP, NMC and vanadium flow technology.
+  Power is normalised to the C-rate and timestamps are given as elapsed time
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.22947521
+    kind: doi
+title: Grid-Scale Battery Operating Data
+summary: Normalised operating data from 12 grid-scale lithium-ion and vanadium flow battery systems.
+origins: [Measured]
+granularity: [Battery]
+license: CC BY 4.0
+scale: {Systems: 12}
+privacy: Power is normalised and timestamps are replaced by elapsed time.
+verified: "2026-12-30"
+components:
+  - variables: [Battery power, State of charge]

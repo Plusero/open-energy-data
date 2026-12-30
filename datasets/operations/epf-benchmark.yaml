@@ -1,0 +1,25 @@
+name: Day-Ahead Price Forecasting Benchmark
+access: direct
+region: Global
+locationNote: Europe and PJM
+description: day-ahead electricity prices with day-ahead forecasts of load and generation for Nord Pool,
+  PJM, France, Belgium and Germany, six years per market within 2011–2018. Comes with the epftoolbox
+  library for comparing forecasting models
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.4624805
+    kind: doi
+  - label: Code
+    url: https://github.com/jeslago/epftoolbox
+  - label: Research paper
+    url: https://doi.org/10.1016/j.apenergy.2021.116983
+    kind: publication
+title: Electricity Price Forecasting Benchmark
+summary: Day-ahead prices with load and generation forecasts for five electricity markets.
+origins: [Measured, Forecast, Benchmark]
+granularity: [Region]
+quality: Load and generation are forecasts, not measurements. Each year is counted as 364 days, to have whole weeks.
+verified: "2026-12-30"
+components:
+  - variables: [Prices, Electricity demand, Generation]
+    coverage: [2011, 2018]

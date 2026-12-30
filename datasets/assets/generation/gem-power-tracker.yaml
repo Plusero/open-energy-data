@@ -1,0 +1,14 @@
+name: Global Integrated Power Tracker
+access: registration
+region: Global
+description: more than 180,000 power facilities in over 200 countries and areas, both operating and
+  planned, from Global Energy Monitor
+links:
+  - url: https://globalenergymonitor.org/projects/global-integrated-power-tracker
+title: Global Energy Monitor Power Tracker
+summary: Operating and planned power facilities in more than 200 countries.
+origins: [Derived]
+granularity: [Asset]
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

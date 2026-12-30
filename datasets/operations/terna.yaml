@@ -1,0 +1,14 @@
+name: Terna Download Center
+access: direct
+region: IT
+description: load, generation, transmission, market and outage data of the Italian transmission operator,
+  from 2000 onwards
+links:
+  - url: https://dati.terna.it/en/download-center
+title: Italian Electricity System Data
+summary: Italian load, generation, transmission and market data since 2000.
+origins: [Measured]
+granularity: [Country, Region]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Interchange, Outages]

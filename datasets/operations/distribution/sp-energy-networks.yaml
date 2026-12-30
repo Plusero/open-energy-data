@@ -1,0 +1,21 @@
+name: SP Energy Networks Open Data
+access: direct
+region: UK
+description: 171 datasets on the electricity networks of central and southern Scotland, Merseyside,
+  Cheshire and north Wales, including three years of half-hourly substation demand in MW
+links:
+  - url: https://spenergynetworks.opendatasoft.com
+  - label: Substation demand curves
+    url: https://spenergynetworks.opendatasoft.com/explore/dataset/historic_substation_demand_curve/information/
+title: SP Energy Networks Data
+summary: Half-hourly substation demand and network data for southern Scotland, Merseyside, Cheshire and north Wales.
+origins: [Measured]
+formats: [API]
+granularity: [Substation, Circuit]
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand, Grid loading]
+    units: MW
+    seconds: [1800]
+    coverage: [2023, 2025]
+  - variables: [Asset locations, Capacity]

@@ -1,0 +1,21 @@
+name: HUE
+access: direct
+region: CA
+description: hourly electricity use of 22 homes in British Columbia for up to three years, with weather
+  data for the same area
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.7910/DVN/N3HGRN
+    kind: doi
+title: Hourly Usage of Energy
+summary: Hourly electricity use of 22 homes in British Columbia, with weather data.
+origins: [Measured]
+granularity: [Household]
+license: Custom terms
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand]
+    householdLoad: true
+    seconds: [3600]
+  - variables: [Weather]
+households: 22

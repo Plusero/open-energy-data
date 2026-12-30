@@ -1,0 +1,20 @@
+name: ERA5
+access: registration
+region: Global
+description: hourly global weather reanalysis from 1940 to the present on a 0.25° grid, including wind at
+  100 m, temperature, solar radiation and precipitation. Widely used to model wind and solar generation
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.24381/cds.adbb2d47
+    kind: doi
+title: ERA5 Global Weather Reanalysis
+summary: Hourly global weather on a 0.25° grid since 1940.
+origins: [Derived]
+formats: [GRIB, NetCDF]
+granularity: [Grid cell]
+license: CC BY
+verified: "2026-12-30"
+components:
+  - variables: [Weather, Temperature, Wind speed, Wind direction, Solar irradiance, Precipitation]
+    seconds: [3600]
+    coverage: [1940, 2026]

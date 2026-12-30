@@ -1,0 +1,15 @@
+name: Cambium
+access: direct
+region: US
+description: modelled hourly emissions, costs and operation of the US electricity system for scenarios up
+  to 2050, from the National Laboratory of the Rockies (formerly NREL)
+links:
+  - url: https://www.nlr.gov/analysis/cambium
+title: Cambium US Power System Scenarios
+summary: Modelled hourly emissions and costs of future US electricity systems.
+origins: [Simulated, Forecast]
+granularity: [Region]
+verified: "2026-12-30"
+components:
+  - variables: [Carbon intensity, Prices, Generation]
+    seconds: [3600]

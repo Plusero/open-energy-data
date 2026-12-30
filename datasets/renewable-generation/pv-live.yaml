@@ -1,0 +1,19 @@
+name: PV_Live
+access: direct
+region: UK
+description: half-hourly estimates of total solar generation in Great Britain from 1 January 2013 onwards,
+  by Sheffield Solar, with an API
+links:
+  - url: https://www.solar.sheffield.ac.uk/pvlive/
+title: Great Britain Solar Generation Estimates
+summary: Half-hourly estimates of solar generation in Great Britain since 2013.
+origins: [Derived]
+formats: [JSON, API]
+granularity: [Country, Region]
+license: CC BY 4.0
+quality: Values are estimates, not metered totals.
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation]
+    units: MW
+    seconds: [1800]

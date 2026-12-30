@@ -1,0 +1,23 @@
+name: SynD
+access: direct
+region: unknown
+description: synthetic household active power for testing load disaggregation, with 180 days of mains and
+  appliance signals every 0.2 seconds
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.c.4716179
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-020-0434-6
+    kind: publication
+title: SynD Synthetic Household Loads
+summary: 180 days of synthetic mains and appliance power for non-intrusive load monitoring.
+origins: [Synthetic]
+granularity: [Household, Appliance]
+license: CC BY 4.0
+groundTruth: Appliance signals that make up the synthetic mains signal.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand, Appliance demand]
+    householdLoad: true
+    seconds: [0.2]

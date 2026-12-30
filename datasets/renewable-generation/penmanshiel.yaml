@@ -1,0 +1,21 @@
+name: Penmanshiel Wind Farm
+access: direct
+region: UK
+description: 10-minute SCADA data and event logs of 14 Senvion MM82 turbines at Penmanshiel wind farm,
+  2016–mid-2021. The numbering has no turbine WT03
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.8253010
+    kind: doi
+title: Penmanshiel Wind Farm SCADA
+summary: 10-minute SCADA data and events from 14 onshore turbines in Scotland.
+origins: [Measured]
+formats: [CSV]
+granularity: [Turbine]
+license: CC BY 4.0
+scale: {Turbines: 14}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Wind speed, Wind direction, Alarms]
+    seconds: [600]
+    coverage: [2016, 2021]

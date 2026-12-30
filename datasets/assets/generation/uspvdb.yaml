@@ -1,0 +1,14 @@
+name: US Large-Scale Solar Photovoltaic Database
+access: direct
+region: US
+description: locations and characteristics of ground-mounted photovoltaic plants of at least 1 MW in the
+  United States, published by the US Geological Survey
+links:
+  - url: https://energy.usgs.gov/uspvdb/data/
+title: US Large Solar Plant Locations
+summary: Locations and characteristics of US photovoltaic plants of 1 MW and larger.
+origins: [Derived]
+granularity: [Asset]
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

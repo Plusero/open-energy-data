@@ -1,0 +1,20 @@
+name: Pan-European Climate Database (PECD)
+access: registration
+region: EU
+description: wind, solar, hydropower and weather series for European power system studies, made for
+  ENTSO-E by the Copernicus Climate Change Service. Covers 1950 to the present and climate projections for
+  2015–2100, on a 0.25° grid and for countries and regions
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.24381/cds.f323c5ec
+    kind: doi
+title: Pan-European Climate Database
+summary: Climate and renewable generation series for European adequacy studies, 1950–2100.
+origins: [Simulated, Derived]
+formats: [NetCDF, CSV]
+granularity: [Country, Region, Grid cell]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Capacity factors, Wind generation, Solar generation, Weather]
+    seconds: [3600, 86400, 604800]

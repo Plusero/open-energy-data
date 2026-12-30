@@ -1,0 +1,38 @@
+name: UK-DALE
+access: direct
+region: UK
+description: measured electricity use of five UK homes. Every 6 seconds, active power is recorded per
+  appliance and apparent power for the whole house. Houses 1, 2 and 5 also have whole-house active and
+  apparent power every second and 16 kHz voltage and current. The final April 2017 release covers up to
+  4.3 years for house 1
+links:
+  - label: Dataset and documentation
+    url: https://jack-kelly.com/data/
+  - label: Dataset DOI
+    url: https://doi.org/10.5286/UKERC.EDC.000001
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/sdata.2015.7
+    kind: publication
+title: UK Domestic Appliance-Level Electricity
+summary: Whole-house and appliance power from five UK homes, with 16 kHz voltage and current for three of them.
+origins: [Measured]
+formats: [CSV]
+granularity: [Household, Appliance]
+groundTruth: Submetered appliance power alongside the whole-house signal.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Appliance demand]
+    units: W
+    seconds: [6]
+  - variables: [Apparent power]
+    units: VA
+    householdLoad: true
+    seconds: [6]
+  - variables: [Active power, Apparent power, Electricity demand]
+    units: W and VA
+    householdLoad: true
+    seconds: [1]
+  - variables: [Voltage, Current]
+    seconds: [0.0000625]
+households: 5

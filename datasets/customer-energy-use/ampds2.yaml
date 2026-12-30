@@ -1,0 +1,30 @@
+name: AMPds2
+access: direct
+region: CA
+description: one-minute electricity, water and natural gas measurements from one Canadian house, April
+  2012–March 2014, with 21 power meters, two water meters and two gas meters. Hourly weather from the
+  nearby YVR station covers the same period
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.7910/DVN/FIE0S4
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/sdata.2016.37
+    kind: publication
+title: Almanac of Minutely Power Dataset
+summary: Two years of one-minute electricity, water and gas use from one Canadian home, by circuit.
+origins: [Measured]
+granularity: [Household, Appliance]
+license: Custom terms
+scale: {Power meters: 21}
+groundTruth: Submetered circuits and appliances alongside the whole-house meter.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Apparent power, Voltage, Current, Electricity demand, Appliance demand, Gas demand, Water demand]
+    householdLoad: true
+    seconds: [60]
+    coverage: [2012, 2014]
+  - variables: [Weather]
+    seconds: [3600]
+    coverage: [2012, 2014]
+households: 1

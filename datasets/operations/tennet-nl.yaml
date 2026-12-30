@@ -1,0 +1,15 @@
+name: TenneT API Portal
+access: registration
+region: NL
+description: APIs of the Dutch transmission operator with settled imbalance volumes, activated balancing
+  energy, reconciliation prices, metered injections and available border capacity
+links:
+  - url: https://developer.tennet.eu/
+title: TenneT Balancing and Settlement Data
+summary: Dutch imbalance, balancing energy, reconciliation and border capacity data from TenneT.
+origins: [Measured]
+formats: [API]
+granularity: [Country]
+verified: "2026-12-30"
+components:
+  - variables: [Balancing, Prices, Generation, Interchange]

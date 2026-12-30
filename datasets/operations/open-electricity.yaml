@@ -1,0 +1,15 @@
+name: Open Electricity
+access: downloads
+region: AU
+description: generation, demand, prices and emissions of the electricity markets in eastern and Western
+  Australia, compiled from public sources. Formerly known as OpenNEM
+links:
+  - url: https://openelectricity.org.au/about
+title: Open Electricity Australia
+summary: Generation, demand, prices and emissions for Australian electricity markets.
+origins: [Derived]
+formats: [CSV, API]
+granularity: [Region, Station]
+verified: "2026-12-30"
+components:
+  - variables: [Generation, Electricity demand, Prices, Emissions]

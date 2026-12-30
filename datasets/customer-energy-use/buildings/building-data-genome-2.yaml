@@ -1,0 +1,23 @@
+name: Building Data Genome Project 2
+access: direct
+region: Global
+locationNote: North America and Europe
+description: hourly readings of 3,053 energy meters in 1,636 non-residential buildings at 19 sites in
+  North America and Europe, 2016–2017. Meters cover electricity, heating and cooling water, steam, solar,
+  water and irrigation. Part of the data was used in the ASHRAE Great Energy Predictor III competition
+links:
+  - url: https://github.com/buds-lab/building-data-genome-project-2
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-020-00712-x
+    kind: publication
+title: Building Data Genome Project 2
+summary: Two years of hourly electricity, heating, cooling and water readings from 1,636 non-residential buildings.
+origins: [Measured]
+formats: [CSV]
+granularity: [Building]
+scale: {Meters: 3053, Buildings: 1636, Sites: 19}
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Heat demand, Cooling demand, Water demand, Solar generation]
+    seconds: [3600]
+    coverage: [2016, 2017]

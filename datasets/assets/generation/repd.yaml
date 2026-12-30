@@ -1,0 +1,16 @@
+name: Renewable Energy Planning Database (REPD)
+access: direct
+region: UK
+description: planning and construction status of UK renewable electricity and storage projects above 150
+  kW, updated quarterly. The threshold was 1 MW until 2021
+links:
+  - url: https://www.gov.uk/government/publications/renewable-energy-planning-database-quarterly-extract
+title: UK Renewable Project Pipeline
+summary: Status, capacity and location of UK renewable and storage projects, updated quarterly.
+origins: [Derived]
+formats: [CSV, XLSX]
+granularity: [Asset]
+quality: Projects between 150 kW and 1 MW were not tracked before 2021.
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

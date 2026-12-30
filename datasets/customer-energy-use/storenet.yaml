@@ -1,0 +1,28 @@
+name: StoreNet
+access: direct
+region: IE
+description: one-minute measurements from homes in an Irish energy community with batteries during 2020.
+  Includes active and reactive consumption, PV generation, grid import and export, battery charging,
+  discharging and state of charge, and local weather
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.c.6829134
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-024-03454-2
+    kind: publication
+title: StoreNet Energy Community Loads
+summary: One-minute consumption, solar generation and battery operation of homes in an Irish energy community.
+origins: [Measured]
+granularity: [Household]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Reactive power, Solar generation, Feed-in, Battery power, State of charge]
+    units: W and Wh
+    householdLoad: true
+    seconds: [60]
+    coverage: [2020, 2020]
+  - variables: [Weather]
+    seconds: [60]
+    coverage: [2020, 2020]

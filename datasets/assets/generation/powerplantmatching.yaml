@@ -1,0 +1,16 @@
+name: powerplantmatching
+access: direct
+region: EU
+description: merged and cleaned list of European power plants from several public databases, with
+  capacity, fuel type, technology and location in one CSV file
+links:
+  - url: https://github.com/PyPSA/powerplantmatching
+title: European Power Plants (powerplantmatching)
+summary: Merged list of European power plants with capacity, fuel type and location.
+origins: [Derived]
+formats: [CSV]
+granularity: [Asset]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

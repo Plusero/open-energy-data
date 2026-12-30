@@ -1,0 +1,16 @@
+name: NVE Norwegian Wind Parks
+access: direct
+region: "NO"
+description: hourly production of Norwegian wind parks from the Norwegian Water Resources and Energy
+  Directorate (NVE), prepared as CSV files for forecasting
+links:
+  - url: https://huggingface.co/datasets/rebase-energy/nve-windpower-data
+title: Norwegian Wind Park Production
+summary: Hourly production of Norwegian wind parks.
+origins: [Measured]
+formats: [CSV]
+granularity: [Station]
+verified: "2026-12-30"
+components:
+  - variables: [Wind generation]
+    seconds: [3600]

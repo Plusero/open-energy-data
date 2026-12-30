@@ -1,0 +1,18 @@
+name: Global Inventory of Photovoltaic Generating Units
+access: direct
+region: Global
+description: outlines of commercial-, industrial- and utility-scale photovoltaic plants worldwide,
+  detected in satellite images
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.5005868
+    kind: doi
+title: Global Photovoltaic Plant Inventory
+summary: Outlines of non-residential photovoltaic plants worldwide from satellite images.
+origins: [Derived]
+formats: [GeoJSON]
+granularity: [Asset]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations]

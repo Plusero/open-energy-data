@@ -1,0 +1,17 @@
+name: Enedis Open Data
+access: direct
+region: FR
+description: open data portal of the main French distribution operator with more than 130 datasets,
+  including 15-minute load-profile coefficients and 15-minute energy flows on the Enedis network with five
+  years of history
+links:
+  - url: https://opendata.enedis.fr/datasets
+title: Enedis Distribution Data
+summary: French distribution data, including load-profile coefficients and 15-minute network flows.
+origins: [Measured, Derived]
+formats: [API]
+granularity: [Country, Region]
+verified: "2026-12-30"
+components:
+  - variables: [Load profiles, Electricity demand, Generation]
+    seconds: [900]

@@ -1,0 +1,24 @@
+name: European High-Voltage Grid from OpenStreetMap (PyPSA-Eur)
+access: direct
+region: EU
+description: model-ready map of the European transmission grid at 220–750 kV, with buses, lines, links,
+  converters and transformers derived from OpenStreetMap
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.14144752
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-025-04550-7
+    kind: publication
+title: European Transmission Grid from OpenStreetMap
+summary: Transmission grid of Europe at 220–750 kV, prepared from OpenStreetMap for energy system models.
+origins: [Derived, Real network]
+formats: [CSV]
+granularity: [Network, Asset]
+license: ODbL
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Asset locations]
+voltage: [HV, EHV]
+network: Transmission
+topology: Meshed

@@ -1,0 +1,28 @@
+name: Swiss Residential Load Profiles (EKZ)
+access: direct
+region: CH
+description: 15-minute smart meter series for 2,447 residential installations in the canton of Zurich,
+  2023–2024. Gives active and reactive energy drawn from and fed into the grid, the type of installation,
+  its major loads and tariff prices
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.21398768
+    kind: doi
+  - label: Research paper
+    url: https://arxiv.org/abs/2607.19294
+    kind: publication
+title: Swiss Residential Smart Meter Profiles
+summary: Fifteen-minute consumption and feed-in of 2,447 installations in the canton of Zurich, with tariffs.
+origins: [Measured]
+formats: [CSV]
+granularity: [Household]
+license: CC BY 4.0
+scale: {Installations: 2447}
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Active power, Reactive power, Feed-in]
+    householdLoad: true
+    seconds: [900]
+    coverage: [2023, 2024]
+  - variables: [Prices]
+    coverage: [2023, 2024]

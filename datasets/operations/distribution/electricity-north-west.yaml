@@ -1,0 +1,19 @@
+name: Electricity North West Open Data
+access: direct
+region: UK
+description: 152 datasets on the electricity distribution network of north-west England, including
+  half-hourly active and reactive power flowing in from the transmission network
+links:
+  - url: https://electricitynorthwest.opendatasoft.com
+  - label: Boundary flows at bulk supply points
+    url: https://electricitynorthwest.opendatasoft.com/explore/dataset/bsp-boundary-flow/information/
+title: Electricity North West Distribution Data
+summary: Half-hourly boundary flows and network data for the distribution grid of north-west England.
+origins: [Measured]
+formats: [API]
+granularity: [Substation, Circuit]
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Grid loading]
+    seconds: [1800]
+  - variables: [Asset locations, Capacity]

@@ -1,0 +1,27 @@
+name: CINELDI Medium-Voltage Reference System
+access: direct
+region: "NO"
+description: representative radial 22 kV distribution system with 124 nodes, simplified from a real
+  Norwegian grid. Includes one year of hourly load, scenarios for long-term load growth and reliability
+  data
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.7703070
+    kind: doi
+title: Norwegian Medium-Voltage Reference System
+summary: Norwegian 22 kV grid with 124 nodes, hourly load, load growth scenarios and reliability data.
+origins: [Real network, Benchmark]
+formats: [CSV]
+granularity: [Network]
+license: CC BY 4.0
+privacy: Based on a real grid, anonymised and simplified.
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Reliability data]
+  - variables: [Load profiles]
+    seconds: [3600]
+buses: [124]
+voltage: [MV]
+network: Distribution
+topology: Radial
+profiles: true

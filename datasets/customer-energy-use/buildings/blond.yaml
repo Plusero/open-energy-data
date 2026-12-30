@@ -1,0 +1,24 @@
+name: BLOND
+access: direct
+region: DE
+description: voltage and current waveforms of an office building in Munich, measured on the three-phase
+  mains and for 53 appliances in 16 classes, with a one-second summary of active and apparent power, power
+  factor and mains frequency
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.14459/2017mp1375836
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/sdata.2018.48
+    kind: publication
+title: BLOND Office Appliance Waveforms
+summary: Active power, voltage and current of a Munich office and 53 of its appliances.
+origins: [Measured]
+granularity: [Building, Appliance]
+scale: {Appliances: 53}
+groundTruth: Individual appliance measurements alongside the building mains.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Apparent power, Power factor, Frequency, Appliance demand]
+    seconds: [1]
+  - variables: [Voltage, Current]

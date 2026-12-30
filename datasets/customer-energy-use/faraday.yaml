@@ -1,0 +1,21 @@
+name: Faraday Synthetic Smart Meter Data
+access: direct
+region: UK
+description: 10 million synthetic daily electricity profiles for UK households. The generative model was
+  trained on more than one billion readings from one million Octopus Energy customers, March 2024–March
+  2025. Profiles are conditioned on property type, energy rating, ownership of low-carbon technology and
+  tariff
+links:
+  - url: https://huggingface.co/datasets/OpenSynth/cnz-faraday-5.0
+title: Faraday Synthetic Smart Meter Profiles
+summary: Ten million synthetic daily household profiles generated from UK smart meter readings.
+origins: [Synthetic]
+granularity: [Household]
+householdMetadata: [Dwelling type, Tariff group, Energy rating]
+license: CDLA-Permissive-2.0
+privacy: Synthetic profiles, not readings of real customers.
+scale: {Daily profiles: 10000000}
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Load profiles]
+    householdLoad: true

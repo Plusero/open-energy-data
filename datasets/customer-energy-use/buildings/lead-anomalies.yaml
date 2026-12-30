@@ -1,0 +1,15 @@
+name: LEAD
+access: direct
+region: Global
+description: electricity meter readings of commercial buildings from the ASHRAE Great Energy Predictor III
+  data with annotated anomalies, for training and testing anomaly detection
+links:
+  - url: https://github.com/samy101/lead-dataset
+title: Large-Scale Energy Anomaly Detection
+summary: Building electricity readings with annotated anomalies, based on the ASHRAE competition data.
+origins: [Measured, Derived]
+granularity: [Building]
+groundTruth: Anomaly annotations for the meter readings.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Outlier labels]

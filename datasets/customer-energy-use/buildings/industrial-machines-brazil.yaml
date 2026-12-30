@@ -1,0 +1,20 @@
+name: Industrial Machines Dataset
+access: registration
+region: BR
+description: one-second measurements from 11 meters in a poultry feed factory in Brazil, 11 December
+  2017–1 April 2018, with voltage, current and active, reactive and apparent power
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.21227/cg5v-dk02
+    kind: doi
+title: Brazilian Feed Factory Machine Loads
+summary: One-second electrical measurements of machines in a Brazilian poultry feed factory.
+origins: [Measured]
+granularity: [Machine]
+license: CC BY
+scale: {Meters: 11}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Apparent power, Voltage, Current]
+    seconds: [1]
+    coverage: [2017, 2018]

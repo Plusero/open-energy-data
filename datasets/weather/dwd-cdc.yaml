@@ -1,0 +1,14 @@
+name: DWD Climate Data Center
+access: direct
+region: DE
+description: weather observations and gridded climate data of the German weather service, with station
+  series for temperature, wind, solar radiation and precipitation
+links:
+  - url: https://opendata.dwd.de/climate_environment/CDC/
+title: German Weather Observations (DWD)
+summary: Station observations and gridded climate data from the German weather service.
+origins: [Measured, Derived]
+granularity: [Station, Grid cell]
+verified: "2026-12-30"
+components:
+  - variables: [Temperature, Wind speed, Wind direction, Solar irradiance, Precipitation]

@@ -1,0 +1,17 @@
+name: PVGIS
+access: direct
+region: Global
+locationNote: Europe, Africa, Asia and the Americas
+description: solar radiation and estimated photovoltaic output for a chosen location, with hourly series
+  up to 2023, through a web tool and a free API of the European Commission
+links:
+  - url: https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en
+title: PVGIS Solar Radiation and PV Output
+summary: Hourly solar radiation and photovoltaic output estimates for a chosen location.
+origins: [Derived, Simulated]
+formats: [API]
+granularity: [Grid cell]
+verified: "2026-12-30"
+components:
+  - variables: [Solar irradiance, Solar generation, Temperature]
+    seconds: [3600]

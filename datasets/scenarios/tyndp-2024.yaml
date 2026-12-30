@@ -1,0 +1,15 @@
+name: TYNDP 2024 Scenarios
+access: direct
+region: EU
+description: scenarios for European electricity and gas demand, generation and prices made by ENTSO-E and
+  ENTSOG for the ten-year network development plan
+links:
+  - url: https://2024.entsos-tyndp-scenarios.eu/download/
+title: European Network Planning Scenarios
+summary: Electricity and gas scenarios used for European network planning.
+origins: [Forecast, Simulated]
+granularity: [Country, Region]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Gas demand, Generation, Capacity]

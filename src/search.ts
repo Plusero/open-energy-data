@@ -29,6 +29,7 @@ export function requireAll(key: Facet) {
 }
 
 export function interval(seconds: number) {
+  if (seconds <= 0.001) return `${Math.round(0.01 / seconds) / 10} kHz`
   if (seconds < 1) return `${Math.round(1 / seconds)} Hz`
   if (seconds < 60) return `${seconds} sec`
   if (seconds < 3600) return `${seconds / 60} min`
@@ -100,13 +101,22 @@ const vocabulary = [
   'price, pricing, tariff',
   'prediction, predict > forecast',
   'wind turbine, wind farm, wind park > wind',
+  'battery, bess, accumulator', 'soc > state of charge', 'v2g > vehicle to grid, bidirectional',
+  'natural gas > gas',
+  'cost, capex, opex > costs',
+  'emission, co2, carbon footprint > emissions, carbon intensity, co₂',
+  'hindcast > reanalysis',
+  'gnn > graph neural', 'lmp, spot price, wholesale price > prices',
   'geospatial, map, shapefile, geographic, coordinates > gis, spatial, shp',
   'free, open access, no registration > direct download',
   'uk, britain, great britain, england, scotland, british > united kingdom',
   'us, usa, america, american > united states',
   'dutch, holland > netherlands',
-  'german > germany', 'belgian > belgium', 'swiss > switzerland', 'swedish > sweden',
+  'german > germany', 'belgian, flemish, flanders > belgium', 'swiss > switzerland', 'swedish > sweden',
   'australian > australia', 'french > france', 'eu, european > europe', 'worldwide, international, world > global',
+  'brazilian > brazil', 'canadian > canada', 'chinese > china', 'danish > denmark', 'finnish > finland',
+  'greek > greece', 'irish > ireland', 'italian > italy', 'korea, korean > south korea', 'norwegian > norway',
+  'portuguese > portugal', 'spanish > spain', 'thai > thailand', 'uruguayan > uruguay',
 ]
 
 // Abbreviations of up to three letters match whole words, so 'ev' does not find 'events'.

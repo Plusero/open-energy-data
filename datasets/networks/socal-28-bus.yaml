@@ -1,0 +1,26 @@
+name: SoCal 28-Bus Digital Twin
+access: registration
+region: US
+locationNote: Southern California
+description: anonymised model of a real 28-bus distribution system in Southern California, with active
+  power, voltage and current every second, and synchronised phasor and waveform measurements. A sample can
+  be downloaded, and the full data is served through an API after approval of a GitHub account
+links:
+  - url: https://github.com/caltech-netlab/digital-twin-dataset
+  - label: Research paper
+    url: https://arxiv.org/abs/2504.06588
+    kind: publication
+title: Southern California Distribution Digital Twin
+summary: Real 28-bus distribution system with one-second active power, phasors and waveforms.
+origins: [Real network, Measured]
+formats: [API]
+granularity: [Network, Circuit]
+privacy: The network is anonymised.
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+  - variables: [Active power, Voltage, Current]
+    units: kW, V and A
+    seconds: [1]
+buses: [28]
+network: Distribution

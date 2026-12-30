@@ -1,0 +1,16 @@
+name: eGRID
+access: direct
+region: US
+description: emissions, generation and emission rates of US power plants, with totals for states and grid
+  regions. The latest edition covers 2023
+links:
+  - url: https://www.epa.gov/egrid
+title: US Power Plant Emission Rates
+summary: Emission rates and generation of US power plants, states and grid regions.
+origins: [Derived]
+formats: [XLSX]
+granularity: [Station, Region]
+quality: The EPA gives no information about editions after 2023.
+verified: "2026-12-30"
+components:
+  - variables: [Emissions, Generation, Carbon intensity]

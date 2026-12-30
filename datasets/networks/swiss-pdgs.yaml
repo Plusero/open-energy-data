@@ -1,0 +1,18 @@
+name: Swiss-PDGs
+access: direct
+region: CH
+description: synthetic low-voltage and medium-voltage distribution grids for Switzerland
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.15167589
+    kind: doi
+title: Swiss Synthetic Distribution Grids
+summary: Synthetic low- and medium-voltage distribution grids covering Switzerland.
+origins: [Synthetic]
+granularity: [Network]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+voltage: [LV, MV]
+network: Distribution

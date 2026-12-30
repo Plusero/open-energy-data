@@ -1,0 +1,35 @@
+name: Plegma
+access: direct
+region: GR
+description: whole-house and appliance electricity use of 13 Greek homes every 10 seconds for one year
+  from July 2022. Includes indoor temperature and humidity, building characteristics, demographics and
+  usage routines, with appliances typical of the Mediterranean such as air conditioners and electric water
+  boilers
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.15129/3b01a6c6-2efd-424a-b8b8-5fe7fa445ded
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-024-03208-0
+    kind: publication
+title: Plegma Household Energy Dataset
+summary: Ten-second whole-house and appliance loads from 13 Greek homes over one year.
+origins: [Measured]
+formats: [CSV]
+granularity: [Household, Appliance]
+householdMetadata: [Dwelling type, Number of residents]
+license: CC BY 4.0
+groundTruth: Submetered appliance loads alongside the whole-house signal.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand, Appliance demand]
+    units: W
+    householdLoad: true
+    seconds: [10]
+    coverage: [2022, 2023]
+  - variables: [Indoor temperature, Indoor humidity]
+    coverage: [2022, 2023]
+  - variables: [Weather]
+    seconds: [3600]
+    coverage: [2022, 2023]
+households: 13

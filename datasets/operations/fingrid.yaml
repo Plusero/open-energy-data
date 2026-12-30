@@ -1,0 +1,16 @@
+name: Fingrid Open Data
+access: downloads
+region: FI
+description: electricity market and power system data of the Finnish transmission operator, such as
+  consumption, production and real-time grid frequency. Files can be downloaded from the website, and the
+  API needs a free key
+links:
+  - url: https://data.fingrid.fi/en
+title: Finnish Power System Data
+summary: Finnish consumption, production and grid frequency from the transmission operator Fingrid.
+origins: [Measured, Forecast]
+formats: [JSON, CSV, XLSX, XML, API]
+granularity: [Country]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Frequency, Balancing]

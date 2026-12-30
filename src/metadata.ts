@@ -1,17 +1,23 @@
 export const categories = {
   'customer-energy-use': 'Customer energy use',
+  'electric-mobility': 'Electric mobility',
   operations: 'Operations & markets',
+  'renewable-generation': 'Wind & solar generation',
+  storage: 'Energy storage',
   weather: 'Weather & solar',
   networks: 'Network models',
   assets: 'Grid assets & GIS',
   disturbances: 'Disturbances & security',
+  scenarios: 'Costs & scenarios',
   'language-models': 'Language models',
 }
 
 export const regions = {
-  AU: 'Australia', BE: 'Belgium', CH: 'Switzerland', DE: 'Germany',
-  EU: 'Europe', FR: 'France', NL: 'Netherlands', SE: 'Sweden',
-  UK: 'United Kingdom', US: 'United States', Global: 'Global', unknown: 'Unspecified',
+  AU: 'Australia', BE: 'Belgium', BR: 'Brazil', CA: 'Canada', CH: 'Switzerland', CN: 'China',
+  DE: 'Germany', DK: 'Denmark', ES: 'Spain', EU: 'Europe', FI: 'Finland', FR: 'France',
+  GR: 'Greece', IE: 'Ireland', IT: 'Italy', KR: 'South Korea', NL: 'Netherlands', NO: 'Norway',
+  NZ: 'New Zealand', PT: 'Portugal', SE: 'Sweden', TH: 'Thailand', UK: 'United Kingdom',
+  US: 'United States', UY: 'Uruguay', Global: 'Global', unknown: 'Unspecified',
 }
 
 // The first field describes the easiest way to obtain the data.

@@ -1,0 +1,28 @@
+name: Porsgrunn Distribution Network with Smart Meter Data
+access: direct
+region: "NO"
+description: anonymised medium- and low-voltage network near Porsgrunn, Norway, with hourly active and
+  reactive smart meter readings for about 6,809 customers, January 2022–September 2024. Includes regional
+  spot prices and weather
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.17632/jv3rz8k35r.1
+    kind: doi
+title: Norwegian Network Model with Smart Meter Readings
+summary: Real Norwegian grid model linked to hourly smart meter readings of about 6,800 customers.
+origins: [Real network, Measured]
+granularity: [Network, Customer]
+license: CC BY 4.0
+privacy: The network and meter data are anonymised.
+scale: {Customers: 6809}
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+  - variables: [Electricity demand, Feed-in, Active power, Reactive power]
+    seconds: [3600]
+    coverage: [2022, 2024]
+  - variables: [Prices, Weather]
+    coverage: [2022, 2024]
+voltage: [LV, MV]
+network: Distribution
+profiles: true

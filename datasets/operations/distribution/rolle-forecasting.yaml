@@ -1,0 +1,21 @@
+name: Rolle Hierarchical Demand Dataset
+access: direct
+region: CH
+description: measurements of 24 power meters in the distribution grid of Rolle, Switzerland, with active
+  and reactive power, voltage, harmonic distortion and frequency, plus numerical weather predictions, for
+  hierarchical demand forecasting
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.4549296
+    kind: doi
+title: Hierarchical Demand Forecasting in Rolle
+summary: Power quality and load from 24 meters in a Swiss distribution grid, with weather predictions.
+origins: [Measured, Forecast]
+formats: [Pickle, HDF5]
+granularity: [Substation, Feeder]
+license: CC BY 4.0
+scale: {Meters: 24}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Voltage, Harmonics, Frequency]
+  - variables: [Weather]

@@ -1,0 +1,18 @@
+name: SGCC Electricity Theft Detection
+access: direct
+region: CN
+description: daily electricity use of 42,372 customers of the State Grid Corporation of China over 1,035
+  days, 1 January 2014–31 October 2016, with labels for electricity theft
+links:
+  - url: https://github.com/henryRDlab/ElectricityTheftDetection
+title: Electricity Theft in Smart Meter Data
+summary: Daily use of 42,372 Chinese customers with labels for electricity theft.
+origins: [Measured]
+granularity: [Customer]
+scale: {Customers: 42372}
+groundTruth: Labels for customers with confirmed theft.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Theft labels]
+    seconds: [86400]
+    coverage: [2014, 2016]

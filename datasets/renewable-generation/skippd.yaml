@@ -1,0 +1,20 @@
+name: SKIPP'D
+access: direct
+region: US
+description: sky images and matching output of a 30 kW photovoltaic system at Stanford University,
+  2017–2019. The processed set pairs one-minute power with 64×64 pixel images for short-term solar
+  forecasting
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.25740/dj417rh1007
+    kind: doi
+title: Sky Images and PV Power at Stanford
+summary: One-minute photovoltaic power paired with sky images for short-term solar forecasting.
+origins: [Measured]
+granularity: [Station]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation, Sky images]
+    seconds: [60]
+    coverage: [2017, 2019]

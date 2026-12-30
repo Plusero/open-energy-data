@@ -1,0 +1,14 @@
+name: NYISO Load Data
+access: direct
+region: US
+locationNote: New York
+description: actual and forecast load of the New York system operator, with separate pages for prices and
+  power grid data
+links:
+  - url: https://www.nyiso.com/load-data
+title: New York Load Data
+summary: Actual and forecast electricity load for New York State.
+origins: [Measured, Forecast]
+granularity: [Region, System]
+components:
+  - variables: [Electricity demand]

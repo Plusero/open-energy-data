@@ -1,0 +1,38 @@
+name: IDEAL Household Energy Dataset
+access: direct
+region: UK
+description: electricity, gas and indoor-climate measurements from 255 UK homes over 23 months to June
+  2018. Whole-house electricity is recorded every second as apparent power. A group of 39 homes also has
+  active power for the whole house, key circuits and selected appliances. Temperature, humidity and light
+  are sampled every 12 seconds. Surveys describe occupants, income, tariffs and the building
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.7488/ds/2836
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-021-00921-y
+    kind: publication
+title: IDEAL Household Energy Dataset
+summary: Electricity, gas and room conditions from 255 UK homes, with active power for 39 of them.
+origins: [Measured]
+formats: [CSV]
+granularity: [Household, Appliance]
+householdMetadata: [Number of residents, Income group, Tariff group, Dwelling type]
+license: CC BY 4.0
+scale: {Homes with active power: 39}
+quality: Only 39 of the 255 homes have active power. The others have apparent power.
+verified: "2026-12-30"
+components:
+  - variables: [Apparent power]
+    householdLoad: true
+    seconds: [1]
+    coverage: [2016, 2018]
+  - variables: [Active power, Electricity demand, Appliance demand]
+    householdLoad: true
+    coverage: [2016, 2018]
+  - variables: [Indoor temperature, Indoor humidity]
+    seconds: [12]
+    coverage: [2016, 2018]
+  - variables: [Gas demand]
+    coverage: [2016, 2018]
+households: 255

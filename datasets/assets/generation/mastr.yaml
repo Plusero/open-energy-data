@@ -1,0 +1,16 @@
+name: Marktstammdatenregister (MaStR)
+access: direct
+region: DE
+description: official German register of electricity and gas installations, including solar, wind, biomass
+  and storage units. The full public data is published every day as XML files of about 3 GB zipped
+links:
+  - url: https://www.marktstammdatenregister.de/MaStR/Datendownload
+title: German Energy Installation Register
+summary: Daily full extract of all registered electricity and gas installations in Germany.
+origins: [Derived]
+formats: [XML]
+granularity: [Asset]
+license: Data licence Germany – attribution – version 2.0
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

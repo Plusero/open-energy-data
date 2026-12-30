@@ -1,0 +1,29 @@
+name: FeederBW
+access: direct
+region: DE
+description: one-minute active and reactive power and phase currents of 200 low-voltage feeders of Netze
+  BW, 2023–2025, with the number of housing units and low-carbon technologies per feeder and hourly
+  weather forecasts. The grid topology is not included
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.19550073
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-026-08152-9
+    kind: publication
+title: FeederBW Low-Voltage Feeder Loads
+summary: One-minute loads of 200 German low-voltage feeders with feeder characteristics and weather.
+origins: [Measured]
+formats: [Parquet, CSV]
+granularity: [Feeder]
+license: CC BY 4.0
+scale: {Feeders: 200}
+unavailable: [Topology]
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Reactive power, Current, Grid loading]
+    seconds: [60]
+    coverage: [2023, 2025]
+  - variables: [Weather]
+    seconds: [3600]
+    coverage: [2023, 2025]

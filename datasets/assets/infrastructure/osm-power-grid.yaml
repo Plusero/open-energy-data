@@ -1,0 +1,17 @@
+name: OpenStreetMap Global Power Grid
+access: direct
+region: Global
+description: power lines, substations and other grid assets worldwide extracted from OpenStreetMap, as
+  Parquet files. The snapshot dates from 1 December 2026
+links:
+  - url: https://huggingface.co/datasets/graid-ch/osm-power-grid
+title: Global Power Grid from OpenStreetMap
+summary: Worldwide power grid assets extracted from OpenStreetMap.
+origins: [Derived, Real network]
+formats: [Parquet]
+granularity: [Asset]
+license: ODbL
+quality: Completeness depends on local OpenStreetMap mapping.
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations]

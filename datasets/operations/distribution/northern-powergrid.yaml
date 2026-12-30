@@ -1,0 +1,21 @@
+name: Northern Powergrid Open Data
+access: direct
+region: UK
+description: more than 100 datasets of the distribution operator for north-east England and Yorkshire,
+  including half-hourly active and reactive smart meter totals per low-voltage feeder and substation
+links:
+  - url: https://northernpowergrid.opendatasoft.com/
+  - label: Aggregated smart meter data
+    url: https://northernpowergrid.opendatasoft.com/explore/dataset/aggregated-smart-metering-data/information/
+title: Northern Powergrid Distribution Data
+summary: Network data and half-hourly smart meter totals by feeder for the north-east of England.
+origins: [Measured]
+formats: [API]
+granularity: [Feeder, Substation]
+license: Northern Powergrid Open Data Licence v1.0
+privacy: Values based on fewer than five meters are suppressed.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Active power, Reactive power]
+    seconds: [1800]
+  - variables: [Asset locations, Capacity]

@@ -1,0 +1,14 @@
+name: éCO2mix
+access: direct
+region: FR
+description: electricity demand, generation by source, cross-border exchanges and CO₂ intensity of France
+  from the transmission operator RTE, with data for 12 regions and 21 metropolitan areas
+links:
+  - url: https://www.rte-france.com/en/data-publications/eco2mix/download-indicators
+title: French Electricity Mix (éCO2mix)
+summary: French demand, generation mix and carbon intensity, nationally and by region.
+origins: [Measured, Forecast]
+granularity: [Country, Region, City]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Interchange, Carbon intensity]

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Dataset } from '../scripts/catalog.ts'
 import data from './catalog.json' with { type: 'json' }
-import { disaggregation, matches, parse, relevance, searchIndex, similar, suggest, type Filters } from './search.ts'
+import { disaggregation, interval, matches, parse, relevance, searchIndex, similar, suggest, type Filters } from './search.ts'
 
 function find(id: string) {
   const d = (data as Dataset[]).find(d => d.id === id)
@@ -26,6 +26,10 @@ test('variable, sampling interval and year must belong to the same series', () =
   assert.ok(!matches(find('pawp'), wave, '2009', ''))
   assert.ok(matches(find('pawp'), wave, '2017', ''))
   assert.ok(!matches(find('pawp'), { variables: ['Active power'], resolution: ['1 min'] }, '', ''))
+})
+
+test('sampling intervals use a readable unit', () => {
+  assert.deepEqual([1 / 16000, 1 / 6400, 1 / 15, 60, 604800].map(interval), ['16 kHz', '6.4 kHz', '15 Hz', '1 min', '7 day'])
 })
 
 test('filters allow alternatives within a field and require all chosen fields', () => {
@@ -61,6 +65,9 @@ test('search understands research vocabulary, abbreviations and word forms', () 
   assert.ok(search('residential').includes('refit'))
   assert.ok(!search('EV').includes('multi-source-events'))
   assert.ok(!search('England').includes('ausgrid'))
+  assert.ok(search('BESS').includes('rwth-home-storage'))
+  assert.ok(search('Danish').includes('solete'))
+  assert.ok(search('CO2').includes('open-grid-emissions'))
 })
 
 test('titles rank above passing mentions', () => {

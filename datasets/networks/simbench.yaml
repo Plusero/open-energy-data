@@ -1,0 +1,26 @@
+name: SimBench
+access: direct
+region: DE
+description: benchmark grids from low to extra-high voltage with one year of load, generation and storage
+  profiles, for grid analysis, planning and operation studies. Available as CSV and as models for several
+  power system tools
+links:
+  - url: https://simbench.de/en/download/datasets/
+  - label: Licences
+    url: https://simbench.de/en/download/
+    kind: terms
+  - label: Python package
+    url: https://github.com/e2nIEE/simbench
+title: SimBench Benchmark Grids
+summary: German benchmark grids for all voltage levels, with matching load and generation profiles.
+origins: [Benchmark, Synthetic]
+formats: [CSV, PowerFactory, INTEGRAL, SINCAL, pandapower]
+granularity: [Network]
+license: ODbL
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+  - variables: [Load profiles, Generation]
+    seconds: [900]
+voltage: [LV, MV, HV, EHV]
+profiles: true

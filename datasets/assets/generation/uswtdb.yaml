@@ -1,0 +1,15 @@
+name: US Wind Turbine Database
+access: direct
+region: US
+description: locations and technical characteristics of wind turbines in the United States, published by
+  the US Geological Survey
+links:
+  - url: https://energy.usgs.gov/uswtdb/data/
+title: US Wind Turbine Locations
+summary: Locations and technical data of wind turbines in the United States.
+origins: [Derived]
+formats: [SHP, GeoJSON]
+granularity: [Turbine]
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

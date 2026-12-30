@@ -1,0 +1,20 @@
+name: National Solar Radiation Database (NSRDB)
+access: downloads
+region: US
+locationNote: and other regions
+description: satellite-based solar irradiance and weather at hourly and half-hourly resolution, available
+  from public cloud storage and an API
+links:
+  - url: https://nsrdb.nlr.gov/
+  - label: Cloud storage
+    url: https://registry.opendata.aws/nrel-pds-nsrdb/
+title: National Solar Radiation Database
+summary: Satellite-based solar irradiance and weather for the United States and other regions.
+origins: [Derived]
+formats: [HDF5, CSV, API]
+granularity: [Grid cell]
+license: CC BY 3.0 US
+verified: "2026-12-30"
+components:
+  - variables: [Solar irradiance, Temperature, Wind speed]
+    seconds: [1800, 3600]

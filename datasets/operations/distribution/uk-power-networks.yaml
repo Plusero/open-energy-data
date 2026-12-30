@@ -1,0 +1,21 @@
+name: UK Power Networks Open Data
+access: registration
+region: UK
+description: 134 datasets of the distribution operator for London and the south-east and east of England.
+  Includes half-hourly loading of 33 and 132 kV circuits and grid transformers, a register of connected
+  generation and storage, data-centre demand profiles and smart meter consumption per low-voltage feeder.
+  Some datasets need a free account
+links:
+  - url: https://ukpowernetworks.opendatasoft.com
+  - label: Smart meter consumption by LV feeder
+    url: https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-smart-meter-consumption-lv-feeder
+title: UK Power Networks Distribution Data
+summary: Circuit and transformer loading, connected capacity and smart meter totals for south-east England.
+origins: [Measured]
+formats: [API]
+granularity: [Circuit, Transformer, Feeder, Substation]
+verified: "2026-12-30"
+components:
+  - variables: [Grid loading, Electricity demand]
+    seconds: [1800]
+  - variables: [Capacity, Load profiles, Asset locations]

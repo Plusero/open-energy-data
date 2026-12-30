@@ -1,0 +1,20 @@
+name: UK PV (Open Climate Fix)
+access: registration
+region: UK
+description: measured generation of rooftop photovoltaic systems in the United Kingdom, including
+  30-minute files from November 2010 onwards. Access is granted automatically after accepting the
+  conditions on Hugging Face
+links:
+  - url: https://huggingface.co/datasets/openclimatefix/uk_pv
+  - label: Dataset DOI
+    url: https://doi.org/10.57967/hf/0878
+    kind: doi
+title: UK Rooftop PV Generation
+summary: Generation time series of rooftop photovoltaic systems in the United Kingdom since 2010.
+origins: [Measured]
+granularity: [Station]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation]
+    seconds: [1800]

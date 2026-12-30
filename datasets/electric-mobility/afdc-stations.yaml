@@ -1,0 +1,15 @@
+name: Alternative Fuel Stations (AFDC)
+access: downloads
+region: US
+description: locations and attributes of US charging and alternative fuel stations, with downloadable
+  snapshots from 2014 onwards
+links:
+  - url: https://afdc.energy.gov/data_download
+title: US Alternative Fuel Stations
+summary: Locations of US charging and alternative fuel stations, with historical snapshots since 2014.
+origins: [Derived]
+formats: [CSV, API]
+granularity: [Station]
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations]

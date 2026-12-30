@@ -1,0 +1,21 @@
+name: PSML
+access: direct
+region: unknown
+description: load, renewable generation, weather, voltage and phasor time series from a joint simulation
+  of transmission and distribution grids, with labelled disturbances, for testing machine learning methods
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.5130612
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-022-01455-7
+    kind: publication
+title: Power System Machine Learning Dataset
+summary: Simulated transmission and distribution time series with labelled disturbances.
+origins: [Simulated]
+granularity: [Network]
+license: CC BY 4.0
+groundTruth: Labels of the simulated disturbances.
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand, Generation, Voltage, Current, Weather, Event labels]

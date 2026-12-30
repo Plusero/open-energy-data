@@ -1,0 +1,20 @@
+name: LBNL Office Building Dataset
+access: direct
+region: US
+description: three years of operating data from more than 300 sensors on two floors of an office building
+  in Berkeley, California, with metadata in the Brick schema
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.7941/D1N33Q
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-022-01257-x
+    kind: publication
+title: Berkeley Office Building Operations
+summary: Three years of energy and building-system data from over 300 sensors in a Berkeley office.
+origins: [Measured]
+granularity: [Building, Zone]
+license: CC0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Indoor temperature]

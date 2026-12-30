@@ -1,0 +1,18 @@
+name: BDAPPV
+access: direct
+region: FR
+description: aerial images, segmentation masks and installation metadata for more than 28,000 photovoltaic
+  installations, for training models that detect and describe rooftop systems
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.7358126
+    kind: doi
+title: Aerial Images of Rooftop PV
+summary: Aerial images with masks and metadata for more than 28,000 photovoltaic installations.
+origins: [Measured, Derived]
+granularity: [Asset]
+license: CC BY 4.0
+groundTruth: Segmentation masks and installation metadata.
+verified: "2026-12-30"
+components:
+  - variables: [Aerial images, Asset locations, Capacity]

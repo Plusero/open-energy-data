@@ -1,0 +1,15 @@
+name: EPA Clean Air Markets Program Data
+access: downloads
+region: US
+description: emissions and operating data of US power plant units, measured by continuous monitoring
+  systems and reported to the Environmental Protection Agency
+links:
+  - url: https://campd.epa.gov/data
+title: US Power Plant Emissions Data
+summary: Measured emissions and operation of US power plant units.
+origins: [Measured]
+formats: [CSV, API]
+granularity: [Asset, Station]
+verified: "2026-12-30"
+components:
+  - variables: [Emissions, Generation]

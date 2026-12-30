@@ -1,0 +1,28 @@
+name: Liander 2024 Energy Forecasting Benchmark
+access: direct
+region: NL
+description: 15-minute load of 55 points in the Liander grid during 2024, covering medium-voltage feeders,
+  stations, transformers, and solar and wind parks. Includes hourly weather, day-ahead prices and standard
+  profiles for testing forecasts with OpenSTEF
+links:
+  - url: https://huggingface.co/datasets/OpenSTEF/liander2024-energy-forecasting-benchmark
+  - label: Dataset DOI
+    url: https://doi.org/10.57967/hf/11731
+    kind: doi
+title: Liander Load Forecasting Benchmark
+summary: One year of 15-minute load for 55 Dutch grid points, with weather and prices, for testing forecasts.
+origins: [Measured, Benchmark]
+formats: [Parquet]
+granularity: [Feeder, Station, Transformer]
+license: CC BY 4.0
+timeZone: UTC
+scale: {Grid points: 55}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Grid loading, Load profiles]
+    units: W
+    seconds: [900]
+    coverage: [2024, 2024]
+  - variables: [Weather, Prices]
+    seconds: [3600]
+    coverage: [2024, 2024]

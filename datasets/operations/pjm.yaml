@@ -1,0 +1,16 @@
+name: PJM Data Miner 2
+access: downloads
+region: US
+locationNote: PJM
+description: market and operations data of the PJM system operator in the eastern United States, such as
+  metered load, generation by fuel and locational prices, through a web tool and an API
+links:
+  - url: https://dataminer2.pjm.com/list
+title: PJM Market and Load Data
+summary: Load, generation and price data for the PJM region in the eastern United States.
+origins: [Measured, Forecast]
+formats: [CSV, API]
+granularity: [Region, System]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Prices]

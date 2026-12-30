@@ -1,0 +1,19 @@
+name: Nationaal Energie Dashboard (NED)
+access: registration
+region: NL
+description: Dutch energy production by source and gas offtake at intervals of 10 minutes and longer, with
+  week-ahead forecasts and CO₂ emission factors. Data is available for the country, provinces and offshore
+  wind farms. The API needs a free key
+links:
+  - url: https://ned.nl/nl/api
+  - label: API manual
+    url: https://ned.nl/nl/handleiding-api
+title: Dutch National Energy Dashboard
+summary: Dutch energy production by source, gas offtake, forecasts and emission factors, by province.
+origins: [Measured, Derived, Forecast]
+formats: [JSON, CSV, XML, API]
+granularity: [Country, Region, Station]
+verified: "2026-12-30"
+components:
+  - variables: [Generation, Solar generation, Wind generation, Gas demand, Carbon intensity]
+    seconds: [600]

@@ -1,0 +1,19 @@
+name: gridfinder
+access: direct
+region: Global
+description: predicted routes of electricity distribution and transmission lines worldwide, with a raster
+  of low-voltage line density, for electrification planning
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.3628142
+    kind: doi
+title: Predicted Global Electricity Lines
+summary: Predicted routes of distribution and transmission lines worldwide.
+origins: [Derived]
+formats: [GPKG, GeoTIFF]
+granularity: [Network, Grid cell]
+license: CC BY 4.0
+quality: Line routes are model predictions, not surveyed locations.
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations]

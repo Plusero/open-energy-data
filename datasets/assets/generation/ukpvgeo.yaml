@@ -1,0 +1,20 @@
+name: UK Solar PV Geographic Dataset
+access: direct
+region: UK
+description: locations and characteristics of more than 260,000 photovoltaic installations in the United
+  Kingdom, harmonised from OpenStreetMap and public registers
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.4059881
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-020-00739-0
+    kind: publication
+title: UK Solar Installation Locations
+summary: Locations of more than 260,000 solar installations in the United Kingdom.
+origins: [Derived]
+granularity: [Asset]
+license: ODbL
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations, Capacity]

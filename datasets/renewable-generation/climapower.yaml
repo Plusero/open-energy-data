@@ -1,0 +1,22 @@
+name: Weather-Driven Supply and Demand for Europe
+access: direct
+region: EU
+description: country time series of wind and solar capacity factors, hydropower inflow, and heating and
+  cooling demand. Uses ERA5 for 1940–2023 and EURO-CORDEX climate projections for 2006–2100. The record
+  links to newer versions
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.12634070
+    kind: doi
+title: European Weather-Driven Power Time Series
+summary: Wind, solar, hydro inflow, heating and cooling series for European countries, 1940–2100.
+origins: [Simulated, Derived]
+formats: [NetCDF]
+granularity: [Country]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Capacity factors, Hydro inflow, Heat demand, Cooling demand]
+    coverage: [1940, 2023]
+  - variables: [Capacity factors, Hydro inflow, Heat demand, Cooling demand]
+    coverage: [2006, 2100]

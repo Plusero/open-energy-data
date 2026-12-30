@@ -1,0 +1,18 @@
+name: Open Charge Map
+access: downloads
+region: Global
+description: community-maintained registry of charging locations worldwide, available through an API and
+  as an export with one JSON file per location
+links:
+  - url: https://openchargemap.org/about
+  - label: Data export
+    url: https://github.com/openchargemap/ocm-export
+title: Open Charge Map
+summary: Community registry of EV charging locations worldwide.
+origins: [Derived]
+formats: [JSON, API]
+granularity: [Station]
+quality: Locations are contributed by users and data partners.
+verified: "2026-12-30"
+components:
+  - variables: [Asset locations]

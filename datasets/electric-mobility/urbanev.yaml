@@ -1,0 +1,25 @@
+name: UrbanEV
+access: direct
+region: CN
+description: occupancy, duration, energy and prices of 24,798 public charging piles in Shenzhen, 1
+  September 2022–28 February 2023, at 5-minute and hourly resolution, with weather and spatial data
+links:
+  - url: https://github.com/IntelligentSystemsLab/UrbanEV
+  - label: Dataset DOI
+    url: https://doi.org/10.5061/dryad.np5hqc04z
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-025-04874-4
+    kind: publication
+title: UrbanEV Public Charging in Shenzhen
+summary: Six months of occupancy, energy and prices for 24,798 public charging piles in Shenzhen.
+origins: [Measured]
+formats: [CSV]
+granularity: [City, Neighbourhood]
+license: CC0
+scale: {Charging piles: 24798}
+verified: "2026-12-30"
+components:
+  - variables: [EV charging, Occupancy, Prices, Weather]
+    seconds: [300, 3600]
+    coverage: [2022, 2023]

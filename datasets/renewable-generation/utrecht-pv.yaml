@@ -1,0 +1,19 @@
+name: Utrecht Rooftop PV
+access: direct
+region: NL
+description: one-minute output of 175 rooftop photovoltaic systems in the province of Utrecht, 2014–2017
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.6906504
+    kind: doi
+title: Utrecht Rooftop PV Output
+summary: One-minute output of 175 rooftop photovoltaic systems in the Netherlands over four years.
+origins: [Measured]
+granularity: [Station]
+license: CC BY 4.0
+scale: {Systems: 175}
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation]
+    seconds: [60]
+    coverage: [2014, 2017]

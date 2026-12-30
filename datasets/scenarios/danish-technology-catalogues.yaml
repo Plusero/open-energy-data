@@ -1,0 +1,14 @@
+name: Danish Technology Catalogues
+access: direct
+region: DK
+description: cost, efficiency and lifetime estimates for energy technologies from the Danish Energy
+  Agency, covering generation, storage, heating, fuels and transport of energy
+links:
+  - url: https://ens.dk/en/analyses-and-statistics/technology-catalogues
+title: Danish Energy Technology Catalogues
+summary: Cost and performance estimates for energy technologies from the Danish Energy Agency.
+origins: [Derived, Forecast]
+granularity: [Country]
+verified: "2026-12-30"
+components:
+  - variables: [Technology costs]

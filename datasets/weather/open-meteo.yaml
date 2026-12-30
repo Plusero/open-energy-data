@@ -1,0 +1,17 @@
+name: Open-Meteo Historical Weather
+access: direct
+region: Global
+description: hourly historical weather from 1940 for any location, based on reanalysis models, through an
+  API that needs no key. The free service is for non-commercial use
+links:
+  - url: https://open-meteo.com/en/docs/historical-weather-api
+title: Open-Meteo Historical Weather
+summary: Hourly weather for any location since 1940 through an API without a key.
+origins: [Derived]
+formats: [JSON, CSV, API]
+granularity: [Grid cell]
+redistribution: The free service is for non-commercial use.
+verified: "2026-12-30"
+components:
+  - variables: [Temperature, Wind speed, Wind direction, Solar irradiance, Precipitation, Weather]
+    seconds: [3600]

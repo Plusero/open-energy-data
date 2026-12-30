@@ -1,0 +1,18 @@
+name: RTS-GMLC
+access: direct
+region: US
+description: updated version of the IEEE RTS-96 reliability test system with a modern generation mix, and
+  time series for load, wind, solar and hydropower. Supplied as CSV and for several power system tools
+links:
+  - url: https://github.com/GridMod/RTS-GMLC
+title: RTS-GMLC Reliability Test System
+summary: Updated IEEE reliability test system with renewable generation and load time series.
+origins: [Benchmark, Synthetic]
+formats: [CSV, MATPOWER, PowerWorld, PSS/E, PLEXOS, Prescient]
+granularity: [Network]
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Load profiles, Wind generation, Solar generation]
+network: Transmission
+topology: Meshed
+profiles: true

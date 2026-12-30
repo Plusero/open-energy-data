@@ -1,0 +1,16 @@
+name: Elexon BMRS
+access: direct
+region: UK
+description: operational and settlement data of the electricity balancing market in Great Britain,
+  including generation, demand, system prices and bids and offers of individual units. Reuse is allowed
+  under a royalty-free licence, also for commercial purposes
+links:
+  - url: https://bmrs.elexon.co.uk/
+title: Great Britain Balancing Market Data
+summary: Balancing market, generation, demand and system price data for Great Britain.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Country, Asset]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Balancing, Prices]

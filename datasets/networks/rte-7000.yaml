@@ -1,0 +1,31 @@
+name: RTE 7000 (D-GITT)
+access: direct
+region: FR
+description: node-breaker snapshots of the French transmission grid every five minutes, 2021–2023, with
+  thermal limits. The snapshots contain no injections or flows. A companion dataset, TS4PS-RTE7000,
+  provides reconstructed load and generation series for the same grid
+links:
+  - label: 2021 snapshots
+    url: https://huggingface.co/datasets/OpenSynth/D-GITT-RTE7000-2021
+  - label: 2022 snapshots
+    url: https://huggingface.co/datasets/OpenSynth/D-GITT-RTE7000-2022
+  - label: 2023 snapshots
+    url: https://huggingface.co/datasets/OpenSynth/D-GITT-RTE7000-2023
+  - label: Load and generation series (TS4PS)
+    url: https://huggingface.co/datasets/OpenSynth/AI4OPT-TS4PS-RTE7000
+title: French Transmission Grid (RTE 7000)
+summary: Real French transmission grid topology every five minutes, with reconstructed load and generation.
+origins: [Real network, Derived]
+formats: [XIIDM, Parquet]
+granularity: [Network]
+license: CDLA-Permissive-2.0
+quality: Load and generation series are reconstructed and matched to the network with heuristics.
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+    seconds: [300]
+    coverage: [2021, 2023]
+  - variables: [Load profiles, Generation]
+network: Transmission
+topology: Meshed
+profiles: true

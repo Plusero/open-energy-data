@@ -1,0 +1,16 @@
+name: Open Grid Emissions
+access: direct
+region: US
+description: emissions and generation of US power plants and balancing areas from 2005 onwards, at hourly
+  to annual resolution, made from public EPA and EIA data
+links:
+  - url: https://singularity.energy/open-grid-emissions
+title: Open Grid Emissions
+summary: Hourly to annual emissions and generation of the US power grid since 2005.
+origins: [Derived]
+granularity: [Station, Region]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Emissions, Generation, Carbon intensity]
+    seconds: [3600]

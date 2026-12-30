@@ -1,0 +1,19 @@
+name: SSEN Distribution Data Portal
+access: direct
+region: UK
+description: 38 data assets of the distribution operator for central southern England and the north of
+  Scotland, including half-hourly smart meter consumption per low-voltage feeder
+links:
+  - url: https://data.ssen.co.uk/
+  - label: Smart meter LV feeder usage
+    url: https://data.ssen.co.uk/@ssen-distribution/ssen_smart_meter_prod_lv_feeder
+title: SSEN Distribution Data
+summary: Network data and feeder-level smart meter consumption from a UK distribution operator.
+origins: [Measured]
+granularity: [Feeder, Substation]
+privacy: Smart meter readings are aggregated over at least five properties.
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand]
+    seconds: [1800]
+  - variables: [Asset locations, Capacity]

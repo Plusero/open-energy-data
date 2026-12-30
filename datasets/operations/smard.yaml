@@ -1,0 +1,19 @@
+name: SMARD
+access: direct
+region: DE
+description: electricity market data of the German regulator (Bundesnetzagentur), with generation,
+  consumption, prices and cross-border flows, and output of individual units of at least 100 MW
+links:
+  - url: https://www.smard.de/en/downloadcenter/download-market-data
+  - label: Data use
+    url: https://www.smard.de/en/datennutzung
+    kind: terms
+title: SMARD German Electricity Market Data
+summary: German generation, consumption, prices and unit output from the federal regulator.
+origins: [Measured, Forecast]
+formats: [CSV, XLSX]
+granularity: [Country, Region, Asset]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Prices, Interchange, Balancing]

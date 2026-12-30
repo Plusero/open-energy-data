@@ -1,0 +1,16 @@
+name: DOE Global Energy Storage Database
+access: direct
+region: Global
+description: register of energy storage projects around the world, maintained by Sandia National
+  Laboratories, with Excel and JSON exports
+links:
+  - url: https://sandia.gov/ess-ssl/gesdb/public/
+title: Global Energy Storage Projects
+summary: Register of energy storage projects worldwide with Excel and JSON exports.
+origins: [Derived]
+formats: [XLSX, JSON]
+granularity: [Asset]
+license: Terms of use apply
+verified: "2026-12-30"
+components:
+  - variables: [Capacity, Asset locations]

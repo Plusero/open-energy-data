@@ -1,0 +1,19 @@
+name: Energy-Charts API
+access: direct
+region: EU
+description: API of Fraunhofer ISE with public net electricity generation by source and day-ahead prices
+  for European countries and bidding zones. No key is needed. The licence of the price series differs by
+  bidding zone and is given in each response
+links:
+  - label: API documentation
+    url: https://api.energy-charts.info/
+  - url: https://www.energy-charts.info
+title: Energy-Charts Generation and Prices
+summary: European net generation by source and day-ahead prices from the Fraunhofer ISE API.
+origins: [Measured, Derived]
+formats: [API]
+granularity: [Country, Region]
+license: Varies by series
+redistribution: Price series carry a licence per bidding zone. Check the licence field in the response.
+components:
+  - variables: [Generation, Electricity demand, Prices]

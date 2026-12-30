@@ -1,0 +1,14 @@
+name: DR POWER
+access: direct
+region: US
+description: repository of open power system models, scenarios and time series, funded by the ARPA-E GRID
+  DATA programme. Uploading data needs a free account
+links:
+  - url: https://egriddata.org/
+title: DR POWER Model Repository
+summary: Curated repository of open power system models and scenarios.
+origins: [Synthetic, Benchmark]
+granularity: [Network]
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]

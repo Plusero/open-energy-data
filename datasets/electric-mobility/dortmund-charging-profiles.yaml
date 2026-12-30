@@ -1,0 +1,19 @@
+name: TU Dortmund EV Charging Profiles
+access: direct
+region: DE
+description: laboratory measurements of unidirectional and bidirectional charging for eight electric
+  vehicle models
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.10184777
+    kind: doi
+title: Measured EV Charging Profiles by Vehicle Model
+summary: Laboratory charging and vehicle-to-grid profiles of eight electric vehicle models.
+origins: [Measured]
+formats: [CSV, Access]
+granularity: [Vehicle]
+license: CC BY 4.0
+scale: {Vehicle models: 8}
+verified: "2026-12-30"
+components:
+  - variables: [EV charging, Active power]

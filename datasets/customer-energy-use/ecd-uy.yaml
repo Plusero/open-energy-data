@@ -1,0 +1,22 @@
+name: ECD-UY
+access: direct
+region: UY
+description: measured electricity use of Uruguayan households in three subsets covering total household
+  demand, electric water heaters and individual appliances, at intervals of 1 to 15 minutes
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.c.5428608.v1
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-022-01122-x
+    kind: publication
+title: Uruguayan Household Electricity Consumption
+summary: Household, water-heater and appliance electricity use in Uruguay at 1–15 minute intervals.
+origins: [Measured]
+granularity: [Household, Appliance]
+license: CC BY 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Appliance demand]
+    householdLoad: true
+    seconds: [60, 900]

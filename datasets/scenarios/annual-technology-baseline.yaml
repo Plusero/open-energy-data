@@ -1,0 +1,14 @@
+name: Annual Technology Baseline (ATB)
+access: direct
+region: US
+description: current and projected cost and performance of electricity generation and storage
+  technologies, from the National Laboratory of the Rockies (formerly NREL)
+links:
+  - url: https://atb.nlr.gov/
+title: Annual Technology Baseline
+summary: Cost and performance projections for US electricity technologies.
+origins: [Forecast, Derived]
+granularity: [Country]
+verified: "2026-12-30"
+components:
+  - variables: [Technology costs]

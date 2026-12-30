@@ -1,0 +1,24 @@
+name: Residential EV Charging in Norway
+access: direct
+region: "NO"
+description: more than 35,000 residential charging sessions by 267 user IDs at 12 locations in Norway,
+  with hourly charging data and predicted battery capacity and state of charge
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.12730566
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1016/j.dib.2024.110883
+    kind: publication
+title: Norwegian Residential EV Charging
+summary: Over 35,000 home charging sessions from 12 Norwegian locations, with hourly loads.
+origins: [Measured, Derived]
+granularity: [Charging session, Customer]
+license: CC BY 4.0
+scale: {Users: 267, Locations: 12}
+quality: Battery capacity and state of charge are predicted, not measured.
+verified: "2026-12-30"
+components:
+  - variables: [Charging sessions, State of charge]
+  - variables: [EV charging]
+    seconds: [3600]

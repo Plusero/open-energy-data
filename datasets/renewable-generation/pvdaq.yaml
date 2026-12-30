@@ -1,0 +1,17 @@
+name: PVDAQ
+access: direct
+region: US
+description: performance data and system metadata of photovoltaic systems in the United States, collected
+  by the National Laboratory of the Rockies (formerly NREL)
+links:
+  - url: https://data.openei.org/submissions/4568
+  - label: Dataset DOI
+    url: https://doi.org/10.25984/1846021
+    kind: doi
+title: PV Data Acquisition Archive
+summary: Measured performance and metadata of photovoltaic systems across the United States.
+origins: [Measured]
+granularity: [Station]
+verified: "2026-12-30"
+components:
+  - variables: [Solar generation, Solar irradiance, Temperature]

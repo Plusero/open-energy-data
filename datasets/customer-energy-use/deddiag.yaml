@@ -1,0 +1,26 @@
+name: DEDDIAG
+access: direct
+region: DE
+description: one-second power of 50 domestic appliances in 15 German homes, recorded for up to 3.5 years.
+  Event labels are provided for 14 appliances, and one home includes three-phase mains readings
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.13615073
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-021-00963-2
+    kind: publication
+title: DEDDIAG Domestic Appliance Loads
+summary: One-second loads of 50 appliances in 15 German homes, with event labels for 14 appliances.
+origins: [Measured]
+formats: [TSV]
+granularity: [Appliance, Household]
+license: CC BY 4.0
+scale: {Appliances: 50}
+quality: Only one home has whole-house mains readings.
+groundTruth: Event labels for 14 appliances.
+verified: "2026-12-30"
+components:
+  - variables: [Appliance demand, Event labels]
+    seconds: [1]
+households: 15

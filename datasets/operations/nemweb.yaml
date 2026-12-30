@@ -1,0 +1,15 @@
+name: NEMWEB
+access: direct
+region: AU
+description: operational and market files of the Australian Energy Market Operator for the National
+  Electricity Market, with an archive from 2009 onwards
+links:
+  - url: https://www.nemweb.com.au/REPORTS/CURRENT/
+title: Australian National Electricity Market Files
+summary: Dispatch, price and demand files for the Australian National Electricity Market.
+origins: [Measured, Forecast]
+formats: [CSV]
+granularity: [Region, Asset]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Generation, Prices, Interchange]

@@ -1,0 +1,25 @@
+name: CU-BEMS
+access: direct
+region: TH
+description: one-minute electricity use of a seven-storey office building in Bangkok, July 2018–December
+  2019. Air conditioning, lighting and plug loads are metered for 33 zones, with indoor temperature,
+  humidity and light sensors
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.6084/m9.figshare.11726517
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1038/s41597-020-00582-3
+    kind: publication
+title: CU-BEMS Bangkok Office Building
+summary: One-minute cooling, lighting and plug loads for 33 zones of an office building in Bangkok.
+origins: [Measured]
+granularity: [Building, Zone]
+license: CC BY 4.0
+scale: {Zones: 33}
+verified: "2026-12-30"
+components:
+  - variables: [Active power, Electricity demand, Appliance demand, Indoor temperature, Indoor humidity]
+    units: kW, °C, % and lux
+    seconds: [60]
+    coverage: [2018, 2019]

@@ -1,0 +1,18 @@
+name: PGLearn-Small
+access: direct
+region: unknown
+description: optimal power flow cases and solutions for test grids with up to 300 buses, for training and
+  testing machine learning models
+links:
+  - url: https://huggingface.co/datasets/PGLearn/PGLearn-Small
+title: PGLearn Optimal Power Flow (Small Grids)
+summary: Optimal power flow solutions for test grids with up to 300 buses.
+origins: [Simulated, Benchmark]
+formats: [HDF5, JSON]
+granularity: [Network]
+license: CC BY-SA 4.0
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Power flow solutions]
+network: Transmission
+topology: Meshed

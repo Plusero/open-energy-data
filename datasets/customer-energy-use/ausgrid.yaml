@@ -5,12 +5,12 @@ description: half-hourly metered energy (kWh) for 300 solar homes in New South W
   CSV files separate general consumption, controlled loads, and gross PV generation, with postcode, PV capacity,
   and quality flags identifying estimated or substituted readings
 links:
-  - label: 1 July 2010 to 30 June 2011
-    url: https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2010-to-30-June-2011.zip
-  - label: 1 July 2011 to 30 June 2012
-    url: https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2011-to-30-June-2012.zip
-  - label: 1 July 2012 to 30 June 2013
-    url: https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2012-to-30-June-2013.zip
+  - label: 1 July 2010 to 30 June 2011 (archived copy)
+    url: https://web.archive.org/web/20251222140146/https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2010-to-30-June-2011.zip
+  - label: 1 July 2011 to 30 June 2012 (archived copy)
+    url: https://web.archive.org/web/20251226094954/https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2011-to-30-June-2012.zip
+  - label: 1 July 2012 to 30 June 2013 (archived copy)
+    url: https://web.archive.org/web/20251226094859/https://www.ausgrid.com.au/-/media/Documents/Data-to-share/Solar-home-electricity-data/Solar-home-half-hour-data---1-July-2012-to-30-June-2013.zip
   - label: Ausgrid data notes (archived copy)
     url: https://github.com/rockey-abhishek/Ausgrid-Dataset/blob/main/Ausgrid%20solar%20home%20electricity%20data%20notes%20%28Aug%202014%29.pdf
   - label: Study of the 300 households

@@ -1,0 +1,17 @@
+name: JAO Static Grid Model
+access: direct
+region: EU
+description: list of transmission lines, tie lines and transformers used for capacity calculation in the
+  European Core region, with electrical parameters. The tenth release dates from December 2026
+links:
+  - url: https://www.jao.eu/static-grid-model
+title: Core Region Static Grid Model
+summary: Transmission lines and transformers of the European Core region with electrical parameters.
+origins: [Real network]
+granularity: [Asset, Network]
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+voltage: [HV, EHV]
+network: Transmission
+topology: Meshed

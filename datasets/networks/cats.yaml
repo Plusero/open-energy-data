@@ -1,0 +1,23 @@
+name: California Test System (CATS)
+access: direct
+region: US
+locationNote: California
+description: geographically accurate synthetic transmission grid of California with 8,870 buses, 3,892
+  generators and 10,823 branches, with GIS files and hourly load and renewable generation
+links:
+  - url: https://github.com/WISPO-POP/CATS-CaliforniaTestSystem
+title: California Test System
+summary: Geographically accurate synthetic grid of California with hourly load and renewable generation.
+origins: [Synthetic]
+formats: [MATPOWER, GIS]
+granularity: [Network]
+license: BSD-3-Clause
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters, Asset locations]
+  - variables: [Load profiles, Generation]
+    seconds: [3600]
+buses: [8870]
+network: Transmission
+topology: Meshed
+profiles: true

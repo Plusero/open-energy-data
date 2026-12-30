@@ -1,0 +1,28 @@
+name: CINELDI Low-Voltage Reference Grids
+access: direct
+region: "NO"
+description: four radial 230 V grids based on real Norwegian networks, two semi-urban and two rural, with
+  one year of hourly active and reactive load per load bus
+links:
+  - label: Dataset DOI
+    url: https://doi.org/10.5281/zenodo.14528192
+    kind: doi
+  - label: Research paper
+    url: https://doi.org/10.1016/j.dib.2025.111453
+    kind: publication
+title: Norwegian Low-Voltage Reference Grids
+summary: Four anonymised Norwegian 230 V grids with a year of hourly load per bus.
+origins: [Real network, Benchmark]
+formats: [CSV, MATPOWER]
+granularity: [Network, Customer]
+license: CC BY 4.0
+privacy: Based on real grids and anonymised.
+verified: "2026-12-30"
+components:
+  - variables: [Topology, Network parameters]
+  - variables: [Load profiles, Active power, Reactive power]
+    seconds: [3600]
+voltage: [LV]
+network: Distribution
+topology: Radial
+profiles: true

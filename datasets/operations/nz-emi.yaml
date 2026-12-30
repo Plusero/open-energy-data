@@ -1,0 +1,16 @@
+name: EMI Wholesale Datasets
+access: direct
+region: NZ
+description: wholesale market datasets of the New Zealand Electricity Authority, such as generation,
+  demand and final prices. The authority plans to replace this site with a new data hub
+links:
+  - url: https://www.emi.ea.govt.nz/Wholesale/Datasets
+title: New Zealand Wholesale Electricity Data
+summary: Generation, demand and price datasets for the New Zealand wholesale market.
+origins: [Measured]
+formats: [CSV]
+granularity: [Region, Asset]
+quality: The site is due to be replaced by a new data hub, so links may change.
+verified: "2026-12-30"
+components:
+  - variables: [Generation, Electricity demand, Prices]

@@ -1,0 +1,16 @@
+name: CAISO OASIS
+access: direct
+region: US
+locationNote: California
+description: public portal of the California system operator with demand forecasts, market prices,
+  transmission and outage information
+links:
+  - url: https://www.caiso.com/systems-applications/portals-applications/open-access-same-time-information-system-oasis
+title: California Electricity Market Data
+summary: California demand forecasts, market prices and transmission data from CAISO.
+origins: [Measured, Forecast]
+formats: [API]
+granularity: [Region, System]
+verified: "2026-12-30"
+components:
+  - variables: [Electricity demand, Prices, Outages]

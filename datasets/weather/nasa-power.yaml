@@ -1,0 +1,16 @@
+name: NASA POWER
+access: direct
+region: Global
+description: global solar and weather data for energy, buildings and agriculture through an API. Hourly
+  data starts in 2001
+links:
+  - url: https://power.larc.nasa.gov/docs/services/api/temporal/hourly/
+title: NASA POWER Solar and Weather Data
+summary: Global hourly solar and weather data since 2001 through a public API.
+origins: [Derived]
+formats: [NetCDF, CSV, JSON, EPW, API]
+granularity: [Grid cell]
+verified: "2026-12-30"
+components:
+  - variables: [Solar irradiance, Temperature, Wind speed, Precipitation, Weather]
+    seconds: [3600]
